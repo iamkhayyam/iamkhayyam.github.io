@@ -15,6 +15,7 @@ His research programme — Constitutional Forcing — formalizes the instinct: e
 - [Play](https://iamkhayyam.xyz/play/): Concepts, domains, sandboxes — and the DAOs he contributes to
 - [Learn](https://iamkhayyam.xyz/learn/): Near misses, ongoing research threads, and the education receipts
 - [Writing](https://iamkhayyam.xyz/writing/): 2 books, essays, press features in WSJ, Fortune, TechCrunch, NBC, Slate
+- [Resume](https://iamkhayyam.xyz/resume/): One-page executive resume — CacheCow to Artofficial, Live Planet/VideoCoin, Immersive Media, awards, advisory, education; print-optimized for PDF. Two-page ATS-friendly version at /resume/full/, plus a plain-text ATS download at /resume/full/khayyam-wakil-resume.txt
 
 ## Machine-Readable
 
@@ -25,7 +26,7 @@ His research programme — Constitutional Forcing — formalizes the instinct: e
 ## Contact
 
 - Email: theusual@gmail.com
-- Calendar: https://booking.akiflow.com/iamkhayyam-9f80
+- Calendar: https://ical.com/theusual
 - X / Twitter: https://twitter.com/iamkhayyam
 - LinkedIn: https://linkedin.com/in/iamkhayyam
 - GitHub: https://github.com/iamkhayyam
