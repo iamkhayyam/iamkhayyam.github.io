@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVBNB — the privacy appliance for short-term rentals</title>
+<meta name="description" content="TVBNB audits smart-TV surveillance, restricts telemetry on the guest network, detects trackers and drones, and signs a turnover report after every stay. Local-first. 16 MCP tools. Honest about its limits.">
+<meta property="og:title" content="TVBNB — Block · Nosy · Broadcasts">
+<meta property="og:description" content="A compact appliance that proves your rental's smart TV isn't watching. Signed turnover reports after every stay.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/dash-overview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1c1e'/%3E%3Crect x='6' y='9' width='20' height='12' rx='1.5' fill='%23d9dbd3'/%3E%3Ccircle cx='9' cy='26' r='2' fill='%2327d07c'/%3E%3Ccircle cx='16' cy='26' r='2' fill='%23f5b13d'/%3E%3Ccircle cx='23' cy='26' r='2' fill='%23ff6b5e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:opsz,wght@6..72,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* surfaces taken from the appliance: e-paper, anodized graphite */
+    --paper:#EEEEEA; --paper-2:#E3E4DE; --card:#F8F8F5; --epaper:#D9DBD3; --graphite:#1A1C1E; --graphite-2:#242729;
+    --ink:#141516; --ink-2:#3B3E41; --mute:#6B6F72; --line:#CBCDC6; --line-dark:#34383B;
+    /* the three LEDs on the faceplate; the only semantic colours on the page */
+    --led-green:#27D07C; --led-amber:#F5B13D; --led-red:#FF6B5E;
+    --green-ink:#157A4B; --amber-ink:#8C5A05; --red-ink:#B3362C;
+    --green-bg:#DCF3E6; --amber-bg:#FBEBCB; --red-bg:#FBDDD9;
+    --r:8px; --r-lg:14px; --max:1180px;
+    --sign:"Archivo","Archivo Narrow",ui-sans-serif,system-ui,sans-serif;   /* signage */
+    --doc:"Newsreader",Georgia,"Times New Roman",serif;                      /* the report */
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;      /* the device */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--doc);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;font-variation-settings:"opsz" 16}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:2px solid var(--green-ink);outline-offset:3px;border-radius:4px}
+  h1,h2,h3{font-family:var(--sign);margin:0;line-height:1;letter-spacing:-.015em}
+  h1{font-size:clamp(2.9rem,6.2vw,5.1rem);font-weight:800;font-stretch:80%;line-height:.94;letter-spacing:-.02em}
+  h2{font-size:clamp(2rem,3.8vw,3.1rem);font-weight:750;font-stretch:84%;line-height:.98}
+  h3{font-size:1.3rem;font-weight:650;font-stretch:90%;line-height:1.1}
+  p{margin:0}
+  .mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.005em}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .label{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);display:flex;align-items:center;gap:9px}
+  .label::before{content:"";width:7px;height:7px;background:var(--ink);border-radius:1px}
+  .lede{font-size:1.3rem;line-height:1.4;color:var(--ink-2);max-width:56ch;font-variation-settings:"opsz" 20}
+  .prose{font-size:1.05rem;color:var(--ink-2);line-height:1.5}
+  .section{padding:96px 0}
+  .section.tight{padding-top:0}
+  @media (max-width:640px){.section{padding:64px 0}}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:860px){.g3{grid-template-columns:1fr}}
+  @media (max-width:640px){.g2{grid-template-columns:1fr}}
+  .grid>*,.two>*,.hero-grid>*,.plate-cta>*,.report>*,.box>*{min-width:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px}
+
+  /* machined buttons: the physical button on the faceplate, with its LED */
+  .btn{display:inline-flex;align-items:center;gap:11px;padding:13px 20px 13px 16px;border-radius:var(--r);font-family:var(--sign);font-stretch:95%;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid var(--graphite);line-height:1;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+  .btn .led{width:8px;height:8px;border-radius:50%;background:#4a4f52;flex:none;transition:background .15s ease,box-shadow .15s ease}
+  .btn-primary{background:var(--graphite);color:#F3F3F0;box-shadow:0 1px 0 #000, inset 0 1px 0 rgba(255,255,255,.08)}
+  .btn-primary .led{background:var(--led-green);box-shadow:0 0 0 2px rgba(39,208,124,.18)}
+  .btn-primary:hover{background:#000;transform:translateY(-1px)} .btn-primary:hover .led{box-shadow:0 0 10px 2px rgba(39,208,124,.55)}
+  .btn-primary:active{transform:translateY(1px);box-shadow:none}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--card)} .btn-ghost:hover .led{background:var(--led-amber);box-shadow:0 0 8px 1px rgba(245,177,61,.5)}
+  .btn-light{background:#F3F3F0;color:var(--graphite);border-color:#F3F3F0}
+  .btn-light .led{background:var(--led-green)}
+  .btn-outline-light{background:transparent;color:#F3F3F0;border-color:#5a5f63}
+  .btn-outline-light:hover{background:var(--graphite-2)}
+
+  /* status chips: the LED semantics in text form */
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:4px 9px 4px 7px;border-radius:5px;font-family:var(--mono);font-size:.72rem;line-height:1.3;white-space:nowrap}
+  .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  .chip.auto{background:var(--green-bg);color:var(--green-ink)}
+  .chip.manual{background:var(--amber-bg);color:var(--amber-ink)}
+  .chip.out{background:var(--red-bg);color:var(--red-ink)}
+  .chip.na{background:var(--paper-2);color:var(--mute)} .chip.na::before{background:var(--line)}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:.76rem;color:var(--mute);align-items:center}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .legend .g{background:var(--led-green)} .legend .a{background:var(--led-amber)} .legend .r{background:var(--led-red)}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--sign);font-weight:800;font-stretch:80%;font-size:1.25rem;letter-spacing:.02em}
+  .brand .mark{width:28px;height:28px;border-radius:6px;background:var(--graphite);display:grid;place-items:center;position:relative}
+  .brand .mark i{position:absolute;width:5px;height:5px;border-radius:50%;bottom:5px}
+  .brand .mark i:nth-of-type(1){left:6px;background:var(--led-green)} .brand .mark i:nth-of-type(2){left:12px;background:var(--led-amber)} .brand .mark i:nth-of-type(3){left:18px;background:var(--led-red)}
+  .brand .mark b{position:absolute;top:6px;left:6px;right:6px;height:9px;background:var(--epaper);border-radius:1px}
+  .navlinks{display:flex;gap:24px;align-items:center;font-family:var(--sign);font-stretch:95%;font-size:.95rem;font-weight:500}
+  .navlinks a{text-decoration:none} .navlinks a:not(.btn){color:var(--ink-2)} .navlinks a:not(.btn):hover{color:var(--ink)}
+  .navlinks .btn{padding:10px 14px 10px 12px;font-size:.9rem}
+  @media (max-width:880px){.navlinks a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center}
+  @media (max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero h1 em{font-style:normal;color:var(--green-ink)}
+  @media (min-width:981px){.hero h1 em.line{display:block}}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .hero .fine{margin-top:22px;color:var(--mute);font-size:.95rem;max-width:52ch}
+  .hero .fine code{font-family:var(--mono);font-size:.8rem;background:var(--paper-2);padding:2px 6px;border-radius:4px;color:var(--ink-2)}
+  .tagline{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .tagline b{color:var(--ink);font-weight:600}
+
+  /* the faceplate: graphite plate, three LEDs, e-paper window, one button */
+  .plate{background:linear-gradient(180deg,#232628,#17191B);border-radius:18px;padding:22px 22px 20px;box-shadow:0 40px 80px -36px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06) inset,0 0 0 1px #0b0c0d;position:relative;color:#C9CBC5;font-family:var(--mono)}
+  .plate::after{content:"";position:absolute;inset:6px;border-radius:13px;border:1px solid rgba(255,255,255,.05);pointer-events:none}
+  .plate-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8E90}
+  .leds{display:flex;gap:18px}
+  .led-item{display:flex;align-items:center;gap:7px}
+  .led-item i{width:9px;height:9px;border-radius:50%;background:#3A3E41;box-shadow:inset 0 1px 2px rgba(0,0,0,.6);transition:background .25s ease,box-shadow .25s ease}
+  .led-item.on-g i{background:var(--led-green);box-shadow:0 0 8px 1px rgba(39,208,124,.6)}
+  .led-item.on-a i{background:var(--led-amber);box-shadow:0 0 8px 1px rgba(245,177,61,.6)}
+  .led-item.on-r i{background:var(--led-red);box-shadow:0 0 8px 1px rgba(255,107,94,.6)}
+  .led-item.blink i{animation:blink 1s steps(2,end) infinite}
+  @keyframes blink{50%{background:#3A3E41;box-shadow:none}}
+  .screw{width:7px;height:7px;border-radius:50%;background:#0d0e0f;box-shadow:inset 0 1px 1px rgba(255,255,255,.25);position:absolute}
+  .screw.tl{top:10px;left:10px}.screw.tr{top:10px;right:10px}.screw.bl{bottom:10px;left:10px}.screw.br{bottom:10px;right:10px}
+  .epaper{aspect-ratio:296/128;background:var(--epaper);color:#1C1D1C;border-radius:4px;padding:5.2% 5.5%;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #0b0c0d,inset 0 2px 10px rgba(0,0,0,.35);font-size:clamp(.62rem,1.25vw,.86rem);line-height:1.45}
+  .epaper::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 10%,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
+  .epaper.refresh{animation:eink .32s steps(1,end)}
+  @keyframes eink{0%{filter:invert(1)}35%{filter:invert(0)}55%{filter:invert(1)}100%{filter:invert(0)}}
+  .ep-head{display:flex;justify-content:space-between;border-bottom:1.5px solid #1C1D1C;padding-bottom:3px;margin-bottom:6px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.9em}
+  .ep-body{display:grid;gap:3px}
+  .ep-row{display:flex;justify-content:space-between;gap:10px}
+  .ep-row b{font-weight:600;text-align:right}
+  .ep-big{font-family:var(--sign);font-stretch:80%;font-weight:800;font-size:2.1em;line-height:1;letter-spacing:-.01em;margin:2px 0 4px}
+  .ep-bar{height:6px;border:1.5px solid #1C1D1C;border-radius:2px;overflow:hidden;margin-top:4px}
+  .ep-bar i{display:block;height:100%;background:#1C1D1C;width:0;transition:width 1.6s linear}
+  .ep-qr{position:absolute;right:5.5%;bottom:10%;width:17%;aspect-ratio:1;display:grid;grid-template-columns:repeat(7,1fr);gap:1.5px}
+  .ep-qr i{background:#1C1D1C;border-radius:1px}
+  .ep-qr i.o{background:transparent}
+  .plate-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .plate-bottom .ports{display:flex;gap:8px;align-items:center;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:#6D7174}
+  .plate-bottom .ports i{width:22px;height:9px;border-radius:3px;background:#0d0e0f;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);display:inline-block}
+  .pbtn{display:flex;align-items:center;gap:10px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#8A8E90}
+  .pbtn i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3e41,#1b1d1f);box-shadow:0 1px 0 rgba(255,255,255,.1),inset 0 -2px 3px rgba(0,0,0,.6);display:inline-block}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .plate-caption{margin-top:14px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+  .plate-caption .mono{color:var(--mute)}
+
+  /* problem */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  @media (max-width:860px){.two{grid-template-columns:1fr}}
+  .threat{border-top:1px solid var(--line);padding:20px 0 22px}
+  .threat:last-child{border-bottom:1px solid var(--line)}
+  .threat h3{margin-bottom:8px}
+  .threat .src{margin-top:12px;font-family:var(--mono);font-size:.74rem;color:var(--mute);display:flex;gap:10px;align-items:baseline}
+  .threat .src b{font-family:var(--sign);font-stretch:85%;font-weight:800;font-size:1.35rem;color:var(--ink);line-height:1}
+  .dateline{margin-top:26px;padding:16px 18px;border-left:3px solid var(--ink);background:var(--card);border-radius:0 var(--r) var(--r) 0;font-size:1.05rem;color:var(--ink-2)}
+  .dateline .mono{color:var(--mute);display:block;margin-top:6px}
+
+  /* turnover rail: a real sequence, so it gets real ordinals */
+  .rail{margin-top:44px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .rail::before{content:"";position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+  .stop{padding:0 22px 0 0;position:relative}
+  .stop::before{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--paper)}
+  .stop .n{font-family:var(--mono);font-size:.72rem;color:var(--mute);margin:30px 0 10px;display:block;letter-spacing:.08em}
+  .stop h3{margin-bottom:8px}
+  .stop p{font-size:1rem;color:var(--ink-2)}
+  .stop .chip{margin-top:14px;white-space:normal}
+  @media (max-width:980px){.rail{grid-template-columns:1fr 1fr;gap:28px 24px}.rail::before{display:none}.stop{padding-left:20px}.stop::before{top:2px}.stop .n{margin-top:0}}
+  @media (max-width:560px){.rail{grid-template-columns:1fr}}
+
+  /* skus */
+  .sku{display:flex;flex-direction:column;gap:14px}
+  .sku .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .sku .k{font-family:var(--mono);font-size:.72rem;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+  .sku ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+  .sku li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-size:1rem}
+  .sku li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--led-green);margin-top:9px}
+  .sku.dark{background:var(--graphite);color:#E6E7E2;border-color:var(--graphite)}
+  .sku.dark li{color:#C9CBC5} .sku.dark .k{color:#8A8E90} .sku.dark .prose{color:#C9CBC5}
+
+  /* gallery */
+  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  @media (max-width:760px){.shots{grid-template-columns:1fr}}
+  .shot{border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff;margin:0}
+  .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left}
+  .shot figcaption{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;font-family:var(--sign);font-stretch:95%;font-weight:600;font-size:.98rem}
+  .shot figcaption span{font-family:var(--mono);font-size:.72rem;color:var(--mute);font-weight:400}
+  .device{border-radius:var(--r-lg);border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(0,0,0,.5);overflow:hidden;background:#fff}
+
+  /* matrix */
+  .tablewrap{overflow-x:auto;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--card)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);font-weight:500;background:var(--paper-2)}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-family:var(--sign);font-stretch:92%;font-weight:650}
+
+  /* mcp */
+  .dark{background:var(--graphite);color:#E6E7E2}
+  .dark .label{color:#8A8E90} .dark .label::before{background:#8A8E90}
+  .dark .lede{color:#C9CBC5} .dark h2{color:#fff}
+  .term{background:#0E0F10;border:1px solid var(--line-dark);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:.8rem;line-height:1.65}
+  .term .bar{display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid #222527;background:#141617;font-size:.68rem;color:#6D7174;letter-spacing:.08em;text-transform:uppercase}
+  .term .bar i{width:8px;height:8px;border-radius:50%;background:#2d3133;display:inline-block}
+  .term pre{margin:0;padding:18px 20px;overflow-x:auto;color:#E6E7E2;font:inherit}
+  .term .u{color:#8A8E90}.term .a{color:#fff}.term .t{color:var(--led-green)}.term .w{color:var(--led-amber)}.term .r{color:var(--led-red)}.term .k{color:#9CC4FF}.term .cm{color:#6D7174}
+  .tools{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}
+  @media (max-width:620px){.tools{grid-template-columns:1fr}}
+  .tool{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line-dark);border-radius:7px;font-family:var(--mono);font-size:.76rem;background:#1F2224}
+  .tool .auth{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px;color:#8A8E90;white-space:nowrap}
+  .tool .auth::before{content:"";width:6px;height:6px;border-radius:50%;background:#4a4f52}
+  .tool .auth.pin{color:var(--led-amber)} .tool .auth.pin::before{background:var(--led-amber)}
+  .tool .auth.conf{color:var(--led-red)} .tool .auth.conf::before{background:var(--led-red)}
+  .tool .auth.read{color:var(--led-green)} .tool .auth.read::before{background:var(--led-green)}
+
+  /* report */
+  .report{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  @media (max-width:860px){.report{grid-template-columns:1fr}}
+  .json{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-family:var(--mono);font-size:.78rem;line-height:1.6;overflow-x:auto;color:var(--ink-2);white-space:pre}
+  .json .k{color:var(--ink)} .json .s{color:var(--green-ink)} .json .n{color:var(--amber-ink)} .json .d{color:var(--mute)}
+  .checks{display:grid;gap:12px;margin-top:22px}
+  .check{display:flex;gap:12px;align-items:flex-start;font-size:1.02rem;color:var(--ink-2)}
+  .check::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--led-green);margin-top:9px}
+  .check.r::before{background:var(--led-red)}
+  .check b{color:var(--ink);font-family:var(--sign);font-stretch:95%;font-weight:650}
+
+  /* hardware */
+  .specs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  @media (max-width:760px){.specs{grid-template-columns:repeat(2,1fr)}}
+  .spec{background:var(--card);padding:16px 18px}
+  .spec .k{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+  .spec .v{font-family:var(--sign);font-stretch:92%;font-weight:650;font-size:1.02rem;margin-top:6px}
+  .box{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  @media (max-width:860px){.box{grid-template-columns:1fr}}
+  .enclosure{aspect-ratio:4/3;border-radius:var(--r-lg);background:linear-gradient(145deg,#E3E4DE,#CBCDC6);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+  .enclosure svg{width:84%;height:auto}
+
+  /* honesty */
+  .honest{background:var(--paper-2)}
+  .honest .card{background:var(--card)}
+  .honest ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+  .honest li{display:flex;gap:12px;color:var(--ink-2);font-size:1.02rem}
+  .honest li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;margin-top:9px;background:var(--led-green)}
+  .honest .no li::before{background:var(--led-red)}
+  .quote{margin:30px 0 0;padding:24px 28px;border-left:3px solid var(--ink);font-family:var(--doc);font-size:1.5rem;line-height:1.3;background:var(--card);border-radius:0 var(--r-lg) var(--r-lg) 0;font-variation-settings:"opsz" 28}
+  .quote small{display:block;margin-top:10px;font-family:var(--mono);font-size:.74rem;color:var(--mute)}
+
+  /* pricing */
+  .price .card{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .price .amt{font-family:var(--sign);font-stretch:82%;font-size:2.4rem;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .price .amt small{font-size:1rem;font-weight:500;color:var(--mute);font-stretch:95%;margin-left:6px}
+  .price .per{color:var(--mute);font-size:.95rem}
+  .price ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink-2);font-size:.98rem}
+  .price li{display:flex;gap:10px} .price li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--line);margin-top:10px}
+  .price .feat{outline:2px solid var(--ink);outline-offset:-1px}
+  .price .feat li::before{background:var(--led-green)}
+
+  /* pilot */
+  .plate-cta{background:var(--graphite);color:#E6E7E2;border-radius:18px;padding:52px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+  @media (max-width:860px){.plate-cta{grid-template-columns:1fr;padding:32px}}
+  .plate-cta h2{color:#fff} .plate-cta .prose{color:#C9CBC5;font-size:1.12rem}
+  .plate-cta .label{color:#8A8E90} .plate-cta .label::before{background:#8A8E90}
+  .plate-cta .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .fact{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed var(--line-dark);padding:10px 0;font-family:var(--mono);font-size:.78rem}
+  .fact:last-child{border:0}
+  .fact span:last-child{color:var(--led-green);text-align:right}
+
+  .foot{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mute);font-size:.92rem}
+  .foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--ink-2);text-decoration:none} .foot a:hover{text-decoration:underline}
+  @media (max-width:620px){.term pre,.json{font-size:.72rem;white-space:pre-wrap;word-break:break-word}.fact{flex-direction:column;gap:3px}.fact span:last-child{text-align:left}}
+  @media (prefers-reduced-motion:reduce){.epaper.refresh{animation:none}.led-item.blink i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TVBNB home"><span class="mark" aria-hidden="true"><b></b><i></i><i></i><i></i></span>TVBNB</a>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#product">Product</a>
+      <a href="#mcp">MCP</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#honest">Limits</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-primary demo-link" href="#"><span class="led"></span>Open live demo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="tagline"><b>Block · Nosy · Broadcasts</b><span>v0.1 · working build · live demo</span></div>
+      <h1>The smart TV in your rental is listening. <em class="line">Prove it isn't.</em></h1>
+      <p class="lede" style="margin-top:24px">TVBNB is a small, local-first appliance that sits between the router and the guest network. It audits what the TV is allowed to send home, restricts it, listens for trackers and drones nearby, and signs a turnover report after every stay.</p>
+      <div class="ctas">
+        <a class="btn btn-primary demo-link" href="#"><span class="led"></span>Open the live demo</a>
+        <a class="btn btn-ghost" href="#pilot"><span class="led"></span>Request a pilot unit</a>
+      </div>
+      <p class="fine">No cloud needed for the controls that matter. Every write needs your PIN. Every report is Ed25519-signed. Ask Claude to <code>prepare Unit 4 for tonight</code> through 16 MCP tools.</p>
+    </div>
+    <div>
+      <div class="plate" id="plate" aria-hidden="true">
+        <span class="screw tl"></span><span class="screw tr"></span><span class="screw bl"></span><span class="screw br"></span>
+        <div class="plate-top">
+          <div class="leds">
+            <span class="led-item on-g" id="led-pwr"><i></i>pwr</span>
+            <span class="led-item" id="led-guest"><i></i>guest</span>
+            <span class="led-item" id="led-alert"><i></i>alert</span>
+          </div>
+          <span>tvbnb · lakeview unit 4</span>
+        </div>
+        <div class="epaper" id="epaper">
+          <div class="ep-head"><span id="ep-mode">Maintenance</span><span id="ep-clock">--:--</span></div>
+          <div class="ep-body" id="ep-body"></div>
+        </div>
+        <div class="plate-bottom">
+          <div class="ports"><i></i><i></i><span>eth0 · eth1</span></div>
+          <div class="pbtn"><span>guest mode</span><i></i></div>
+        </div>
+      </div>
+      <p class="sr">Animated guest wall display showing a turnover: the appliance scans the entertainment network, finds six devices and one unknown camera, applies the conservative TV privacy profile, turns Guest Privacy Mode on, and signs the turnover report.</p>
+      <div class="plate-caption">
+        <span class="mono">The guest wall display, running a turnover.</span>
+        <span class="legend"><span><i class="g"></i>automatic</span><span><i class="a"></i>needs a human</span><span><i class="r"></i>outside reach</span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="problem">
+  <div class="wrap two">
+    <div>
+      <p class="label">The problem</p>
+      <h2 style="margin-top:16px">Guests worry about two things. Hosts can't answer either.</h2>
+      <p class="lede" style="margin-top:20px">Every modern smart TV ships with a microphone, an automatic content recognition module and a remote-management cloud. A tracker that costs less than a night's cleaning fee can follow a guest home. The status-quo answer is a router settings page and a cleaning checklist.</p>
+      <div class="dateline">Airbnb banned indoor recording devices in April 2024. The TV stayed in the living room.<span class="mono">Airbnb Help Article 3061</span></div>
+    </div>
+    <div>
+      <div class="threat">
+        <h3>Is the TV watching me?</h3>
+        <p class="prose">ACR fingerprints what's on screen every few seconds and sends it to the vendor and its ad partners. Voice assistants keep the microphone warm. Hosts can't see any of it, and can't show a guest that they turned it off.</p>
+        <div class="src"><b>83%</b><span>of US TV households own a smart TV · Hub Entertainment Research, 2025</span></div>
+      </div>
+      <div class="threat">
+        <h3>Is something following me?</h3>
+        <p class="prose">AirTags, Tiles and SmartTags broadcast over Bluetooth constantly. Remote-ID drones broadcast their position. Nobody at the property is listening for either, so nobody can warn the guest.</p>
+        <div class="src"><b>40,000</b><span>AirTag stalking reports to Apple, 2021–2024 · MDL 3199</span></div>
+      </div>
+      <div class="threat">
+        <h3>Can the host prove anything?</h3>
+        <p class="prose">“We take your privacy seriously” is not evidence. A timestamped, signed record of what was connected, what was restricted, and what still needs a human is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="how">
+  <div class="wrap">
+    <p class="label">A turnover</p>
+    <h2 style="margin-top:16px;max-width:24ch">One box between the router and the guest network. Five jobs, in order.</h2>
+    <div class="rail">
+      <div class="stop"><span class="n">01</span><h3>Discover</h3><p>ARP, DHCP leases, mDNS and SSDP on the entertainment VLAN. Every TV, stick, speaker and surprise RTSP camera gets an inventory record and a risk score.</p><span class="chip auto">new device seen in &lt; 60 s</span></div>
+      <div class="stop"><span class="n">02</span><h3>Audit</h3><p>Per-vendor adapters read each TV's real privacy state over its local API: ACR, microphone, camera permission, voice assistant, remote management, cloud account.</p><span class="chip auto">Samsung · LG · Roku · Google · Fire</span></div>
+      <div class="stop"><span class="n">03</span><h3>Restrict</h3><p>Four VLAN zones, nftables egress rules and a DNS filter with TV-scoped blocklists. ACR, ad-tech and telemetry are denied; streaming, sign-in, DRM and update CDNs stay open.</p><span class="chip auto">guest mode applies in &lt; 10 s</span></div>
+      <div class="stop"><span class="n">04</span><h3>Document</h3><p>A JSON + PDF report with findings, actions taken, manual steps still owed, and explicit limitations. Hash-chained audit log. Ed25519 signature.</p><span class="chip manual">manual steps listed, never hidden</span></div>
+      <div class="stop"><span class="n">05</span><h3>Expose</h3><p>The host dashboard, the guest wall display, and an MCP server so Claude can run the turnover with you in the loop. Reads are free; writes wait for your PIN.</p><span class="chip auto">16 MCP tools</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="skus">
+  <div class="wrap">
+    <p class="label">Two SKUs, one enclosure</p>
+    <div class="grid g2" style="margin-top:28px">
+      <div class="card sku">
+        <div class="head"><h3>TVBNB · network layer</h3><span class="k">IP · DNS · firewall · vendor API</span></div>
+        <p class="prose">Audits host-controlled devices and restricts what they can phone home about.</p>
+        <ul>
+          <li>Device discovery, inventory and risk scoring</li>
+          <li>Smart-TV privacy audit over Tizen, webOS, ECP, Google Home and ADB</li>
+          <li>Host / guest / entertainment / management VLAN isolation</li>
+          <li>DNS + nftables policy profiles with streaming allowlists</li>
+          <li>One-button Guest Privacy Mode with a physical and on-screen status</li>
+          <li>Signed turnover reports · 11 MCP tools</li>
+        </ul>
+      </div>
+      <div class="card sku dark">
+        <div class="head"><h3>RFBNB · radio layer</h3><span class="k">BLE · Wi-Fi · Remote ID · RSI</span></div>
+        <p class="prose">Detects RF-broadcasting devices near the property. A field upgrade: plug in the radio dongle, activate the licence.</p>
+        <ul>
+          <li>AirTag, Tile, SmartTag and Chipolo trackers classified as “following” a guest</li>
+          <li>ASTM F3411 Remote ID drones breaching a 250 m perimeter, plus swarm detection</li>
+          <li>Reads open Radio Signature Interchange files: 329 device signatures on day one</li>
+          <li>Same dashboard, same audit log, same signed report · 5 more MCP tools</li>
+          <li>RTL-SDR v4 + nRF52840 + GNSS, about $95 of parts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="product" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+      <div>
+        <p class="label">The product, running</p>
+        <h2 style="margin-top:16px">A working build, seeded with a real-looking property.</h2>
+        <p class="lede" style="margin-top:16px">Screenshots of the live demo on mock network data: Lakeview Unit 4, six devices, two TVs, one camera nobody approved.</p>
+      </div>
+      <a class="btn btn-ghost demo-link" href="#"><span class="led"></span>Click around the demo</a>
+    </div>
+    <div class="device" style="margin-top:36px"><img src="assets/dash-overview.png" alt="TVBNB host dashboard, Overview page: Lakeview Unit 4 with six devices on the entertainment VLAN, two TVs, the active policy and a device inventory with risk scores" width="1440" height="900"></div>
+    <div class="shots" style="margin-top:20px">
+      <figure class="shot"><img src="assets/dash-tvs.png" alt="TVs page: normalized privacy state per TV with ACR, microphone, camera and remote-management settings and manual actions owed"><figcaption>TV privacy audit<span>/tvs</span></figcaption></figure>
+      <figure class="shot"><img src="assets/dash-reports.png" alt="Reports page listing signed turnover reports with JSON and PDF downloads"><figcaption>Signed turnover reports<span>/reports</span></figcaption></figure>
+      <figure class="shot"><img src="assets/dash-audit.png" alt="Audit log page: hash-chained events with actor, action, target and authorization method"><figcaption>Hash-chained audit log<span>/audit</span></figcaption></figure>
+      <figure class="shot"><img src="assets/dash-guest.png" alt="Guest wall display: plain-language privacy status, device count and support QR code"><figcaption>Guest wall display<span>/guest</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="matrix">
+  <div class="wrap">
+    <p class="label">Will it work on my TV?</p>
+    <h2 style="margin-top:16px;max-width:24ch">Every TV gets the network layer. The API layer degrades honestly.</h2>
+    <p class="lede" style="margin-top:16px">A small YAML registry maps vendor and firmware prefix to a capability spec; runtime probing fills in the unknowns. When a vendor doesn't expose a setting, the on-remote steps go into the turnover report instead of a green tick.</p>
+    <div class="tablewrap" style="margin-top:32px">
+      <table>
+        <thead><tr><th>Vendor</th><th>ACR</th><th>Voice</th><th>Remote mgmt</th><th>Cloud account</th><th>Input source</th></tr></thead>
+        <tbody>
+          <tr><td>Samsung Tizen</td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td></tr>
+          <tr><td>LG webOS 6+</td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip manual">Manual</span></td></tr>
+          <tr><td>Roku</td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip manual">Manual</span></td></tr>
+          <tr><td>Google TV</td><td><span class="chip na">n/a</span></td><td><span class="chip auto">API</span></td><td><span class="chip auto">API</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip manual">Manual</span></td></tr>
+          <tr><td>Fire TV</td><td><span class="chip na">n/a</span></td><td><span class="chip auto">API</span></td><td><span class="chip manual">Manual</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip manual">Manual</span></td></tr>
+          <tr><td>Apple TV</td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip out">Unsupported</span></td><td><span class="chip manual">Manual</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend" style="margin-top:14px"><span><i class="g"></i>API: applied automatically through the vendor's local API</span><span><i class="a"></i>Manual: on-remote steps written into the report</span><span><i class="r"></i>Unsupported: network layer only</span></div>
+  </div>
+</section>
+
+<section class="section dark" id="mcp">
+  <div class="wrap two">
+    <div>
+      <p class="label">MCP server · 16 tools · 5 resources · 4 prompts</p>
+      <h2 style="margin-top:16px">“Prepare Unit 4 for tonight.”</h2>
+      <p class="lede" style="margin-top:18px">TVBNB ships a Model Context Protocol server over stdio and Streamable HTTP. Claude can read the property, review every TV, propose the conservative profile and generate the signed report. It can't change anything without your PIN, and quarantine needs an explicit confirmation on top.</p>
+      <div class="term" style="margin-top:26px">
+        <div class="bar"><i></i><i></i><i></i><span>claude desktop · tvbnb</span></div>
+<pre><span class="u">you ›</span> <span class="a">prepare lakeview unit 4 for the 4pm check-in</span>
+
+<span class="t">▸ get_property_snapshot</span>  6 devices · 2 TVs · policy: maintenance
+<span class="t">▸ get_tv_privacy_state</span>   living-room-tv  ACR <span class="w">enabled</span>  voice <span class="w">enabled</span>
+<span class="t">▸ get_tv_privacy_state</span>   master-bedroom-tv  ACR disabled  voice <span class="w">enabled</span>
+<span class="t">▸ get_device</span>             10.20.30.49  <span class="r">unknown · RTSP/ONVIF · risk 88</span>
+
+<span class="u">claude ›</span> Two TVs need the conservative profile and there's an
+unapproved camera-class device on the entertainment VLAN.
+I'd like to: apply_tv_privacy_profile ×2, quarantine_device,
+set_dns_policy balanced, set_guest_mode on, generate_report.
+<span class="k">Enter your host PIN to continue, or tell me what to skip.</span>
+
+<span class="u">you ›</span> <span class="a">••••••  go, but leave the camera alone, it's the doorbell</span>
+
+<span class="t">▸ apply_tv_privacy_profile</span>  living-room-tv   APPLIED 4/5 · <span class="w">1 manual</span>
+<span class="t">▸ apply_tv_privacy_profile</span>  master-bedroom   APPLIED 3/3
+<span class="t">▸ set_dns_policy</span>            balanced · ruleset debabb01…
+<span class="t">▸ set_guest_mode</span>            on · wall display updated
+<span class="t">▸ generate_report</span>           rpt_01M7ZS… · Ed25519 ✓ · PDF 5.6 KB
+
+<span class="u">claude ›</span> Done. One manual step owed: Samsung diagnostics upload
+(Settings → General → Smart Hub diagnosis → Off). <span class="cm">The report says
+it does not certify the absence of hidden cameras.</span></pre>
+      </div>
+    </div>
+    <div>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>claude_desktop_config.json</span></div>
+<pre>{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"tvbnb"</span>: {
+      <span class="k">"command"</span>: <span class="t">"tvbnb"</span>,
+      <span class="k">"args"</span>: [<span class="t">"mcp"</span>],
+      <span class="k">"env"</span>: {
+        <span class="k">"TVBNB_DB_PATH"</span>: <span class="t">"/var/lib/tvbnb/tvbnb.db"</span>,
+        <span class="k">"TVBNB_MOCK_NETWORK"</span>: <span class="t">"1"</span>
+      }
+    }
+  }
+}</pre>
+      </div>
+      <div class="tools">
+        <div class="tool"><span>get_property_snapshot</span><span class="auth read">read</span></div>
+        <div class="tool"><span>scan_network</span><span class="auth pin">pin</span></div>
+        <div class="tool"><span>get_device</span><span class="auth read">read</span></div>
+        <div class="tool"><span>get_tv_privacy_state</span><span class="auth read">read</span></div>
+        <div class="tool"><span>get_tv_capabilities</span><span class="auth read">read</span></div>
+        <div class="tool"><span>apply_tv_privacy_profile</span><span class="auth conf">pin + confirm</span></div>
+        <div class="tool"><span>set_dns_policy</span><span class="auth pin">pin</span></div>
+        <div class="tool"><span>set_guest_mode</span><span class="auth pin">pin / button</span></div>
+        <div class="tool"><span>quarantine_device</span><span class="auth conf">pin + confirm</span></div>
+        <div class="tool"><span>generate_report</span><span class="auth read">read</span></div>
+        <div class="tool"><span>restore_network</span><span class="auth pin">pin</span></div>
+        <div class="tool"><span>scan_rf_environment</span><span class="auth pin">pin</span></div>
+        <div class="tool"><span>get_tracker_following_events</span><span class="auth read">read</span></div>
+        <div class="tool"><span>get_drone_perimeter_breaches</span><span class="auth read">read</span></div>
+        <div class="tool"><span>import_rsi_signatures</span><span class="auth pin">pin</span></div>
+        <div class="tool"><span>list_rsi_signatures</span><span class="auth read">read</span></div>
+      </div>
+      <p class="mono" style="color:#8A8E90;margin-top:16px;line-height:1.7">Resources <span style="color:#E6E7E2">tvbnb://property/{id}/snapshot · devices · policy · audit-summary · reports</span><br>Prompts <span style="color:#E6E7E2">prepare_unit_for_guest · investigate_unknown_device · generate_turnover_report · review_tv_privacy_settings</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="report">
+  <div class="wrap report">
+    <div>
+      <p class="label">Evidence, not assurances</p>
+      <h2 style="margin-top:16px">A turnover report you can hand to a guest, a manager, or a lawyer.</h2>
+      <p class="lede" style="margin-top:18px">Every report is JSON plus a PDF. The payload is hashed, signed with a device-held Ed25519 key, and verifiable offline with a 60-line script and the property's public key. Change one field and verification fails.</p>
+      <div class="checks">
+        <div class="check"><p><b>What was connected.</b> Every device, VLAN, open port, protocol and risk score at the time of turnover.</p></div>
+        <div class="check"><p><b>What was restricted.</b> Active policy profile, ruleset hash, blocked-domain counts for the last 24 hours.</p></div>
+        <div class="check"><p><b>What still needs a human.</b> Manual actions the vendor API couldn't do, with the on-remote steps.</p></div>
+        <div class="check r"><p><b>What it can't claim.</b> The limitations block appears in every report, every time.</p></div>
+      </div>
+    </div>
+    <div class="json" aria-label="Sample signed report excerpt"><span class="d">// samples/sample-turnover-report.json (excerpt)</span>
+{
+  <span class="k">"report_id"</span>: <span class="s">"rpt_01M7ZSSZPJ7XJ0V52C6BA3XZK4"</span>,
+  <span class="k">"report_type"</span>: <span class="s">"turnover"</span>,
+  <span class="k">"property"</span>: { <span class="k">"name"</span>: <span class="s">"Lakeview Unit 4"</span>, … },
+  <span class="k">"policy_version"</span>: {
+    <span class="k">"profile"</span>: <span class="s">"conservative"</span>,
+    <span class="k">"ruleset_hash"</span>: <span class="s">"debabb010fc8e0c3…f1f6eac3"</span>
+  },
+  <span class="k">"devices"</span>: [ <span class="d">6 records</span> ],
+  <span class="k">"tv_states"</span>: [ <span class="d">2 normalized TVPrivacyState</span> ],
+  <span class="k">"blocked_domain_stats_24h"</span>: { <span class="k">"acr"</span>: <span class="n">137</span>, … },
+  <span class="k">"open_actions"</span>: [ <span class="d">1 manual step</span> ],
+  <span class="k">"limitations"</span>: [
+    <span class="s">"This audit covers host-controlled network and device settings."</span>,
+    <span class="s">"It does not certify the absence of undisclosed surveillance hardware."</span>,
+    <span class="s">"Software toggles are not equivalent to physical disconnection."</span>
+  ],
+  <span class="k">"payload_hash"</span>: <span class="s">"b3f1e71424e82b2a…e922df67"</span>,
+  <span class="k">"signature"</span>: <span class="s">"66346e36b94d257a…2c9de609"</span>  <span class="d">// Ed25519</span>
+}
+
+<span class="d">$ python scripts/verify_report.py report.json tvbnb_ed25519.pub
+✓ signature valid</span></div>
+  </div>
+</section>
+
+<section class="section tight" id="hardware">
+  <div class="wrap box">
+    <div class="enclosure" aria-hidden="true">
+      <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2d2f"/><stop offset="1" stop-color="#121415"/></linearGradient></defs>
+        <ellipse cx="215" cy="238" rx="170" ry="16" fill="#000" opacity=".18"/>
+        <path d="M60 120 L240 60 L390 110 L210 170 Z" fill="url(#lid)"/>
+        <path d="M60 120 L210 170 L210 226 L60 176 Z" fill="#1a1c1e"/>
+        <path d="M210 170 L390 110 L390 166 L210 226 Z" fill="#0e0f10"/>
+        <g stroke="#3a3e41" stroke-width="2"><path d="M110 118 L260 68"/><path d="M125 123 L275 73"/><path d="M140 128 L290 78"/><path d="M155 133 L305 83"/><path d="M170 138 L320 88"/><path d="M185 143 L335 93"/></g>
+        <path d="M78 134 L160 161 L160 200 L78 173 Z" fill="#d9dbd3"/>
+        <path d="M86 142 L150 163 L150 170 L86 149 Z" fill="#1c1d1c" opacity=".85"/>
+        <path d="M86 152 L140 170 L140 175 L86 157 Z" fill="#1c1d1c" opacity=".5"/>
+        <path d="M86 161 L128 175 L128 180 L86 166 Z" fill="#1c1d1c" opacity=".5"/>
+        <rect x="124" y="176" width="22" height="22" transform="skewY(18)" fill="#1c1d1c" opacity=".85"/>
+        <circle cx="178" cy="183" r="3.5" fill="#27d07c"/><circle cx="188" cy="186.5" r="3.5" fill="#f5b13d"/><circle cx="198" cy="190" r="3.5" fill="#3a3e41"/>
+        <ellipse cx="190" cy="207" rx="8" ry="4" fill="#2a2d2f" stroke="#4a4f52"/>
+        <g fill="#2a2d2f" stroke="#4a4f52" stroke-width="1"><path d="M236 182 L256 175 L256 189 L236 196 Z"/><path d="M262 173 L282 166 L282 180 L262 187 Z"/><path d="M292 163 L306 158 L306 166 L292 171 Z"/></g>
+        <g stroke="#1a1c1e" stroke-width="5" stroke-linecap="round"><path d="M340 128 L340 40"/><path d="M362 121 L362 50"/><path d="M384 113 L384 58"/></g>
+        <g stroke="#3a3e41" stroke-width="2" stroke-linecap="round"><path d="M340 128 L340 40"/><path d="M362 121 L362 50"/><path d="M384 113 L384 58"/></g>
+        <g font-family="JetBrains Mono, monospace" font-size="9" fill="#6b6f72"><text x="20" y="262">180 × 120 × 40 mm · fanless · tamper-evident seal</text><text x="20" y="276">RPi CM5 · 2× GbE · Wi-Fi 6 · TPM 2.0 · e-paper status</text></g>
+      </svg>
+    </div>
+    <div>
+      <p class="label">Hardware reference design</p>
+      <h2 style="margin-top:16px">Fanless. Local-first. Fails safe.</h2>
+      <p class="lede" style="margin-top:18px">A Raspberry Pi Compute Module 5 on a dual-Gigabit carrier, a TPM for sealed signing keys, an e-paper panel for guests, a physical Guest Privacy Mode button, and a small UPS so policy and logging survive a brownout. If the policy engine fails, high-risk devices stay isolated.</p>
+      <div class="specs" style="margin-top:26px">
+        <div class="spec"><div class="k">Compute</div><div class="v">RPi CM5 · 8 GB · 32 GB eMMC</div></div>
+        <div class="spec"><div class="k">Network</div><div class="v">2× GbE · 802.1Q trunk · Wi-Fi 6</div></div>
+        <div class="spec"><div class="k">Trust</div><div class="v">TPM 2.0 · Ed25519 · secure boot</div></div>
+        <div class="spec"><div class="k">Storage</div><div class="v">500 GB NVMe + recovery SD</div></div>
+        <div class="spec"><div class="k">Power</div><div class="v">4.5 W idle · 9 Wh UPS</div></div>
+        <div class="spec"><div class="k">BOM</div><div class="v">≈ USD $388 at 1 · $279 at 1k</div></div>
+      </div>
+      <p class="mono" style="color:var(--mute);margin-top:16px">Reference design, MVP volume. Not yet FCC/CE certified. STL, BOM and power budget ship in the repo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section honest" id="honest">
+  <div class="wrap">
+    <p class="label">The honest product boundary</p>
+    <h2 style="margin-top:16px;max-width:24ch">What TVBNB will never claim.</h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card">
+        <h3>It does</h3>
+        <ul>
+          <li>Audit and restrict host-controlled IP devices on the entertainment network</li>
+          <li>Detect RF-broadcasting trackers and Remote-ID drones nearby</li>
+          <li>Record exactly what was changed, by whom, with what authorization</li>
+          <li>Tell guests, in plain language, what is restricted and how to ask for more</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>It does not</h3>
+        <ul class="no">
+          <li>Certify the absence of hidden cameras or microphones. Wired, RF-silent and dormant devices are outside its reach.</li>
+          <li>Record guests, inspect guest devices, store browsing or streaming history, or capture screens or audio.</li>
+          <li>Bypass TV vendor security or present a manual step as an automated success.</li>
+          <li>Offer legal advice or compliance certification.</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="quote">“Software toggles are not equivalent to physical disconnection.”<small>Printed in every turnover report, the onboarding flow, and the guest wall display.</small></blockquote>
+  </div>
+</section>
+
+<section class="section price" id="pricing">
+  <div class="wrap">
+    <p class="label">Pricing</p>
+    <h2 style="margin-top:16px;max-width:26ch">Hardware once. A small subscription for blocklists, adapters and reports.</h2>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card">
+        <span class="chip na">TVBNB · network</span>
+        <div class="amt">$388<small>hardware</small></div>
+        <div class="per">+ $19 / month per property</div>
+        <ul><li>5 TV adapters + capability registry</li><li>DNS + firewall policy profiles</li><li>Signed turnover reports</li><li>Dashboard, wall display, 11 MCP tools</li></ul>
+      </div>
+      <div class="card feat">
+        <span class="chip auto">Bundle · TVBNB + RFBNB</span>
+        <div class="amt">$449<small>hardware</small></div>
+        <div class="per">+ $24 / month per property · saves $4</div>
+        <ul><li>Everything in TVBNB</li><li>BLE tracker + Remote ID drone detection</li><li>RSI signature import</li><li>16 MCP tools, both layers in one box</li></ul>
+      </div>
+      <div class="card">
+        <span class="chip na">RFBNB · add-on</span>
+        <div class="amt">$95<small>hardware</small></div>
+        <div class="per">+ $9 / month per property</div>
+        <ul><li>Field upgrade: plug in, activate</li><li>RTL-SDR v4 + nRF52840 + GNSS</li><li>Same dashboard and reports</li><li>5 MCP tools</li></ul>
+      </div>
+    </div>
+    <p class="mono" style="color:var(--mute);margin-top:18px">Prices in USD at prototype volume. Property managers with 5–200 units: ask about fleet pricing.</p>
+  </div>
+</section>
+
+<section class="section tight" id="pilot" style="padding-bottom:100px">
+  <div class="wrap">
+    <div class="plate-cta">
+      <div>
+        <p class="label">Pilot programme</p>
+        <h2 style="margin-top:16px">Seeding 10–25 properties for a 90-day pilot.</h2>
+        <p class="prose" style="margin-top:16px">Hardware at cost. Three months of subscription included. You get a signed report after every turnover and a direct line to the people building it. We get real TVs, real guests, and real feedback. There are more than eight million Airbnb listings; we're starting with twenty-five.</p>
+        <div class="ctas">
+          <a class="btn btn-light" href="mailto:hello@tvbnb.tech?subject=TVBNB%20pilot%20request"><span class="led"></span>Request a pilot unit</a>
+          <a class="btn btn-outline-light demo-link" href="#"><span class="led"></span>Try the live demo first</a>
+        </div>
+      </div>
+      <div>
+        <div class="fact"><span>Status</span><span>v0.1 MVP · working build</span></div>
+        <div class="fact"><span>Test suite</span><span>120 pytest cases passing</span></div>
+        <div class="fact"><span>MCP surface</span><span>16 tools · 5 resources · 4 prompts</span></div>
+        <div class="fact"><span>TV platforms</span><span>Samsung · LG · Roku · Google · Fire</span></div>
+        <div class="fact"><span>Report signing</span><span>Ed25519 · hash-chained audit</span></div>
+        <div class="fact"><span>Cloud required</span><span>no</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>© 2026 TVBNB · Block · Nosy · Broadcasts · <a href="mailto:hello@tvbnb.tech">hello@tvbnb.tech</a></div>
+    <div class="mono">Built live on .tech for the <a href="https://noexcuses.get.tech" rel="noopener">No Excuses Fund</a> · cohort one</div>
+  </div>
+</footer>
+
+<script>
+  // One place to point every demo button at the running dashboard.
+  // Keep the product on the same .tech domain (a subdomain is fine) to satisfy the fund's rules.
+  const DEMO_URL = "https://app.tvbnb.tech/";
+  document.querySelectorAll(".demo-link").forEach(a => { a.href = DEMO_URL; a.target = "_blank"; a.rel = "noopener"; });
+
+  // The faceplate: an e-paper guest display running one turnover, with the real refresh flicker.
+  (() => {
+    const ep = document.getElementById("epaper"), body = document.getElementById("ep-body"), mode = document.getElementById("ep-mode"), clock = document.getElementById("ep-clock");
+    const leds = { guest: document.getElementById("led-guest"), alert: document.getElementById("led-alert") };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tick = () => { const d = new Date(); clock.textContent = String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+    tick(); setInterval(tick, 15000);
+    const qr = () => { let s = '<div class="ep-qr">'; const seed = [1,1,1,0,1,0,1, 1,0,1,0,0,1,1, 1,1,1,0,1,1,0, 0,0,0,1,0,0,1, 1,1,1,0,1,0,1, 1,0,1,0,1,1,0, 1,1,1,0,0,1,1]; for (const b of seed) s += '<i class="' + (b ? "" : "o") + '"></i>'; return s + "</div>"; };
+    const frames = [
+      { mode: "Maintenance", led: {guest:"", alert:""}, hold: 3600, html: '<div class="ep-row"><span>Scanning entertainment VLAN</span><span>10.20.30.0/24</span></div><div class="ep-row"><span>devices found</span><b id="ep-count">0</b></div><div class="ep-bar"><i id="ep-prog"></i></div>',
+        after: () => { requestAnimationFrame(() => { const p = document.getElementById("ep-prog"); if (p) p.style.width = "100%"; }); let n = 0; const c = document.getElementById("ep-count"); const iv = setInterval(() => { n++; if (c) c.textContent = n; if (n >= 6) clearInterval(iv); }, 260); } },
+      { mode: "Audit", led: {guest:"", alert:"on-a blink"}, hold: 3400, html: '<div class="ep-row"><span>6 devices · 2 TVs · 1 speaker · 1 stick</span></div><div class="ep-row"><span>living-room-tv (Samsung)</span><b>ACR on · voice on</b></div><div class="ep-row"><span>master-bedroom-tv (LG)</span><b>voice on</b></div><div class="ep-row"><span>! unknown 10.20.30.49 · RTSP</span><b>held for host</b></div>' },
+      { mode: "Applying profile", led: {guest:"", alert:"on-a"}, hold: 3400, html: '<div class="ep-row"><span>guest_conservative</span><span>host PIN ✓</span></div><div class="ep-row"><span>living-room-tv</span><b>applied 4/5</b></div><div class="ep-row"><span>master-bedroom-tv</span><b>applied 3/3</b></div><div class="ep-row"><span>diagnostics upload</span><b>manual step owed</b></div>' },
+      { mode: "Guest privacy mode", led: {guest:"on-g", alert:"on-a"}, hold: 4200, html: '<div class="ep-big">Privacy mode on</div><div class="ep-row"><span>TV content recognition</span><b>blocked</b></div><div class="ep-row"><span>Voice assistant · remote mgmt</span><b>off · blocked</b></div><div class="ep-row"><span>Trackers following you</span><b>none seen</b></div>' },
+      { mode: "Report signed", led: {guest:"on-g", alert:""}, hold: 4600, html: '<div class="ep-row"><span>rpt_01M7ZSSZPJ7X…</span><b>Ed25519 ✓</b></div><div class="ep-row"><span>1 manual step for the host</span></div><div class="ep-row"><span>Does not certify absence of<br>hidden cameras.</span></div><div class="ep-row" style="margin-top:4px"><span>Scan for the privacy notice →</span></div>' + qr() },
+    ];
+    let i = reduce ? 3 : 0;
+    const show = () => {
+      const f = frames[i];
+      if (!reduce) { ep.classList.remove("refresh"); void ep.offsetWidth; ep.classList.add("refresh"); }
+      mode.textContent = f.mode; body.innerHTML = f.html;
+      leds.guest.className = "led-item " + f.led.guest; leds.alert.className = "led-item " + f.led.alert;
+      if (f.after && !reduce) f.after();
+    };
+    show();
+    if (!reduce) {
+      const step = () => { if (!document.hidden) { i = (i + 1) % frames.length; show(); } setTimeout(step, frames[i].hold); };
+      setTimeout(step, frames[0].hold);
+    }
+  })();
+</script>
+</body>
+</html>
