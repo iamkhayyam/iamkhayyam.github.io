@@ -5,15 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Khayyam Wakil · Speaking · mock-up B</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..600&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&text=BELIEVE&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/helix-mono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/allo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Type, chosen in the font tester on 2026-12-07: Helix Mono headings at 450 with -0.02em
+   spacing, Allo for everything else. Both SIL OFL, self-hosted (licences in fonts/licenses). */
+@font-face { font-family:"Allo"; src:url("fonts/allo-variable.woff2") format("woff2"); font-weight:100 900; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-Light.woff2") format("woff2"); font-weight:300; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-Regular.woff2") format("woff2"); font-weight:400; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-Medium.woff2") format("woff2"); font-weight:500; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-Bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-Italic.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:"Helix Mono"; src:url("fonts/helix-mono-BoldItalic.woff2") format("woff2"); font-weight:700; font-style:italic; font-display:swap; }
+</style>
 <style>
 :root {
   --ink:#05021a; --white:#fff; --cyan:#a6f4f0; --coral:#ff8674;
   --rule:rgba(255,255,255,.55); --faint:rgba(255,255,255,.16);
   --walk:33vh;
-  --display:"Josefin Sans","Albert Sans",sans-serif; --body:"Albert Sans",system-ui,sans-serif;
+  --display:"Helix Mono",ui-monospace,monospace; --body:"Allo",system-ui,sans-serif;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; scroll-padding-top:84px; }
@@ -188,6 +202,10 @@ footer img { width:90px; }
   html { scroll-behavior:auto; }
   .cover i { animation:none; }
 }
+/* "BELIEVE" stays in the deck's own bold geometric caps, whatever the headings use. */
+.mb b { font-family:"Josefin Sans", var(--display); }
+/* Headings in the chosen setting. The emphasised word and the bold "BELIEVE" keep their own. */
+h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, footer a { font-weight:450; letter-spacing:-.02em; }
 </style>
 </head>
 <body>
