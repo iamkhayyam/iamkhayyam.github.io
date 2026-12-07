@@ -339,7 +339,7 @@ Software from Knowware Ventures (Calgary, AB) — small tools, each designed so 
 - **Proper Feedback** — Organizational feedback. A phone number your people can call: voices masked, numbers hashed, honesty made sayable. For schools, teams, and cities. · properfeedback.com
 - **Better Letter** — Publishing. A newsletter platform you own outright: your CMS, your list, your payment rail. Flat fee, no revenue share. · betterletter.io
 - **Secretly Sovereign** — Data sovereignty. File sync and share where residency, processing locality, and key ownership are architectural properties, not policy documents. · domain tba
-- **ARC** — Evidentiary infrastructure. Two products, one anchor: Proof timestamps records on Bitcoin; Cadence makes time tracking itself audit-grade evidence. · arcproof.ing
+- **ARC Proof** — Evidentiary infrastructure. Two products, one anchor: Proof timestamps records on Bitcoin; Cadence makes time tracking itself audit-grade evidence. · arcproof.ing
 - **PSA.XYZ** — Public voice. A free anonymous public voicemail archive: call, speak, publish. No login, no algorithm. · psa.xyz
 - **Claudacio.us** — Social bookmarking. del.icio.us reborn: save in one move, agents tag and summarize, curators you follow surface what's worth reading. · claudacio.us
 - **Herd Boss** — Idle ranching tycoon (clicker game). Click the cow, build a ranching empire, chase a billion head, prestige for DNA. · https://herdboss.cachecow.io
