@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Khayyam Wakil · Speaking · mock-up B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..600&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('anim')</script>
+<style>
+:root {
+  --ink:#05021a; --white:#fff; --cyan:#a6f4f0; --coral:#ff8674;
+  --rule:rgba(255,255,255,.55); --faint:rgba(255,255,255,.16);
+  --walk:33vh;
+  --display:"Josefin Sans","Albert Sans",sans-serif; --body:"Albert Sans",system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; scroll-padding-top:84px; }
+body { background:var(--ink); color:var(--white); font-family:var(--body); font-weight:300; font-size:18px; line-height:1.55; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+ul { list-style:none; }
+.wrap { max-width:1240px; margin:0 auto; padding:0 clamp(18px,5vw,56px); }
+.blend { filter:contrast(1.3); mix-blend-mode:screen; }
+
+header { position:sticky; top:0; z-index:5; background:var(--ink); }
+header .wrap { display:flex; align-items:center; gap:28px; height:72px; }
+header .mark { margin-right:auto; text-decoration:none; white-space:nowrap; font-weight:400; }
+header nav { display:flex; gap:26px; font-size:16px; }
+header nav a { text-decoration:none; opacity:.75; transition:opacity .2s; }
+header nav a:hover { opacity:1; }
+.btn { display:inline-block; white-space:nowrap; text-decoration:none; font-weight:500; font-size:16px; line-height:1; padding:13px 22px; border-radius:100px; background:var(--coral); color:var(--ink); transition:background-color .2s, box-shadow .2s; }
+.btn:hover { background:var(--white); }
+.btn.line { background:none; color:var(--white); box-shadow:inset 0 0 0 1px var(--rule); }
+.btn.line:hover { box-shadow:inset 0 0 0 1px var(--white); }
+
+/* Every section answers one question a booker asks. The rule above it draws itself in. */
+section { padding:0 0 clamp(72px,10vw,136px); }
+.q { position:relative; padding-top:16px; margin-bottom:clamp(30px,4.4vw,60px); font:italic 300 21px/1.3 var(--display); }
+.q > span:first-child { color:rgba(255,255,255,.8); }
+.q::before { content:""; position:absolute; inset:0 0 auto 0; height:1px; background:var(--rule); transform-origin:left; transform:scaleX(var(--line,1)); }
+/* GSAP moves these (see the script). The ink keeps the blended GIFs clean while their box
+   is moving, and the hero stays hidden until its entrance has taken its starting positions. */
+.talk, .mb, .walk, footer a { background:var(--ink); }
+.hero h1 .w { display:inline-block; }
+/* With inertia scrolling on, the page moves inside a fixed frame: the header is fixed above
+   it, and the hero is held by GSAP because sticky cannot work in there. */
+.smooth { scroll-behavior:auto; }
+.smooth header { position:fixed; left:0; right:0; }
+.smooth #smooth-content { padding-top:72px; }
+.smooth .hero .pin { position:relative; top:auto; }
+.anim .hero h1, .anim .hero .lede, .anim .hero .row, .anim .walk { visibility:hidden; }
+
+h1, h2, h3 { font-family:var(--display); font-weight:100; line-height:1.02; letter-spacing:-.01em; }
+h1 { font-size:clamp(52px,8vw,124px); }
+h1 em { font-style:normal; font-weight:300; color:var(--coral); }
+h2 { font-size:clamp(46px,6.4vw,96px); }
+h3 { font-size:clamp(38px,4.6vw,66px); }
+.caps { font:500 13px/1.4 var(--body); letter-spacing:.16em; text-transform:uppercase; }
+
+.hero .grid { display:grid; grid-template-columns:1.5fr 1fr; gap:32px; align-items:center; min-height:calc(100vh - 250px); }
+/* On wide screens the hero pins for --walk of scrolling. The walker keeps walking in place
+   while the scroll carries him backwards, down to nothing; then the page lets go and the
+   four columns arrive. Scrolling back up walks him in again. */
+.hero { padding-bottom:clamp(28px,4vw,52px); }
+@media (min-width:901px) and (min-height:640px) and (prefers-reduced-motion:no-preference) {
+  .hero { height:calc(100vh - 72px + var(--walk)); padding-bottom:0; }
+  .hero .pin { background:var(--ink); position:sticky; top:72px; height:calc(100vh - 72px); display:flex; flex-direction:column; padding-bottom:28px; }
+  .hero .grid { flex:1; min-height:0; }
+  .hero h1 { font-size:clamp(52px, min(8vw, 12.5vh), 124px); }
+}
+.walk { width:100%; aspect-ratio:329/480; max-height:56vh; }
+.walk img { display:block; width:100%; height:100%; object-fit:contain; transform-origin:50% 50%; will-change:transform,opacity; pointer-events:none; }
+.lede { margin:24px 0 32px; max-width:30em; font-size:21px; }
+.row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+.creds { display:grid; grid-template-columns:repeat(4,1fr); gap:0 28px; }
+.creds li { border-top:1px solid var(--faint); padding-top:16px; }
+.creds b { display:block; font:200 clamp(24px,2.4vw,32px)/1.1 var(--display); }
+.creds span { display:block; margin-top:4px; font-size:15px; opacity:.65; }
+
+.wall { display:grid; grid-template-columns:repeat(3,1fr); gap:34px 20px; }
+.wall figure { display:flex; flex-direction:column; min-width:0; }
+.wall .feature { grid-column:span 2; grid-row:span 2; }
+.loop { aspect-ratio:16/10; width:100%; object-fit:cover; background:#000; display:block; }
+.wall .feature .loop { flex:1; min-height:0; aspect-ratio:auto; height:0; }
+.wall strong { display:block; margin-top:12px; font-size:21px; font-weight:400; }
+.wall .feature strong { font:200 clamp(28px,3vw,40px)/1.1 var(--display); margin-top:16px; }
+.wall figcaption span { display:block; color:var(--cyan); font-size:16px; }
+
+.talk { display:grid; grid-template-columns:200px 1fr 1fr; gap:24px 56px; align-items:start; padding:52px 0; border-top:1px solid var(--faint); }
+.talk:first-of-type { border-top:0; padding-top:0; }
+.talk:last-of-type { padding-bottom:0; }
+.talk > img, .talk > .loop { width:100%; aspect-ratio:1; }
+.talk > img { object-fit:contain; }
+.talk p { margin-top:16px; max-width:26em; }
+.talk .from { font-size:15px; opacity:.65; }
+.talk h4 { color:var(--cyan); margin-bottom:8px; }
+.talk li { padding:12px 0; border-bottom:1px solid var(--faint); }
+
+.see { display:grid; grid-template-columns:1.7fr 1fr; gap:48px; align-items:center; }
+.frame { aspect-ratio:16/9; border:1px solid var(--rule); display:grid; place-content:center; justify-items:center; text-align:center; padding:20px; gap:10px; }
+.play { width:78px; height:78px; border-radius:50%; border:1px solid var(--white); display:grid; place-items:center; }
+.play::after { content:""; border-left:20px solid var(--white); border-block:13px solid transparent; margin-left:6px; }
+.see h3 { font-size:44px; margin-bottom:6px; }
+.see div > div + div { margin-top:28px; padding-top:28px; border-top:1px solid var(--faint); }
+
+.book { display:grid; grid-template-columns:1.3fr auto; gap:48px; align-items:center; }
+.book p { margin-top:18px; max-width:30em; }
+.book .facts { color:var(--cyan); font-size:16px; }
+.book .row { margin-top:28px; }
+.cover { width:clamp(220px,24vw,300px); aspect-ratio:2/3; border:1px solid var(--rule); padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+.cover b { font:200 34px/1 var(--display); }
+.cover i { flex:1; margin:18px 0; background:repeating-linear-gradient(var(--white) 0 1px, transparent 1px 9px); animation:slide 6s linear infinite; }
+.cover small { font-size:14px; opacity:.7; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+@keyframes slide { to { background-position:0 45px; } }
+
+.adv { display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(32px,6vw,88px); align-items:start; }
+.adv .lead p { margin-top:14px; font-size:21px; max-width:20em; }
+.adv .lead h3 { margin-top:36px; padding-top:32px; border-top:1px solid var(--faint); }
+.adv .lead .years { color:var(--cyan); font-size:16px; margin-top:8px; }
+.roles li { display:grid; grid-template-columns:1fr auto; gap:2px 20px; padding:13px 0; border-bottom:1px solid var(--faint); align-items:baseline; }
+.roles li:first-child { padding-top:0; }
+.roles b { font-weight:400; }
+.roles span { grid-column:1; font-size:15px; opacity:.65; }
+.roles time { grid-row:1; grid-column:2; font-size:15px; color:var(--cyan); white-space:nowrap; }
+.more { display:inline-block; margin-top:22px; font-size:16px; text-underline-offset:4px; }
+
+.count { margin-bottom:28px; font-size:21px; }
+.count b { font:200 clamp(46px,6.4vw,96px)/1 var(--display); margin-right:.12em; }
+.gigs li { display:grid; grid-template-columns:64px 1.5fr 1fr 84px; gap:2px 28px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--faint); }
+.gigs time { color:var(--cyan); font-size:15px; }
+.gigs b { font-weight:400; }
+.gigs span { font-size:15px; opacity:.65; }
+.gigs i { font:500 12px/1.4 var(--body); letter-spacing:.14em; text-transform:uppercase; text-align:right; opacity:.8; }
+.all summary { display:inline-block; margin-top:22px; font-size:16px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; list-style:none; }
+.all summary::-webkit-details-marker { display:none; }
+.all[open] summary { display:none; }
+
+.quotes { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.empty { border:1px dashed var(--rule); padding:26px; min-height:160px; display:flex; flex-direction:column; justify-content:space-between; color:rgba(255,255,255,.7); font-size:16px; }
+.press { margin-top:52px; display:flex; flex-wrap:wrap; gap:10px 40px; font:200 clamp(22px,2.4vw,30px)/1.2 var(--display); }
+.bio { margin-top:48px; max-width:34em; font-size:clamp(20px,2.1vw,26px); line-height:1.45; }
+.small { margin-top:16px; font-size:16px; color:rgba(255,255,255,.7); }
+
+/* Make Believe, rebuilt from slide 3 of the deck: lettering GIF, bold caps, underline GIF. */
+.close { text-align:center; }
+.mb { width:min(540px,88%); margin:0 auto; }
+.mb img { display:block; }
+.mb .make { width:100%; margin:-9% 0 -21%; }
+.mb b { display:block; position:relative; font:700 clamp(44px,8.4vw,104px)/1 var(--display); letter-spacing:.13em; text-indent:.13em; text-transform:uppercase; }
+.mb .under { width:100%; aspect-ratio:8/1; object-fit:cover; margin-top:-3%; }
+.close .caps { margin:34px 0 30px; color:rgba(255,255,255,.75); }
+.close .btn { font-size:clamp(17px,2.2vw,24px); padding:20px 32px; }
+
+footer { border-top:1px solid var(--rule); }
+footer a { display:flex; align-items:center; justify-content:center; gap:20px; padding:40px 0; text-decoration:none; font:100 36px/1 var(--display); }
+footer img { width:90px; }
+
+.note { display:inline-block; vertical-align:middle; font:500 11px/1.4 ui-monospace,Menlo,monospace; font-style:normal; background:#ffe45c; color:#1b1600; padding:3px 8px; border-radius:4px; letter-spacing:0; text-transform:none; opacity:1; }
+.no-notes .note { display:none; }
+.tools { position:fixed; right:14px; bottom:14px; z-index:9; display:flex; gap:8px; }
+.tools button { font:400 13px var(--body); border-radius:100px; padding:9px 14px; cursor:pointer; border:1px solid var(--rule); background:var(--ink); color:var(--white); }
+.still-mode .cover i { animation:none; }
+
+@media (max-width:900px) {
+  header nav { display:none; }
+  .hero .grid, .see, .book, .adv { grid-template-columns:1fr; }
+  .walk { max-height:320px; }
+  .creds { grid-template-columns:1fr 1fr; gap:22px 24px; }
+  .wall { grid-template-columns:1fr 1fr; }
+  .wall .feature { grid-row:auto; }
+  .wall .feature .loop { flex:none; height:auto; aspect-ratio:16/9; }
+  .talk { grid-template-columns:1fr; }
+  .gigs li { grid-template-columns:52px 1fr; gap:2px 14px; }
+  .gigs span, .gigs i { grid-column:2; text-align:left; }
+  .talk > img, .talk > .loop { width:150px; }
+  .quotes { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+  .wall { grid-template-columns:1fr; }
+  .wall .feature { grid-column:auto; }
+  footer { padding-bottom:64px; }
+  footer a { font-size:26px; gap:12px; }
+  footer img { width:60px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .cover i { animation:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="index.html">Khayyam Wakil</a>
+    <nav><a href="#work">Work</a><a href="#talks">Talks</a><a href="#stages">Stages</a><a href="#knowware">Knowware</a><a href="#advisory">Advisory</a></nav>
+    <a class="btn" href="#book">Book Khayyam</a>
+  </div>
+</header>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+<main>
+<section class="hero">
+  <div class="wrap pin">
+    <p class="q"><span>Who am I?</span></p>
+    <div class="grid">
+      <div>
+        <h1>How to build what <em>nobody</em> has built.</h1>
+        <p class="lede">Award-winning storyteller, three-time founder and the author of <i>Knowware</i>. Talks on systems of intelligence, world’s firsts and serious play.</p>
+        <div class="row"><a class="btn" href="#book">Book Khayyam</a><a class="btn line" href="#work">Watch the work</a></div>
+      </div>
+      <div class="walk"><img class="blend anim" src="assets/walker.gif" data-still="assets/walker.png" alt="A line-drawn figure in a round hat, walking"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <ul class="creds">
+      <li><b>Award-winning</b><span>Immersive storytelling</span></li>
+      <li><b>United Nations</b><span>Special Envoy to End Malaria, 2010–2015</span></li>
+      <li><b>SXSW</b><span>Advisory Board, 2019–2024</span></li>
+      <li><b>Knowware</b><span>Author</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="q"><span>What does that look like?</span> <span class="note">Confirm your role, the figures and permission for each clip</span></p>
+    <div class="wall">
+      <figure class="feature"><video class="loop" muted loop playsinline preload="none" data-id="469a3c5b-171e-4ae4-9bb6-5cf4b7215ee5" data-start="63" data-w="1280"></video><figcaption><strong>AMEX Unstaged: Taylor Swift</strong><span>First Emmy for immersive media</span></figcaption></figure>
+      <figure><video class="loop" muted loop playsinline preload="none" data-id="42ed6b92-c106-4525-82ba-ab7858cb8704" data-start="33"></video><figcaption><strong>Volvo Trucks: Live Test Series</strong><span>Cannes Lions Grand Prix <b class="note">Agency credit needed</b></span></figcaption></figure>
+      <figure><video class="loop" muted loop playsinline preload="none" data-id="d62fbd21-c8cb-4ed9-b106-66119dfed738" data-start="5"></video><figcaption><strong>Doritos #Boldstage</strong><span>A 62-foot vending machine run by tweets</span></figcaption></figure>
+      <figure><video class="loop" muted loop playsinline preload="none" data-id="6d497b08-df58-460d-9822-5c08527dbf7a" data-start="18"></video><figcaption><strong>Lloyds TSB Torchview</strong><span>Cannes Lions bronze</span></figcaption></figure>
+      <figure><video class="loop" muted loop playsinline preload="none" data-id="a757e382-9ae2-4270-b284-223c7ee3fc7f" data-start="49"></video><figcaption><strong>Coca-Cola Go4Gold</strong><span>100% completion</span></figcaption></figure>
+      <figure><video class="loop" muted loop playsinline preload="none" data-id="bc2c29ef-4ef6-434d-b0c4-42b8b170b271" data-start="63"></video><figcaption><strong>Telus</strong><span>87% employee satisfaction</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="talks">
+  <div class="wrap">
+    <p class="q"><span>What do I talk about?</span> <span class="note">Draft copy: edit freely</span></p>
+
+    <article class="talk">
+      <img class="blend anim" src="assets/glass.gif" data-still="assets/glass.png" alt="">
+      <div>
+        <h3>Systems of intelligence</h3>
+        <p>The tools we think with are no longer separate from the thinking. What that changes for the people who have to decide.</p>
+        <p class="from">From <i>Knowware</i> and edge AI for livestock at CacheCow.</p>
+      </div>
+      <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Find the missing feedback loop</li><li>Tell automation apart from coordination</li><li>Choose the first loop worth closing</li></ul></div>
+    </article>
+
+    <article class="talk">
+      <img class="anim" src="assets/eyes.gif" data-still="assets/eyes.png" alt="">
+      <div>
+        <h3>World’s firsts</h3>
+        <p>How work with no precedent gets approved, built and seen.</p>
+        <p class="from">From AMEX Unstaged, Doritos, Lloyds and more.</p>
+      </div>
+      <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Pitch an idea with nothing to compare it to</li><li>Design a public test that can’t be faked</li><li>Plan for it failing in front of everyone</li></ul></div>
+    </article>
+
+    <article class="talk">
+      <video class="loop" muted loop playsinline preload="none" data-id="a757e382-9ae2-4270-b284-223c7ee3fc7f" data-start="54"></video>
+      <div>
+        <h3>Serious play</h3>
+        <p>What happens when training turns into a game people actually finish.</p>
+        <p class="from">From Coca-Cola, Telus and The Belief Project.</p>
+      </div>
+      <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Turn a curriculum into something people return to</li><li>Use play to turn managers into coaches</li><li>Measure whether anything changed</li></ul></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="q"><span>Can I see you speak?</span></p>
+    <div class="see">
+      <div class="frame">
+        <div class="play" aria-hidden="true"></div>
+        <strong>Elevate 2022 keynote</strong>
+        <span class="note">Needs: a short cut, Elevate’s OK, and the published title</span>
+      </div>
+      <div>
+        <div><h3>Keynote</h3><p>One of the three talks, shaped to your audience.</p></div>
+        <div><h3>Moderator</h3><p>Chairing panels and firesides, including two sessions at Consensus 2022.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stages">
+  <div class="wrap">
+    <p class="q"><span>Where have I spoken?</span> <span class="note">Taken from your live Speaking page</span></p>
+    <p class="count"><b>34</b> talks, panels and chairs, 2010–2022</p>
+    <ul class="gigs">
+          <li><time>2022</time><b>Serious Play: Gaming the Way to Wellness</b><span>Elevate Festival · Toronto</span><i>Keynote</i></li>
+          <li><time>2022</time><b>Using DAOs to Develop Medicine</b><span>Consensus by CoinDesk · Austin</span><i>Chair</i></li>
+          <li><time>2022</time><b>DAOs and the Creative Mindset</b><span>Consensus by CoinDesk · Austin</span><i>Panel</i></li>
+          <li><time>2022</time><b>DAOs and Empowering Communities</b><span>Consensus by CoinDesk · Austin</span><i>Chair</i></li>
+          <li><time>2022</time><b>Web3 Playbooks for Nonprofits</b><span>DAO Camp</span><i>Talk</i></li>
+          <li><time>2021</time><b>Augmented Humanity: A Natural Consequence of the Metaverse</b><span>NFTCON</span><i>Chair</i></li>
+          <li><time>2018</time><b>Large-Scale XR Entertainment: Beyond Mobile and Into Mainstream Cinema</b><span>On the Lot @ Paramount Studios</span><i>Chair</i></li>
+          <li><time>2018</time><b>Experiential VR/AR Marketing</b><span>VR Fest @ CES · Las Vegas</span><i>Chair</i></li>
+          <li><time>2018</time><b>Fireside Chat</b><span>VR Fest @ CES · Las Vegas</span><i>Panel</i></li>
+          <li><time>2017</time><b>Virtual Psychedelics: How VR Affects Your Brain</b><span>SXSW · Austin</span><i>Panel</i></li>
+    </ul>
+    <details class="all">
+      <summary>Show the other 24</summary>
+      <ul class="gigs">
+          <li><time>2017</time><b>How VR Technology Transforms Our Life</b><span>Next: Content Conference @ KOCCA · Seoul</span><i>Keynote</i></li>
+          <li><time>2017</time><b>Building Revenue in Virtual Reality</b><span>Future Reality Theatre @ IBC · Amsterdam</span><i>Talk</i></li>
+          <li><time>2017</time><b>The Producers Point of View</b><span>Future Reality Theatre @ IBC · Amsterdam</span><i>Chair</i></li>
+          <li><time>2017</time><b>Been There, Done That</b><span>Future Reality Theatre @ IBC · Amsterdam</span><i>Chair</i></li>
+          <li><time>2017</time><b>Visualizations in AR &amp; VR</b><span>K-Global Silicon Valley @ KOTRA · Santa Clara</span><i>Chair</i></li>
+          <li><time>2017</time><b>New Realities of Art and Technology</b><span>AI.LA New Realities · Los Angeles</span><i>Panel</i></li>
+          <li><time>2017</time><b>Introducing the Live Planet System</b><span>Virtual Reality NYC (NYVR)</span><i>Demo</i></li>
+          <li><time>2017</time><b>How To Live Stream 360 Video Right</b><span>Immersive Shooter @ NAB · Las Vegas</span><i>Panel</i></li>
+          <li><time>2017</time><b>Live-Streaming Stereo 360 as a New Platform</b><span>Mettle Showcase @ NAB · Las Vegas</span><i>Demo</i></li>
+          <li><time>2017</time><b>Creating Authentic Experiences in VR</b><span>VR Fest @ CES · Las Vegas</span><i>Panel</i></li>
+          <li><time>2016</time><b>VR and Movies in Hollywood</b><span>Slush Play · Reykjavik</span><i>Fireside</i></li>
+          <li><time>2016</time><b>15 Minutes to Fame</b><span>IBC Future Zone Theatre · Amsterdam</span><i>Talk</i></li>
+          <li><time>2016</time><b>CG Humans: Integration of the Virtual Character in Film</b><span>Digital Hollywood · Los Angeles</span><i>Panel</i></li>
+          <li><time>2016</time><b>Emerging Trends: Big Data, Robotics, VR and IoT</b><span>SUP-X: Startup Expo · Ft. Lauderdale</span><i>Panel</i></li>
+          <li><time>2014</time><b>Video Killed the Marketing Star: The Content Revolution</b><span>Fuze Conference · Saskatoon</span><i>Talk</i></li>
+          <li><time>2013</time><b>Immersive Media: A Story To Tell</b><span>MLOVE ConFestival USA · Monterrey</span><i>Talk</i></li>
+          <li><time>2013</time><b>Immersive Media: More Show, Less Talk</b><span>NAB @ Akamai Stage · Las Vegas</span><i>Talk</i></li>
+          <li><time>2012</time><b>Leading Edge and Emerging Technologies</b><span>Advertising Week @ NASDAQ Stage · New York</span><i>Talk</i></li>
+          <li><time>2012</time><b>Homeless With Means: The Joys of Location Independence</b><span>MOSO Conference · Saskatoon</span><i>Talk</i></li>
+          <li><time>2011</time><b>Knock Your Next Pitch Out Of The Park</b><span>WIP: The Muther of All Hackathons · Mountain View</span><i>Talk</i></li>
+          <li><time>2011</time><b>Metrics Shmetrics</b><span>MOSO Conference · Saskatoon</span><i>Talk</i></li>
+          <li><time>2011</time><b>Social Media Showdown</b><span>Likeable U Conference · New York</span><i>Talk</i></li>
+          <li><time>2011</time><b>Social Media Commentary</b><span>Oprah Winfrey Radio · Los Angeles</span><i>Radio</i></li>
+          <li><time>2010</time><b>Social Media for Social Good</b><span>140 Conf · Los Angeles</span><i>Talk</i></li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="knowware">
+  <div class="wrap">
+    <p class="q"><span>Is there a book?</span></p>
+    <div class="book">
+      <div>
+        <h2>Knowware</h2>
+        <p>Systems of Intelligence for the 21st Century. A field guide for anyone who must survive what is coming — and the tools, markets, and institutions they’ll have to think with.</p>
+        <p class="facts">9 chapters · 81 syntheses · print Q1 2027</p>
+        <div class="row"><a class="btn" href="https://knowware.systems/">Read it free</a><a class="btn line" href="https://knowware.systems/">Join the pre-order list</a></div>
+      </div>
+      <div class="cover"><b>Knowware</b><i aria-hidden="true"></i><small>Khayyam Wakil <span class="note">Real cover goes here</span></small></div>
+    </div>
+  </div>
+</section>
+
+<section id="advisory">
+  <div class="wrap">
+    <p class="q"><span>Who asks my advice?</span> <span class="note">Taken from your live Work page: confirm titles and dates</span></p>
+    <div class="adv">
+      <div class="lead">
+        <h2>United Nations</h2>
+        <p>Special Envoy to End Malaria</p>
+        <p class="years">2010–2015</p>
+        <h3>SXSW</h3>
+        <p>Advisory Board</p>
+        <p class="years">2019–2024</p>
+      </div>
+      <div>
+        <ul class="roles">
+          <li><b>AI 2030</b><span>Advisory Board · Washington, DC</span><time>2024 →</time></li>
+          <li><b>GLG Insights</b><span>Advisory Council · New York</span><time>2022–2026</time></li>
+          <li><b>Producers Guild of America</b><span>Jury member, Innovation Award</span><time>2023</time></li>
+          <li><b>The FWA</b><span>Judge and juror</span><time>2020–2026</time></li>
+          <li><b>WonderSeed Foundation</b><span>Board director · Los Angeles</span><time>2021–2024</time></li>
+          <li><b>disguise</b><span>Advisor, LBX · London</span><time>2022 →</time></li>
+          <li><b>Mettle</b><span>Advisor · acquired by Adobe</span><time>2016–2021</time></li>
+        </ul>
+        <a class="more" href="https://iamkhayyam.github.io/work/#advisory">See all 23 advisory and board roles →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="q"><span>Who says so?</span></p>
+    <div class="quotes">
+      <div class="empty"><span>Client quote goes here.</span><span>Name, title, company</span></div>
+      <div class="empty"><span>Event host quote goes here.</span><span>Name, title, event</span></div>
+      <div class="empty"><span>Audience result goes here.</span><span>Name, title, company</span></div>
+    </div>
+    <p class="press"><span>The Wall Street Journal</span><span>TechCrunch</span><span>Fortune</span><span>Slate</span><span>Variety</span></p>
+    <p class="small">On stage at SXSW, Consensus, IBC, CES, NAB, Slush Play and Elevate.</p>
+    <p class="bio">Khayyam Wakil is a cybernetician and three-time founder who builds feedback-driven AI systems. He leads CacheCow, bringing edge intelligence to livestock operations.</p>
+  </div>
+</section>
+
+<section class="close" id="book">
+  <div class="wrap">
+    <p class="q"><span>What does that mean?</span></p>
+    <div class="mb" role="img" aria-label="Make believe">
+      <img class="make blend anim" src="assets/make.gif" data-still="assets/make.png" alt="">
+      <b aria-hidden="true">Believe</b>
+      <img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt="">
+    </div>
+    <p class="caps">SaaS — Storytelling-as-a-Service</p>
+    <a class="btn" href="mailto:booking@iamkhayyam.com">booking@iamkhayyam.com</a>
+    <p class="small">Send the date, the city, who’s in the room and which talk. <span class="note">Address not set up yet</span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a href="https://iamkhayyam.github.io/"><img class="blend anim" src="assets/glass.gif" data-still="assets/glass.png" alt="">Sit with me instead →</a>
+</footer>
+</div></div>
+
+<div class="tools">
+  <button type="button" id="motion">Hold still</button>
+  <button type="button" id="notes">Hide review notes</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollSmoother.min.js"></script>
+<script>
+  const host = 'https://res.cloudinary.com/hcdkt0ybc/video/upload/';
+  const videos = [...document.querySelectorAll('video.loop')];
+  const imgs = [...document.querySelectorAll('img.anim')];
+  const motion = document.getElementById('motion'), notes = document.getElementById('notes');
+  let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const onScreen = new Set();
+  const width = v => v.dataset.w || 720;
+
+  videos.forEach(v => v.poster = `${host}so_${v.dataset.start},c_limit,w_${width(v)}/${v.dataset.id}.jpg`);
+  imgs.forEach(i => i.dataset.moving = i.getAttribute('src'));
+
+  const drive = v => {
+    if (still || !onScreen.has(v)) return v.pause();
+    if (!v.src) v.src = `${host}so_${v.dataset.start},du_6,c_limit,w_${width(v)},q_auto/${v.dataset.id}.mp4`;
+    v.play().catch(() => {});
+  };
+  const watch = new IntersectionObserver(es => es.forEach(e => {
+    e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target);
+    drive(e.target);
+  }), { rootMargin: '100px' });
+  videos.forEach(v => watch.observe(v));
+
+  // Motion. Without GSAP, or with reduced motion on, the page is simply there and still.
+  const root = document.documentElement;
+  if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.remove('anim');
+  else {
+    gsap.registerPlugin(ScrollTrigger);
+    const ease = 'power3.out';
+
+    // Hero entrance: the headline rises word by word, the rest follows.
+    const h1 = document.querySelector('.hero h1');
+    [...h1.childNodes].forEach(node => {
+      if (node.nodeType !== 3) return node.classList.add('w');
+      const words = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part.trim()) return words.append(part);
+        const word = document.createElement('span');
+        word.className = 'w'; word.textContent = part; words.append(word);
+      });
+      node.replaceWith(words);
+    });
+    gsap.timeline({ defaults:{ ease } })
+      .fromTo('.hero h1 .w', { autoAlpha:0, yPercent:60 }, { autoAlpha:1, yPercent:0, duration:1.2, stagger:.07 }, .15)
+      .fromTo('.hero .lede, .hero .row', { autoAlpha:0, y:24 }, { autoAlpha:1, y:0, duration:1.1, stagger:.14 }, .75)
+      .fromTo('.walk', { autoAlpha:0 }, { autoAlpha:1, duration:1.6, ease:'power1.out' }, .5);
+
+    // Wide screens with a mouse or trackpad get inertia scrolling, and the hero is pinned
+    // by GSAP inside it. The walker keeps walking on the spot while the scroll carries him
+    // backwards. The pin holds for the first 30% of his walk-away (he is at 70% size when
+    // it lets go); he finishes shrinking to nothing as the hero scrolls away.
+    gsap.matchMedia().add('(min-width:901px) and (min-height:640px)', () => {
+      const hero = document.querySelector('.hero'), pinned = hero.querySelector('.pin'), bar = document.querySelector('header');
+      const length = () => hero.offsetHeight - pinned.offsetHeight;
+      const top = () => 'top ' + bar.offsetHeight;
+      const smoother = window.ScrollSmoother && ScrollTrigger.isTouch !== 1
+        && (gsap.registerPlugin(ScrollSmoother), ScrollSmoother.create({ wrapper:'#smooth-wrapper', content:'#smooth-content', smooth:1.1 }));
+      if (smoother) {
+        root.classList.add('smooth');
+        ScrollTrigger.create({ trigger:hero, start:top, end:() => '+=' + length(), pin:pinned, pinSpacing:false, invalidateOnRefresh:true });
+        document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
+          const target = document.querySelector(link.getAttribute('href'));
+          if (!target || !root.classList.contains('smooth')) return;
+          event.preventDefault();
+          smoother.scrollTo(target, true, 'top 84px');
+        }));
+      }
+      gsap.timeline({ scrollTrigger:{ trigger:hero, start:top, end:() => '+=' + length() / .3,
+          scrub:smoother ? true : 1, invalidateOnRefresh:true } })
+        .to('.walk img', { scale:0, ease:'none', duration:1 }, 0)
+        .to('.walk img', { opacity:0, ease:'power2.in', duration:1 }, 0)
+        // The headline block stays up through the pin and a little beyond, then fades over
+        // less of the scroll than he takes, so it is gone a little before him.
+        .fromTo('.hero .grid > div:first-child', { autoAlpha:1 },
+                { autoAlpha:0, ease:'power1.in', duration:.5, immediateRender:false }, .34);
+      return () => root.classList.remove('smooth');
+    });
+
+    // Each question's rule paints across as it comes into view, with its label stepping in.
+    gsap.utils.toArray('.q').forEach(q => {
+      gsap.timeline({ scrollTrigger:{ trigger:q, start:'top 90%', once:true } })
+        .fromTo(q, { '--line':0 }, { '--line':1, duration:1.4, ease:'power3.inOut' }, 0)
+        .fromTo(q.children, { autoAlpha:0, x:-18 }, { autoAlpha:1, x:0, duration:.9, ease, stagger:.1 }, .3);
+    });
+
+    // The four credits run in parallax. Each column starts lower than the one before it and
+    // rises faster than the page, so they come up to meet the scroll and land in one line.
+    gsap.utils.toArray('.creds li').forEach((li, i) => {
+      gsap.fromTo(li, { y:() => (i + 1) * Math.min(80, innerHeight * .1), autoAlpha:0 },
+        { y:0, autoAlpha:1, ease:'power2.out',
+          scrollTrigger:{ trigger:'.creds', start:'top bottom', end:'top 55%', scrub:.6, invalidateOnRefresh:true } });
+    });
+
+    // Everything else rises in softly, a few at a time, the first time it is scrolled to.
+    const items = gsap.utils.toArray('.wall figure, .talk, .see > *, .book > *, .count, #stages .wrap > .gigs li, .all, .adv .lead, .roles li, .more, .quotes .empty, .press span, .small, .bio, .mb, .close .caps, .close .btn, footer a');
+    gsap.set(items, { autoAlpha:0, y:28 });
+    ScrollTrigger.batch(items, { start:'top 92%', once:true,
+      onEnter: group => gsap.to(group, { autoAlpha:1, y:0, duration:1.1, ease, stagger:.07, overwrite:true }) });
+
+    root.classList.remove('anim');
+  }
+
+  const apply = () => {
+    imgs.forEach(i => i.src = still ? i.dataset.still : i.dataset.moving);
+    videos.forEach(drive);
+    document.body.classList.toggle('still-mode', still);
+    motion.textContent = still ? 'Move' : 'Hold still';
+  };
+  motion.onclick = () => { still = !still; apply(); };
+  notes.onclick = () => {
+    const hidden = document.body.classList.toggle('no-notes');
+    notes.textContent = hidden ? 'Show review notes' : 'Hide review notes';
+  };
+  apply();
+</script>
+</body>
+</html>

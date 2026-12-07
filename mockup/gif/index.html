@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Khayyam Wakil · mock-up B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..600&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('anim')</script>
+<style>
+:root {
+  --ink:#05021a; --white:#fff; --cyan:#a6f4f0; --coral:#ff8674;
+  --rule:rgba(255,255,255,.55); --faint:rgba(255,255,255,.16);
+  --display:"Josefin Sans","Albert Sans",sans-serif; --body:"Albert Sans",system-ui,sans-serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { background:var(--ink); color:var(--white); font-family:var(--body); font-weight:300; -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+.blend { filter:contrast(1.3); mix-blend-mode:screen; }
+header, .middle, .walker, .door { background-color:var(--ink); }
+
+.page { height:100vh; min-height:680px; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:0 clamp(18px,5vw,72px); }
+.page > * { transition:opacity .6s ease; }
+
+header { display:flex; align-items:center; gap:18px; padding:20px 0 16px; border-bottom:1px solid var(--rule); font-size:17px; }
+header .mark { margin-right:auto; font-weight:400; }
+header .handle { color:var(--cyan); }
+.ghost { background:none; border:1px solid var(--faint); color:var(--white); font:300 13px var(--body); border-radius:100px; padding:8px 14px; cursor:pointer; }
+.ghost:hover { border-color:var(--rule); }
+.btn { display:inline-block; white-space:nowrap; font-weight:500; font-size:15px; line-height:1; padding:12px 20px; border-radius:100px; background:var(--coral); color:var(--ink); }
+
+.middle { display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:clamp(16px,3vw,48px); min-height:0; padding:14px 0 18px; }
+.who { display:flex; flex-direction:column; min-width:0; }
+.q { font:italic 300 20px/1.2 var(--display); color:rgba(255,255,255,.8); }
+h1 { margin:auto 0; font:100 clamp(34px,4.3vw,68px)/1.02 var(--display); letter-spacing:-.01em; }
+h1 span { display:block; margin-top:14px; font:300 clamp(16px,1.5vw,21px)/1.35 var(--body); color:rgba(255,255,255,.7); letter-spacing:0; }
+.walker { min-height:0; display:flex; align-items:center; justify-content:center; }
+.walker img { height:100%; max-height:540px; aspect-ratio:329/480; object-fit:contain; }
+
+.proof { list-style:none; align-self:center; justify-self:end; width:min(100%,300px); text-align:right; }
+.proof li { padding:14px 0; border-top:1px solid var(--faint); }
+.proof li:first-child { border-top:0; }
+.proof b { display:block; font:200 clamp(21px,2vw,28px)/1.1 var(--display); }
+.proof span { display:block; margin-top:4px; font-size:14px; color:rgba(255,255,255,.65); }
+
+.doors { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--rule); }
+.door { display:flex; align-items:center; gap:clamp(14px,2.6vw,36px); padding:20px 20px 26px 8px; min-height:210px; transition:background-color .45s ease, color .45s ease; }
+.door + .door { justify-content:flex-end; text-align:right; padding:20px 8px 26px 20px; }
+.door img { width:clamp(92px,12vw,170px); aspect-ratio:1; object-fit:contain; flex:none; }
+.door b { display:block; font:100 clamp(34px,4.8vw,74px)/1 var(--display); letter-spacing:-.01em; padding-top:.12em; }
+.door small { display:block; margin-top:8px; font-size:16px; opacity:.75; }
+.door small i { font-style:normal; display:inline-block; transition:transform .3s ease; }
+.door:hover small i, .door:focus-visible small i { transform:translateX(6px); }
+.loud b { color:var(--coral); font-weight:200; transition:color .45s ease; }
+
+/* The two sides behave differently: one turns the lights up, the other turns them down. */
+.loud:hover, .loud:focus-visible { background:var(--coral); color:var(--ink); }
+.loud:hover b, .loud:focus-visible b { color:var(--ink); }
+.loud:hover small, .loud:focus-visible small { opacity:1; }
+.page:has(.quiet:hover) > :is(header, .middle), .page:has(.quiet:hover) .loud,
+.page:has(.quiet:focus-visible) > :is(header, .middle), .page:has(.quiet:focus-visible) .loud { opacity:.16; }
+.loud { transition:background-color .45s ease, color .45s ease, opacity .6s ease; }
+
+/* The arrival is one GSAP timeline (in the script), read left to right: the name block
+   steps in word by word, he walks up the middle, the bars on the right draw across one at a
+   time, then the rule above the two routes is painted, then the divider, and only then do
+   the two panels open. Rules are drawn by animating --line, --h and --v. */
+h1 b { display:inline-block; font-weight:inherit; }
+.walker { position:relative; cursor:pointer; }
+.walker img { transform-origin:50% 54%; }
+.proof li { position:relative; border-top:0; }
+.proof li + li::before { content:""; position:absolute; inset:0 0 auto 0; height:1px; background:var(--faint); transform-origin:left; transform:scaleX(var(--line,1)); }
+header, .doors { position:relative; border:0; }
+header::after, .doors::before, .doors::after { content:""; position:absolute; z-index:1; background:var(--rule); }
+header::after { inset:auto 0 0 0; height:1px; transform-origin:left; transform:scaleX(var(--line,1)); }
+.doors::before { inset:0 0 auto 0; height:1px; transform-origin:left; transform:scaleX(var(--h,1)); }
+.doors::after { inset:0 auto 0 50%; width:1px; transform-origin:top; transform:scaleY(var(--v,1)); }
+/* Until the timeline has taken its starting positions, keep what it animates out of sight. */
+.anim header > *, .anim .who .q, .anim h1 b, .anim h1 span, .anim .walker img, .anim .proof li > *, .anim .door { visibility:hidden; }
+.anim header, .anim .doors, .anim .proof li { --line:0; --h:0; --v:0; }
+
+@media (max-width:860px) {
+  .page { height:auto; }
+  header .handle { display:none; }
+  header { gap:10px; font-size:16px; }
+  header .mark, .ghost { white-space:nowrap; }
+  .btn { padding:12px 14px; font-size:14px; }
+  .middle { grid-template-columns:1fr; gap:10px; padding:16px 0 26px; }
+  h1 { margin:18px 0 0; }
+  .walker { height:280px; }
+  .proof { justify-self:stretch; width:100%; text-align:left; display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+  .proof li:nth-child(2)::before { display:none; }
+  .doors { grid-template-columns:1fr; }
+  .door { min-height:150px; }
+  .doors { grid-auto-rows:1fr; }
+  .doors::after { inset:50% 0 auto 0; width:auto; height:1px; transform-origin:left; transform:scaleX(var(--v,1)); }
+  .door + .door { flex-direction:row-reverse; justify-content:flex-end; text-align:left; padding:20px 20px 26px 8px; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="mark c">Khayyam Wakil</span>
+    <span class="handle c">@iamkhayyam</span>
+    <button class="ghost c" type="button" id="motion">Hold still</button>
+    <a class="btn c" href="stage.html#book">Book Khayyam</a>
+  </header>
+
+  <main class="middle">
+    <div class="who">
+      <p class="q c">Who am I?</p>
+      <h1><b class="c">Cybernetician</b> <b class="c">+</b> <b class="c">Generalist</b><span class="wipe">// Storyteller, Innovator, and Repertoire</span></h1>
+    </div>
+    <div class="walker"><img class="blend anim" src="assets/walker.gif" data-still="assets/walker.png" alt="A line-drawn figure in a round hat, walking"></div>
+    <ul class="proof">
+      <li><b>Award-winning</b><span>Immersive storytelling</span></li>
+      <li><b>Author</b><span>Knowware</span></li>
+      <li><b>United Nations</b><span>Special Envoy to End Malaria, 2010–2015</span></li>
+      <li><b>SXSW</b><span>Advisory Board, 2019–2024</span></li>
+      <li><b>Founder</b><span>CacheCow</span></li>
+    </ul>
+  </main>
+
+  <nav class="doors">
+    <a class="door loud wipe" href="stage.html">
+      <img class="anim" src="assets/eyes.gif" data-still="assets/eyes.png" alt="">
+      <span><b>See for yourself.</b><small>Talks, the book, booking <i>→</i></small></span>
+    </a>
+    <a class="door quiet wipe" href="https://iamkhayyam.github.io/">
+      <span><b>Sit with me.</b><small>Work, projects, play, writing <i>→</i></small></span>
+      <img class="blend anim" src="assets/glass.gif" data-still="assets/glass.png" alt="">
+    </a>
+  </nav>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+<script>
+  const imgs=[...document.querySelectorAll('.anim')], btn=document.getElementById('motion');
+  imgs.forEach(i=>i.dataset.moving=i.getAttribute('src'));
+  let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const apply=()=>{ imgs.forEach(i=>i.src=still?i.dataset.still:i.dataset.moving); btn.textContent=still?'Move':'Hold still'; };
+  btn.onclick=()=>{ still=!still; apply(); };
+  apply();
+
+  // The arrival. Without GSAP, or with reduced motion on, everything is simply there.
+  const root = document.documentElement;
+  if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.remove('anim');
+  else {
+    const inOut = 'power2.inOut', seen = { autoAlpha:1, x:0 };
+    const tl = gsap.timeline({ paused:true, defaults:{ ease:'power3.out' } });
+    tl.fromTo('header', { '--line':0 }, { '--line':1, duration:1.1, ease:inOut }, 0)
+      .fromTo('header > *', { autoAlpha:0, x:-18 }, { ...seen, duration:.9, stagger:.08 }, .15)
+      .fromTo('.walker img', { scale:.02 }, { scale:1, duration:7, ease:'sine.inOut' }, 0)
+      .fromTo('.walker img', { autoAlpha:0 }, { autoAlpha:1, duration:1.8, ease:'power1.out' }, 0)
+      .fromTo('.who .q', { autoAlpha:0, x:-24 }, { ...seen, duration:.9 }, .4)
+      .fromTo('h1 b', { autoAlpha:0, x:-40 }, { ...seen, duration:1.1, stagger:.16 }, .6)
+      .fromTo('h1 span', { autoAlpha:0, clipPath:'inset(-20% 100% -20% -5%)' },
+                         { autoAlpha:1, clipPath:'inset(-20% -5% -20% -5%)', duration:1.1, ease:inOut }, 1.2);
+    gsap.utils.toArray('.proof li').forEach((li, i) => {
+      const at = 2.4 + i * .38;
+      tl.fromTo(li, { '--line':0 }, { '--line':1, duration:.8, ease:inOut }, at)
+        .fromTo(li.children, { autoAlpha:0, x:-24 }, { ...seen, duration:.9, stagger:.1 }, at + .15);
+    });
+    tl.fromTo('.doors', { '--h':0 }, { '--h':1, duration:1.2, ease:inOut }, 4.6)
+      .fromTo('.doors', { '--v':0 }, { '--v':1, duration:.7, ease:inOut }, 5.4)
+      .fromTo('.door', { visibility:'visible', clipPath:'inset(0% 100% 0% 0%)' },
+                       { clipPath:'inset(0% 0% 0% 0%)', duration:1.1, ease:'power3.inOut', stagger:.22, clearProps:'clipPath' }, 6);
+    root.classList.remove('anim');
+
+    // Start only once the page is on screen. Clicking the walker plays it again.
+    const start = () => {
+      if (document.visibilityState !== 'visible') return;
+      tl.play();
+      document.removeEventListener('visibilitychange', start);
+    };
+    document.addEventListener('visibilitychange', start);
+    start();
+    document.querySelector('.walker').addEventListener('click', () => tl.restart());
+  }
+</script>
+</body>
+</html>
