@@ -67,13 +67,13 @@ section { padding:0 0 clamp(72px,10vw,136px); }
 .anim .hero h1, .anim .hero .lede, .anim .hero .row, .anim .walk { visibility:hidden; }
 
 h1, h2, h3 { font-family:var(--display); font-weight:100; line-height:1.02; letter-spacing:-.01em; }
-h1 { font-size:clamp(52px,8vw,124px); }
+h1 { font-size:clamp(38px,5.2vw,80px); }
 h1 em { font-style:normal; font-weight:300; color:var(--coral); }
-h2 { font-size:clamp(46px,6.4vw,96px); }
-h3 { font-size:clamp(38px,4.6vw,66px); }
+h2 { font-size:clamp(36px,4.8vw,72px); }
+h3 { font-size:clamp(28px,3.4vw,50px); }
 .caps { font:500 13px/1.4 var(--body); letter-spacing:.16em; text-transform:uppercase; }
 
-.hero .grid { display:grid; grid-template-columns:1.5fr 1fr; gap:32px; align-items:center; min-height:calc(100vh - 250px); }
+.hero .grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(24px,4vw,72px); align-items:center; min-height:calc(100vh - 250px); }
 /* On wide screens the hero pins for --walk of scrolling. The walker keeps walking in place
    while the scroll carries him backwards, down to nothing; then the page lets go and the
    four columns arrive. Scrolling back up walks him in again. */
@@ -82,9 +82,9 @@ h3 { font-size:clamp(38px,4.6vw,66px); }
   .hero { height:calc(100vh - 72px + var(--walk)); padding-bottom:0; }
   .hero .pin { background:var(--ink); position:sticky; top:72px; height:calc(100vh - 72px); display:flex; flex-direction:column; padding-bottom:28px; }
   .hero .grid { flex:1; min-height:0; }
-  .hero h1 { font-size:clamp(52px, min(8vw, 12.5vh), 124px); }
+  .hero h1 { font-size:clamp(38px, min(4.8vw, 8.5vh), 80px); }
 }
-.walk { width:100%; aspect-ratio:329/480; max-height:56vh; }
+.walk { width:100%; aspect-ratio:329/480; max-height:min(74vh, 680px); justify-self:center; }
 .walk img { display:block; width:100%; height:100%; object-fit:contain; transform-origin:50% 50%; will-change:transform,opacity; pointer-events:none; }
 .lede { margin:24px 0 32px; max-width:30em; font-size:21px; }
 .row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
@@ -109,6 +109,8 @@ h3 { font-size:clamp(38px,4.6vw,66px); }
 .talk > img { object-fit:contain; }
 .talk p { margin-top:16px; max-width:26em; }
 .talk .from { font-size:15px; opacity:.65; }
+.book-talk { display:inline-block; margin-top:18px; color:var(--coral); text-decoration:none; font-weight:500; font-size:16px; }
+.book-talk:hover { text-decoration:underline; text-underline-offset:4px; }
 .talk h4 { color:var(--cyan); margin-bottom:8px; }
 .talk li { padding:12px 0; border-bottom:1px solid var(--faint); }
 
@@ -116,7 +118,7 @@ h3 { font-size:clamp(38px,4.6vw,66px); }
 .frame { aspect-ratio:16/9; border:1px solid var(--rule); display:grid; place-content:center; justify-items:center; text-align:center; padding:20px; gap:10px; }
 .play { width:78px; height:78px; border-radius:50%; border:1px solid var(--white); display:grid; place-items:center; }
 .play::after { content:""; border-left:20px solid var(--white); border-block:13px solid transparent; margin-left:6px; }
-.see h3 { font-size:44px; margin-bottom:6px; }
+.see h3 { font-size:36px; margin-bottom:6px; }
 .see div > div + div { margin-top:28px; padding-top:28px; border-top:1px solid var(--faint); }
 
 .book { display:grid; grid-template-columns:1.3fr auto; gap:48px; align-items:center; }
@@ -269,6 +271,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
         <h3>Systems of intelligence</h3>
         <p>The tools we think with are no longer separate from the thinking. What that changes for the people who have to decide.</p>
         <p class="from">From <i>Knowware</i> and edge AI for livestock at CacheCow.</p>
+        <a class="book-talk" href="#book" data-talk="Systems of intelligence">Book this talk →</a>
       </div>
       <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Find the missing feedback loop</li><li>Tell automation apart from coordination</li><li>Choose the first loop worth closing</li></ul></div>
     </article>
@@ -279,6 +282,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
         <h3>World’s firsts</h3>
         <p>How work with no precedent gets approved, built and seen.</p>
         <p class="from">From AMEX Unstaged, Doritos, Lloyds and more.</p>
+        <a class="book-talk" href="#book" data-talk="World’s firsts">Book this talk →</a>
       </div>
       <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Pitch an idea with nothing to compare it to</li><li>Design a public test that can’t be faked</li><li>Plan for it failing in front of everyone</li></ul></div>
     </article>
@@ -289,6 +293,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
         <h3>Serious play</h3>
         <p>What happens when training turns into a game people actually finish.</p>
         <p class="from">From Coca-Cola, Telus and The Belief Project.</p>
+        <a class="book-talk" href="#book" data-talk="Serious play">Book this talk →</a>
       </div>
       <div><h4 class="caps">Your audience leaves able to</h4><ul><li>Turn a curriculum into something people return to</li><li>Use play to turn managers into coaches</li><li>Measure whether anything changed</li></ul></div>
     </article>
@@ -426,8 +431,8 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
       <img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt="">
     </div>
     <p class="caps">SaaS — Storytelling-as-a-Service</p>
-    <a class="btn" href="mailto:booking@iamkhayyam.com">booking@iamkhayyam.com</a>
-    <p class="small">Send the date, the city, who’s in the room and which talk. <span class="note">Address not set up yet</span></p>
+    <a class="btn" href="#book">Book Khayyam</a>
+    <p class="small">Tell me the date, the place and who’s in the room, then pick a time to talk. <span class="note">Calendar is your cal.com/theusual/45min</span></p>
   </div>
 </section>
 </main>
@@ -438,7 +443,6 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
 </div></div>
 
 <div class="tools">
-  <button type="button" id="motion">Hold still</button>
   <button type="button" id="notes">Hide review notes</button>
 </div>
 
@@ -449,7 +453,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
   const host = 'https://res.cloudinary.com/hcdkt0ybc/video/upload/';
   const videos = [...document.querySelectorAll('video.loop')];
   const imgs = [...document.querySelectorAll('img.anim')];
-  const motion = document.getElementById('motion'), notes = document.getElementById('notes');
+  const notes = document.getElementById('notes');
   let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const onScreen = new Set();
   const width = v => v.dataset.w || 720;
@@ -551,15 +555,14 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
     imgs.forEach(i => i.src = still ? i.dataset.still : i.dataset.moving);
     videos.forEach(drive);
     document.body.classList.toggle('still-mode', still);
-    motion.textContent = still ? 'Move' : 'Hold still';
   };
-  motion.onclick = () => { still = !still; apply(); };
   notes.onclick = () => {
     const hidden = document.body.classList.toggle('no-notes');
     notes.textContent = hidden ? 'Show review notes' : 'Hide review notes';
   };
   apply();
 </script>
+<script src="booking.js"></script>
 <script src="type-lab.js"></script>
 </body>
 </html>

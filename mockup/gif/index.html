@@ -39,8 +39,6 @@ header, .middle, .walker, .door { background-color:var(--ink); }
 header { display:flex; align-items:center; gap:18px; padding:20px 0 16px; border-bottom:1px solid var(--rule); font-size:17px; }
 header .mark { margin-right:auto; font-weight:400; }
 header .handle { color:var(--cyan); }
-.ghost { background:none; border:1px solid var(--faint); color:var(--white); font:300 13px var(--body); border-radius:100px; padding:8px 14px; cursor:pointer; }
-.ghost:hover { border-color:var(--rule); }
 .btn { display:inline-block; white-space:nowrap; font-weight:500; font-size:15px; line-height:1; padding:12px 20px; border-radius:100px; background:var(--coral); color:var(--ink); }
 
 .middle { display:grid; grid-template-columns:1fr auto 1fr; align-items:stretch; gap:clamp(16px,3vw,48px); min-height:0; padding:14px 0 18px; }
@@ -61,7 +59,7 @@ h1 span { display:block; margin-top:14px; font:300 clamp(16px,1.5vw,21px)/1.35 v
 .door { display:flex; align-items:center; gap:clamp(14px,2.6vw,36px); padding:20px 20px 26px 8px; min-height:210px; transition:background-color .45s ease, color .45s ease; }
 .door + .door { justify-content:flex-end; text-align:right; padding:20px 8px 26px 20px; }
 .door img { width:clamp(92px,12vw,170px); aspect-ratio:1; object-fit:contain; flex:none; }
-.door b { display:block; font:100 clamp(34px,4.8vw,74px)/1 var(--display); letter-spacing:-.01em; padding-top:.12em; }
+.door b { display:block; font:100 clamp(28px,3.6vw,56px)/1.05 var(--display); letter-spacing:-.01em; padding-top:.12em; }
 .door small { display:block; margin-top:8px; font-size:16px; opacity:.75; }
 .door small i { font-style:normal; display:inline-block; transition:transform .3s ease; }
 .door:hover small i, .door:focus-visible small i { transform:translateX(6px); }
@@ -97,7 +95,7 @@ header::after { inset:auto 0 0 0; height:1px; transform-origin:left; transform:s
   .page { height:auto; }
   header .handle { display:none; }
   header { gap:10px; font-size:16px; }
-  header .mark, .ghost { white-space:nowrap; }
+  header .mark { white-space:nowrap; }
   .btn { padding:12px 14px; font-size:14px; }
   .middle { grid-template-columns:1fr; gap:10px; padding:16px 0 26px; }
   h1 { margin:18px 0 0; }
@@ -120,7 +118,6 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
   <header>
     <span class="mark c">Khayyam Wakil</span>
     <span class="handle c">@iamkhayyam</span>
-    <button class="ghost c" type="button" id="motion">Hold still</button>
     <a class="btn c" href="stage.html#book">Book Khayyam</a>
   </header>
 
@@ -152,11 +149,10 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
 </div>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
 <script>
-  const imgs=[...document.querySelectorAll('.anim')], btn=document.getElementById('motion');
+  const imgs=[...document.querySelectorAll('.anim')];
   imgs.forEach(i=>i.dataset.moving=i.getAttribute('src'));
   let still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const apply=()=>{ imgs.forEach(i=>i.src=still?i.dataset.still:i.dataset.moving); btn.textContent=still?'Move':'Hold still'; };
-  btn.onclick=()=>{ still=!still; apply(); };
+  const apply=()=>{ imgs.forEach(i=>i.src=still?i.dataset.still:i.dataset.moving); };
   apply();
 
   // The arrival. Without GSAP, or with reduced motion on, everything is simply there.
@@ -195,6 +191,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
     document.querySelector('.walker').addEventListener('click', () => tl.restart());
   }
 </script>
+<script src="booking.js"></script>
 <script src="type-lab.js"></script>
 </body>
 </html>
