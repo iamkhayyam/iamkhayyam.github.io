@@ -5,17 +5,19 @@
 //   data-book="talk" or "briefing" skips the choice; data-talk="..." also picks the talk.
 // Without JavaScript the links still go to the booking section.
 (() => {
-  // Both paths use the same event for now; give the briefing its own event type when it exists.
+  // Both paths book the same event. Each booking carries a "subject" ("Speaking · Talk",
+  // "Consulting · Audit", ...) so the invite title can say which it is: in Cal.com, add a hidden
+  // booking question with the identifier "subject" and set the event name to "{subject} · {Scheduler}".
   const CAL = { talk:'theusual/45min', briefing:'theusual/45min' };
   const PATHS = {
     talk: { title:'Book a talk', blurb:'A keynote, a moderated session or a stage of your own.' },
     briefing: { title:'Book a consulting briefing', blurb:'Time with Khayyam on your question, with your team.' },
   };
   const TALKS = ['Systems of intelligence', 'World’s firsts', 'Serious play', 'Not sure yet'];
-  const KINDS = ['Keynote', 'Moderator', 'Something else'];
+  const KINDS = ['Talk', 'Moderate'];
   const ROOMS = ['Under 100', '100–500', '500–2,000', '2,000+'];
   const TOPICS = ['AI and feedback systems', 'Edge AI and hardware', 'Incentives and market design', 'Research into product', 'Something else'];
-  const SHAPES = ['One briefing', 'A series', 'Board or leadership session'];
+  const SHAPES = ['Audit', 'Strategy'];
   const root = document.documentElement;
 
   // The calendar in the site's palette: ink ground, white type, coral for the chosen day and button.
@@ -102,7 +104,7 @@
 
     <form class="bk-body" data-step="details" novalidate hidden>
       <div data-for="talk">
-        <fieldset><legend>What are you booking?</legend>${chips('kind', KINDS, true)}</fieldset>
+        <fieldset><legend>Talk or moderate?</legend>${chips('kind', KINDS, true)}</fieldset>
         <fieldset><legend>Which talk?</legend>${chips('talk', TALKS)}</fieldset>
         <div class="bk-row">
           <label class="bk-field">When <small>(if you know)</small><input type="date" name="date"></label>
@@ -112,7 +114,7 @@
       </div>
       <div data-for="briefing">
         <fieldset><legend>What’s it about?</legend>${chips('topic', TOPICS)}</fieldset>
-        <fieldset><legend>What shape?</legend>${chips('shape', SHAPES, true)}</fieldset>
+        <fieldset><legend>Audit or strategy?</legend>${chips('shape', SHAPES, true)}</fieldset>
         <label class="bk-field">The question you want answered <small>(optional)</small><textarea name="question" placeholder="What you’re deciding, and by when"></textarea></label>
       </div>
       <div class="bk-row">
@@ -192,15 +194,16 @@
   const details = () => {
     const d = Object.fromEntries(new FormData(form));
     let line, notes;
+    const subject = mode === 'talk' ? `Speaking · ${d.kind}` : `Consulting · ${d.shape}`;
     if (mode === 'talk') {
       const date = d.date ? new Date(d.date + 'T12:00').toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' }) : 'date to be set';
-      line = [d.kind, d.talk, date, d.place || 'place to be set', d.room && `${d.room} people`].filter(Boolean).join(' · ');
-      notes = ['Talk booking', line, d.org && `Organisation: ${d.org}`, d.more].filter(Boolean).join('\n');
+      line = [subject, d.talk, date, d.place || 'place to be set', d.room && `${d.room} people`].filter(Boolean).join(' · ');
+      notes = [line, d.org && `Organisation: ${d.org}`, d.more].filter(Boolean).join('\n');
     } else {
-      line = ['Consulting briefing', d.topic, d.shape].filter(Boolean).join(' · ');
+      line = [subject, d.topic].filter(Boolean).join(' · ');
       notes = [line, (d.company || d.role) && `${[d.role, d.company].filter(Boolean).join(', ')}`, d.question && `Question: ${d.question}`].filter(Boolean).join('\n');
     }
-    return { ...d, line, notes };
+    return { ...d, subject, line, notes };
   };
 
   // The calendar is loaded the first time it's needed, and re-filled after an edit.
@@ -218,12 +221,12 @@
   const toTime = () => {
     const d = details();
     $('.bk-summary p').textContent = `${d.line}. ${d.name}, ${d.email}`;
-    const q = new URLSearchParams({ name:d.name, email:d.email, notes:d.notes, theme:'dark' });
+    const q = new URLSearchParams({ name:d.name, email:d.email, notes:d.notes, subject:d.subject, theme:'dark' });
     $('[data-newtab]').href = `https://cal.com/${CAL[mode]}?${q}`;
     loadCal();
     $('#bk-cal').innerHTML = '<p class="bk-wait">Loading Khayyam’s calendar…</p>';
     Cal.ns.book('inline', { elementOrSelector:'#bk-cal', calLink:CAL[mode], layout:'month_view',
-      config:{ name:d.name, email:d.email, notes:d.notes, theme:'dark', layout:'month_view' } });
+      config:{ name:d.name, email:d.email, notes:d.notes, subject:d.subject, theme:'dark', layout:'month_view' } });
     show('time');
     $('[data-edit]').focus();
   };
