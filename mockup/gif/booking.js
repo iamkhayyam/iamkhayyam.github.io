@@ -23,20 +23,20 @@
   // The calendar in the site's palette: ink ground, white type, coral for the chosen day and button.
   const CAL_COLOURS = {
     'cal-brand':'#ff8674', 'cal-brand-emphasis':'#ffa496', 'cal-brand-text':'#05021a',
-    'cal-bg':'#05021a', 'cal-bg-muted':'#0d0a26', 'cal-bg-subtle':'#141033', 'cal-bg-emphasis':'#221d45', 'cal-bg-inverted':'#ffffff',
+    'cal-bg':'transparent', 'cal-bg-muted':'rgba(255,255,255,.04)', 'cal-bg-subtle':'rgba(255,255,255,.07)', 'cal-bg-emphasis':'rgba(255,255,255,.12)', 'cal-bg-inverted':'#ffffff',
     'cal-text':'#ffffff', 'cal-text-emphasis':'#ffffff', 'cal-text-subtle':'#b4b3ba', 'cal-text-muted':'#8e8d98', 'cal-text-inverted':'#05021a',
     'cal-border':'#504e5f', 'cal-border-subtle':'#2d2b3f', 'cal-border-emphasis':'#8e8d98', 'cal-border-booker':'#2d2b3f',
   };
 
   document.head.append(Object.assign(document.createElement('style'), { textContent: `
-    .bk-scrim { position:fixed; inset:0; z-index:40; background:rgba(5,2,26,.6); backdrop-filter:blur(3px); opacity:0; pointer-events:none; transition:opacity .35s ease; }
+    .bk-scrim { position:fixed; inset:0; z-index:40; background:rgba(5,2,26,.28); opacity:0; pointer-events:none; transition:opacity .35s ease; }
     .bk { position:fixed; top:0; right:0; bottom:0; z-index:41; width:min(520px, 100vw); display:flex; flex-direction:column;
-      background:var(--ink, #05021a); color:#fff; border-left:1px solid rgba(255,255,255,.3); font-family:var(--body); font-weight:300;
+      background:rgba(5,2,26,.62); -webkit-backdrop-filter:blur(22px) saturate(1.3); backdrop-filter:blur(22px) saturate(1.3); color:#fff; border-left:1px solid rgba(255,255,255,.22); box-shadow:-30px 0 80px rgba(0,0,0,.35); font-family:var(--body); font-weight:300;
       transform:translateX(102%); transition:transform .5s cubic-bezier(.2,.7,.1,1); visibility:hidden; }
     .bk-open .bk-scrim { opacity:1; pointer-events:auto; }
     .bk-open .bk { transform:none; visibility:visible; }
     .bk-open { overflow:hidden; }
-    .bk-head { display:flex; align-items:center; gap:14px; padding:20px 28px 16px; border-bottom:1px solid rgba(255,255,255,.3); }
+    .bk-head { display:flex; align-items:center; gap:14px; padding:20px 28px 16px; border-bottom:1px solid rgba(255,255,255,.16); }
     .bk-back { background:none; border:0; color:#fff; font-size:20px; line-height:1; cursor:pointer; padding:4px; opacity:.75; }
     .bk-back[hidden] { display:none; }
     .bk-head h2 { margin-right:auto; font:450 24px/1.1 var(--display); letter-spacing:-.02em; }
@@ -46,7 +46,7 @@
     .bk-body { flex:1; overflow:auto; padding:24px 28px 32px; overscroll-behavior:contain; }
     .bk-body[hidden], .bk [data-for][hidden] { display:none; }
     .bk-paths { display:grid; gap:12px; }
-    .bk-path { display:block; width:100%; text-align:left; padding:22px 22px 20px; background:rgba(255,255,255,.04); color:#fff; cursor:pointer;
+    .bk-path { display:block; width:100%; text-align:left; padding:22px 22px 20px; background:rgba(5,2,26,.4); color:#fff; cursor:pointer;
       border:1px solid rgba(255,255,255,.3); border-radius:14px; transition:border-color .2s, background-color .2s; }
     .bk-path:hover, .bk-path:focus-visible { border-color:var(--coral, #ff8674); background:rgba(255,134,116,.08); }
     .bk-path b { display:block; font:450 24px/1.15 var(--display); letter-spacing:-.02em; }
@@ -63,7 +63,7 @@
     .bk-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .bk-field { display:block; margin-bottom:16px; }
     .bk-field input, .bk-field textarea { width:100%; margin-top:7px; padding:12px 14px; font:300 16px/1.3 var(--body); color:#fff;
-      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.3); border-radius:10px; color-scheme:dark; }
+      background:rgba(5,2,26,.45); border:1px solid rgba(255,255,255,.3); border-radius:10px; color-scheme:dark; }
     .bk-field textarea { min-height:84px; resize:vertical; }
     .bk-field input:focus, .bk-field textarea:focus { outline:none; border-color:var(--cyan, #a6f4f0); }
     .bk-field small { opacity:.55; }
@@ -80,6 +80,8 @@
     .bk :focus-visible { outline:2px solid var(--cyan, #a6f4f0); outline-offset:2px; }
     @media (max-width:520px) { .bk-head, .bk-body { padding-left:20px; padding-right:20px; } .bk-row { grid-template-columns:1fr; gap:0; } }
     @media (prefers-reduced-motion:reduce) { .bk, .bk-scrim { transition:none; } }
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .bk { background:rgba(5,2,26,.94); } }
+    @media (prefers-reduced-transparency:reduce) { .bk { background:var(--ink, #05021a); backdrop-filter:none; } }
   ` }));
 
   const chips = (name, list, first = false) => `<div class="bk-chips">${list.map((v, i) =>
