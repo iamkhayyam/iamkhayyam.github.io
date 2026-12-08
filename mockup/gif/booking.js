@@ -31,7 +31,7 @@
   document.head.append(Object.assign(document.createElement('style'), { textContent: `
     .bk-scrim { position:fixed; inset:0; z-index:40; background:rgba(5,2,26,.28); opacity:0; pointer-events:none; transition:opacity .35s ease; }
     .bk { position:fixed; top:0; right:0; bottom:0; z-index:41; width:min(520px, 100vw); display:flex; flex-direction:column;
-      background:rgba(5,2,26,.62); -webkit-backdrop-filter:blur(22px) saturate(1.3); backdrop-filter:blur(22px) saturate(1.3); color:#fff; border-left:1px solid rgba(255,255,255,.22); box-shadow:-30px 0 80px rgba(0,0,0,.35); font-family:var(--body); font-weight:300;
+      background:rgba(5,2,26,.42); -webkit-backdrop-filter:blur(8px) saturate(1.2); backdrop-filter:blur(8px) saturate(1.2); color:#fff; border-left:1px solid rgba(255,255,255,.22); box-shadow:-30px 0 80px rgba(0,0,0,.35); font-family:var(--body); font-weight:300;
       transform:translateX(102%); transition:transform .5s cubic-bezier(.2,.7,.1,1); visibility:hidden; }
     .bk-open .bk-scrim { opacity:1; pointer-events:auto; }
     .bk-open .bk { transform:none; visibility:visible; }
