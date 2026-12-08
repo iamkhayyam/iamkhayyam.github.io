@@ -141,6 +141,7 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .roles span { grid-column:1; font-size:15px; opacity:.65; }
 .roles time { grid-row:1; grid-column:2; font-size:15px; color:var(--cyan); white-space:nowrap; }
 .more { display:inline-block; margin-top:22px; font-size:16px; text-underline-offset:4px; }
+.brief { display:table; margin-top:26px; }
 
 .count { margin-bottom:28px; font-size:21px; }
 .count b { font:200 clamp(46px,6.4vw,96px)/1 var(--display); margin-right:.12em; }
@@ -167,7 +168,8 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .mb b { display:block; position:relative; font:700 clamp(44px,8.4vw,104px)/1 var(--display); letter-spacing:.13em; text-indent:.13em; text-transform:uppercase; }
 .mb .under { width:100%; aspect-ratio:8/1; object-fit:cover; margin-top:-3%; }
 .close .caps { margin:34px 0 30px; color:rgba(255,255,255,.75); }
-.close .btn { font-size:clamp(17px,2.2vw,24px); padding:20px 32px; }
+.close .btn { font-size:clamp(17px,2vw,22px); padding:19px 30px; }
+.close-row { justify-content:center; }
 
 footer { border-top:1px solid var(--rule); }
 footer a { display:flex; align-items:center; justify-content:center; gap:20px; padding:40px 0; text-decoration:none; font:100 36px/1 var(--display); }
@@ -403,6 +405,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
           <li><b>Mettle</b><span>Advisor · acquired by Adobe</span><time>2016–2021</time></li>
         </ul>
         <a class="more" href="https://iamkhayyam.github.io/work/#advisory">See all 23 advisory and board roles →</a>
+        <a class="btn line brief" href="#book" data-book="briefing">Book a consulting briefing</a>
       </div>
     </div>
   </div>
@@ -431,8 +434,8 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
       <img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt="">
     </div>
     <p class="caps">SaaS — Storytelling-as-a-Service</p>
-    <a class="btn" href="#book">Book Khayyam</a>
-    <p class="small">Tell me the date, the place and who’s in the room, then pick a time to talk. <span class="note">Calendar is your cal.com/theusual/45min</span></p>
+    <div class="row close-row"><a class="btn" href="#book" data-book="talk">Book a talk</a><a class="btn line" href="#book" data-book="briefing">Book a consulting briefing</a></div>
+    <p class="small">Say what it’s for, then pick a time, without leaving the page. <span class="note">Both use cal.com/theusual/45min until a briefing event exists</span></p>
   </div>
 </section>
 </main>
