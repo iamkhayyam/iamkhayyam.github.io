@@ -102,6 +102,27 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .wall .feature strong { font:200 clamp(28px,3vw,40px)/1.1 var(--display); margin-top:16px; }
 .wall figcaption span { display:block; color:var(--cyan); font-size:16px; }
 
+/* What am I building now? Rows like the gigs list; the app's own screen follows the cursor. */
+.grp { display:flex; justify-content:space-between; margin:clamp(30px,4vw,48px) 0 6px; font:500 13px/1.4 var(--body); letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+.grp:first-of-type { margin-top:0; }
+.builds { border-top:1px solid var(--faint); }
+.build { display:grid; grid-template-columns:clamp(180px,20vw,260px) clamp(130px,13vw,175px) minmax(0,1fr) clamp(150px,15vw,200px); gap:6px 28px; align-items:baseline;
+  padding:18px 12px; margin:0 -12px; border-bottom:1px solid var(--faint); border-radius:6px; text-decoration:none; transition:background-color .25s; }
+.build b { font:450 clamp(20px,1.9vw,26px)/1.15 var(--display); letter-spacing:-.02em; }
+.build i { font:500 12px/1.4 var(--body); font-style:normal; letter-spacing:.14em; text-transform:uppercase; color:var(--cyan); }
+.build span { font-size:16px; line-height:1.5; color:rgba(255,255,255,.7); }
+.build em { font-style:normal; font-size:14px; color:rgba(255,255,255,.75); white-space:nowrap; font-family:var(--display); text-align:right; }
+.build s { display:inline-block; text-decoration:none; color:var(--coral); transition:transform .25s; }
+.build:hover, .build:focus-visible { background:rgba(255,255,255,.04); }
+.build:hover b, .build:focus-visible b { color:var(--coral); }
+.build:hover s, .build:focus-visible s { transform:translateX(5px); }
+.peek { position:fixed; left:0; top:0; z-index:30; width:clamp(240px,22vw,340px); aspect-ratio:16/10; margin:0; pointer-events:none;
+  border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.25); box-shadow:0 24px 60px rgba(0,0,0,.55);
+  opacity:0; transform:translate(-50%,-50%) scale(.92); transition:opacity .25s, transform .3s cubic-bezier(.2,.7,.1,1); background:var(--ink); }
+.peek.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
+.peek img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+@media (hover:none), (max-width:900px) { .peek { display:none; } }
+
 .talk { display:grid; grid-template-columns:200px 1fr 1fr; gap:24px 56px; align-items:start; padding:52px 0; border-top:1px solid var(--faint); }
 .talk:first-of-type { border-top:0; padding-top:0; }
 .talk:last-of-type { padding-bottom:0; }
@@ -190,6 +211,10 @@ footer img { width:90px; }
   .wall .feature { grid-row:auto; }
   .wall .feature .loop { flex:none; height:auto; aspect-ratio:16/9; }
   .talk { grid-template-columns:1fr; }
+  .build { grid-template-columns:1fr auto; gap:4px 16px; padding:16px 8px; margin:0 -8px; }
+  .build i { grid-row:2; }
+  .build span { grid-column:1 / -1; font-size:15px; }
+  .build em { grid-row:1; grid-column:2; }
   .gigs li { grid-template-columns:52px 1fr; gap:2px 14px; }
   .gigs span, .gigs i { grid-column:2; text-align:left; }
   .talk > img, .talk > .loop { width:150px; }
@@ -217,7 +242,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
 <header>
   <div class="wrap">
     <a class="mark" href="index.html">Khayyam Wakil</a>
-    <nav><a href="#work">Work</a><a href="#talks">Talks</a><a href="#stages">Stages</a><a href="#knowware">Knowware</a><a href="#advisory">Advisory</a></nav>
+    <nav><a href="#work">Work</a><a href="#building">Building</a><a href="#talks">Talks</a><a href="#stages">Stages</a><a href="#knowware">Knowware</a><a href="#advisory">Advisory</a></nav>
     <a class="btn" href="#book">Book Khayyam</a>
   </div>
 </header>
@@ -260,6 +285,55 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
       <figure><video class="loop" muted loop playsinline preload="none" data-id="a757e382-9ae2-4270-b284-223c7ee3fc7f" data-start="49"></video><figcaption><strong>Coca-Cola Go4Gold</strong><span>100% completion</span></figcaption></figure>
       <figure><video class="loop" muted loop playsinline preload="none" data-id="bc2c29ef-4ef6-434d-b0c4-42b8b170b271" data-start="63"></video><figcaption><strong>Telus</strong><span>87% employee satisfaction</span></figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="building">
+  <div class="wrap">
+    <p class="q"><span>What am I building now?</span> <span class="note">Copied from your /play page; keep the two in step</span></p>
+      <div class="grp"><span>Projects</span></div>
+      <div class="builds">
+        <a class="build" href="https://iamkhayyam.github.io/tvbnb/" data-peek="assets/play/tvbnb.webp">
+          <b>TVBNB</b><i>Privacy appliance · Rentals</i><span>A local-first box between the router and the guest network. It audits what the smart TV sends home, restricts it, listens for trackers and drones, and signs a turnover report after every stay.</span><em>./tvbnb <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://benchtime.tech" data-peek="assets/play/benchtime.webp" target="_blank" rel="noopener">
+          <b>Benchtime</b><i>Marketplace prototype</i><span>An hour with the people actually building the thing: PCB layout models, RTL in an afternoon, SLS, ALD. Describe what you&#x27;re stuck on and get routed to a practitioner.</span><em>benchtime.tech <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://h1a.pages.dev/" data-peek="assets/play/h1a.webp" target="_blank" rel="noopener">
+          <b>H1, eh?</b><i>Frontier lab recruitment</i><span>Are you better than the machine? A lab for the people who can still make the new move. Thirteen slots. The problem is the application.</span><em>h1a.pages.dev <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+      <div class="grp"><span>Apps</span><span>Knowware Ventures</span></div>
+      <div class="builds">
+        <a class="build" href="https://properfeedback.com" data-peek="assets/play/proper-feedback.webp" target="_blank" rel="noopener">
+          <b>Proper Feedback</b><i>Organizational feedback</i><span>A phone number your people can call. Voices masked, numbers hashed, honesty made sayable. For schools, teams, and cities.</span><em>properfeedback.com <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://iamkhayyam.github.io/better-letter/" data-peek="assets/play/better-letter.webp">
+          <b>Better Letter</b><i>Publishing</i><span>A newsletter platform you own outright: your CMS, your list, your payment rail. Flat fee. No revenue share, ever.</span><em>betterletter.io <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://iamkhayyam.github.io/secretly-sovereign/" data-peek="assets/play/secretly-sovereign.webp">
+          <b>Secretly Sovereign</b><i>Data sovereignty</i><span>File sync and share where residency, processing locality, and key ownership are architectural properties, not policy documents.</span><em>./secretly-sovereign <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://arcproof.ing" data-peek="assets/play/arcproof.webp" target="_blank" rel="noopener">
+          <b>ARC Proof</b><i>Evidentiary infrastructure</i><span>Two products, one anchor. Proof timestamps records on Bitcoin; Cadence makes time tracking itself audit-grade evidence.</span><em>arcproof.ing <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://psa.xyz" data-peek="assets/play/psa.webp" target="_blank" rel="noopener">
+          <b>PSA.XYZ</b><i>Public voice</i><span>A free anonymous public voicemail archive. Call, speak, publish. No login, no algorithm. A wall, not a feed.</span><em>psa.xyz <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://claudacio.us" data-peek="assets/play/claudacious.webp" target="_blank" rel="noopener">
+          <b>Claudacio.us</b><i>Social bookmarking</i><span>del.icio.us reborn: save in one move, agents tag and summarize, curators you follow surface what&#x27;s worth reading.</span><em>claudacio.us <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+      <div class="grp"><span>Games</span><span>Clickers</span></div>
+      <div class="builds">
+        <a class="build" href="https://herdboss.cachecow.io" data-peek="assets/play/herd-boss.webp" target="_blank" rel="noopener">
+          <b>Herd Boss</b><i>Idle ranching tycoon</i><span>Click the cow, build a ranching empire, and chase a billion head. Fight outbreaks, prestige for DNA, and climb the global leaderboard.</span><em>herdboss.cachecow.io <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://agi-tycoon.pages.dev/" data-peek="assets/play/agi-tycoon.webp" target="_blank" rel="noopener">
+          <b>AGI Tycoon</b><i>Idle AI-lab tycoon</i><span>Build an AI lab, outrun 16 rival labs and 40+ world events, and reach the Singularity with 100% Benevolence.</span><em>agi-tycoon.pages.dev <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+    <a class="more" href="https://iamkhayyam.github.io/play/">Everything on the bench, including the DAOs →</a>
   </div>
 </section>
 
@@ -546,13 +620,28 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
     });
 
     // Everything else rises in softly, a few at a time, the first time it is scrolled to.
-    const items = gsap.utils.toArray('.wall figure, .talk, .see > *, .book > *, .count, #stages .wrap > .gigs li, .all, .adv .lead, .roles li, .more, .quotes .empty, .press span, .small, .bio, .mb, .close .caps, .close .btn, footer a');
+    const items = gsap.utils.toArray('.wall figure, .build, .grp, .talk, .see > *, .book > *, .count, #stages .wrap > .gigs li, .all, .adv .lead, .roles li, .more, .quotes .empty, .press span, .small, .bio, .mb, .close .caps, .close .btn, footer a');
     gsap.set(items, { autoAlpha:0, y:28 });
     ScrollTrigger.batch(items, { start:'top 92%', once:true,
       onEnter: group => gsap.to(group, { autoAlpha:1, y:0, duration:1.1, ease, stagger:.07, overwrite:true }) });
 
     root.classList.remove('anim');
   }
+
+  // What am I building now? Each row shows that app's own screen beside the cursor.
+  (() => {
+    if (!matchMedia('(hover:hover) and (min-width:901px)').matches) return;
+    const peek = Object.assign(document.createElement('figure'), { className:'peek', innerHTML:'<img alt="">' });
+    document.body.append(peek);
+    const img = peek.querySelector('img');
+    const move = e => { peek.style.left = (e.clientX + 200) + 'px'; peek.style.top = e.clientY + 'px'; };
+    document.querySelectorAll('.build').forEach(row => {
+      row.addEventListener('pointerenter', e => { img.src = row.dataset.peek; move(e); peek.classList.add('on'); });
+      row.addEventListener('pointermove', move);
+      row.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+    addEventListener('scroll', () => peek.classList.remove('on'), { passive:true });
+  })();
 
   const apply = () => {
     imgs.forEach(i => i.src = still ? i.dataset.still : i.dataset.moving);
