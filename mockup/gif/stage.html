@@ -232,8 +232,11 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .mb img { display:block; }
 /* The "I" sits in the GIF's own empty top band, so nothing reaches outside this box. */
 .mb { position:relative; }
-.mb .make { width:100%; margin:0 0 -21%; }
-.mb .i { position:absolute; top:-2%; left:calc(35% - .3em); z-index:1; }
+/* The finished lettering sits a little left of centre in the GIF (16%–79% of its width),
+   so the image is nudged right to put "Make" on the same centre line as the I and BELIEVE. */
+.mb .make { width:100%; margin:0 0 -21%; transform:translateX(2.3%); }
+.mb .i { position:absolute; top:-2%; left:50%; transform:translateX(-50%); z-index:1; letter-spacing:0; text-indent:0; }
+.mb { overflow:hidden; }
 /* The question sits above the Make GIF, whose box reaches up behind it. */
 .close .q { z-index:2; }
 .mb b { display:block; position:relative; font:700 clamp(44px,8.4vw,104px)/1 var(--display); letter-spacing:.13em; text-indent:.13em; text-transform:uppercase; }
