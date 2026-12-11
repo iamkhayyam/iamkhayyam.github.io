@@ -237,7 +237,8 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 /* The finished lettering sits a little left of centre in the GIF (16%–79% of its width),
    so the image is nudged right to put "Make" on the same centre line as the I and BELIEVE. */
 .mb .make { width:100%; margin:0 0 -21%; transform:translateX(2.3%); }
-.mb .i { position:absolute; top:-2%; left:50%; transform:translateX(-50%); z-index:1; letter-spacing:0; text-indent:0; }
+/* The I sits a little lower, under the Make GIF, so the lettering writes itself over it. */
+.mb .i { position:absolute; top:9%; left:50%; transform:translateX(-50%); letter-spacing:0; text-indent:0; }
 .mb { overflow:hidden; }
 /* The question sits above the Make GIF, whose box reaches up behind it. */
 .close .q { z-index:2; }
