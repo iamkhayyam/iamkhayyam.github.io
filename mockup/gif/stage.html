@@ -116,6 +116,51 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .build:hover, .build:focus-visible { background:rgba(255,255,255,.04); }
 .build:hover b, .build:focus-visible b { color:var(--coral); }
 .build:hover s, .build:focus-visible s { transform:translateX(5px); }
+/* The list is a letter on graph paper. On wide screens it arrives folded in thirds and
+   unfolds as you scroll (see the script); otherwise it is simply a flat sheet. */
+.letter { position:relative; max-width:1040px; margin:0 auto; }
+.sheet { position:relative; padding:clamp(28px,4vw,56px) clamp(22px,4.4vw,64px) clamp(30px,4vw,52px); color:#05021a; border-radius:3px;
+  background-color:#fbfbf7;
+  background-image:
+    linear-gradient(rgba(37,99,235,.17) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.17) 1px, transparent 1px),
+    linear-gradient(rgba(37,99,235,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.075) 1px, transparent 1px);
+  background-size:100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position:-1px -1px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45), 0 2px 0 rgba(255,255,255,.4) inset; }
+.lh { display:flex; justify-content:space-between; margin-bottom:clamp(22px,3vw,36px); font:400 13px/1.3 var(--display); letter-spacing:.02em; color:rgba(5,2,26,.55); }
+.sheet .grp { color:rgba(5,2,26,.55); }
+.sheet .builds { border-top-color:rgba(5,2,26,.16); }
+.sheet .build { border-bottom-color:rgba(5,2,26,.12); }
+.sheet .build b { color:#05021a; }
+/* On the paper (wide screens): name over label in one column, so the description gets the width. */
+@media (min-width:901px) {
+  .sheet .build { grid-template-columns:minmax(0,15em) minmax(0,1fr) auto; gap:4px 32px; }
+  .sheet .build b { grid-column:1; grid-row:1; }
+  .sheet .build i { grid-column:1; grid-row:2; }
+  .sheet .build span { grid-column:2; grid-row:1 / span 2; }
+  .sheet .build em { grid-column:3; grid-row:1; }
+}
+.sheet .build i { color:#1f4fc4; }
+.sheet .build span { color:rgba(5,2,26,.72); }
+.sheet .build em { color:rgba(5,2,26,.7); }
+.sheet .build s { color:#d9472f; }
+.sheet .build:hover, .sheet .build:focus-visible { background:rgba(37,99,235,.06); }
+.sheet .build:hover b, .sheet .build:focus-visible b { color:#d9472f; }
+.sheet .build:focus-visible { outline-color:#1f4fc4; }
+.ps { margin-top:clamp(24px,3vw,36px); font:400 15px/1.5 var(--display); color:rgba(5,2,26,.7); }
+.ps a { color:#05021a; text-underline-offset:4px; }
+.ps a:hover { color:#d9472f; }
+.folds { position:absolute; inset:0; pointer-events:none; }
+.flap { position:absolute; left:0; right:0; transform-style:preserve-3d; will-change:transform; }
+.flap > div { position:absolute; inset:0; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:3px; }
+.flap .front > .sheet { position:absolute; left:0; right:0; box-shadow:none; }
+.flap .back { transform:rotateX(180deg); background:inherit; }
+.flap .shade { position:absolute; inset:0; background:#05021a; opacity:0; pointer-events:none; }
+.flap .back .sheet-blank { position:absolute; inset:0; }
+.outside { position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:10px; color:#05021a; text-align:center; }
+.outside b { font:450 clamp(22px,2.4vw,32px)/1.1 var(--display); letter-spacing:-.02em; }
+.outside small { font:400 13px/1.3 var(--display); color:rgba(5,2,26,.55); letter-spacing:.04em; }
+.letter.folding .sheet.real { visibility:hidden; }
+
 .peek { position:fixed; left:0; top:0; z-index:30; width:clamp(240px,22vw,340px); aspect-ratio:16/10; margin:0; pointer-events:none;
   border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.25); box-shadow:0 24px 60px rgba(0,0,0,.55);
   opacity:0; transform:translate(-50%,-50%) scale(.92); transition:opacity .25s, transform .3s cubic-bezier(.2,.7,.1,1); background:var(--ink); }
@@ -185,7 +230,12 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .close { text-align:center; }
 .mb { width:min(540px,88%); margin:0 auto; }
 .mb img { display:block; }
-.mb .make { width:100%; margin:-9% 0 -21%; }
+/* The "I" sits in the GIF's own empty top band, so nothing reaches outside this box. */
+.mb { position:relative; }
+.mb .make { width:100%; margin:0 0 -21%; }
+.mb .i { position:absolute; top:-2%; left:calc(35% - .3em); z-index:1; }
+/* The question sits above the Make GIF, whose box reaches up behind it. */
+.close .q { z-index:2; }
 .mb b { display:block; position:relative; font:700 clamp(44px,8.4vw,104px)/1 var(--display); letter-spacing:.13em; text-indent:.13em; text-transform:uppercase; }
 .mb .under { width:100%; aspect-ratio:8/1; object-fit:cover; margin-top:-3%; }
 .close .caps { margin:34px 0 30px; color:rgba(255,255,255,.75); }
@@ -453,6 +503,9 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
 <section id="building">
   <div class="wrap">
     <p class="q"><span>What am I building now?</span> <span class="note">Copied from your /play page; keep the two in step</span></p>
+    <div class="letter">
+      <div class="sheet">
+        <div class="lh"><span>From the bench</span><span>Khayyam Wakil</span></div>
       <div class="grp"><span>Projects</span></div>
       <div class="builds">
         <a class="build" href="https://iamkhayyam.github.io/tvbnb/" data-peek="assets/play/tvbnb.webp">
@@ -495,14 +548,18 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
           <b>AGI Tycoon</b><i>Idle AI-lab tycoon</i><span>Build an AI lab, outrun 16 rival labs and 40+ world events, and reach the Singularity with 100% Benevolence.</span><em>agi-tycoon.pages.dev <s aria-hidden="true">→</s></em>
         </a>
       </div>
-    <a class="more" href="https://iamkhayyam.github.io/play/">Everything on the bench, including the DAOs →</a>
+        <p class="ps">P.S. <a href="https://iamkhayyam.github.io/play/">Everything on the bench, including the DAOs →</a></p>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <section class="close" id="book">
   <div class="wrap">
     <p class="q"><span>What does that mean?</span></p>
-    <div class="mb" role="img" aria-label="Make believe">
+    <div class="mb" role="img" aria-label="I make believe">
+      <b class="i" aria-hidden="true">I</b>
       <img class="make blend anim" src="assets/make.gif" data-still="assets/make.png" alt="">
       <b aria-hidden="true">Believe</b>
       <img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt="">
@@ -604,6 +661,67 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
       return () => root.classList.remove('smooth');
     });
 
+    // What am I building now? The sheet arrives folded in thirds and opens as you scroll:
+    // the top flap first, then the bottom. While it moves, three clipped copies of the sheet
+    // do the folding; once it is flat, the real (clickable) sheet takes over.
+    gsap.matchMedia().add('(min-width:901px)', () => {
+      const letter = document.querySelector('.letter'), real = letter.querySelector('.sheet');
+      real.classList.add('real');
+      const blank = '<div class="sheet sheet-blank" aria-hidden="true"></div>';
+      const folds = document.createElement('div');
+      folds.className = 'folds';
+      folds.setAttribute('aria-hidden', 'true');
+      folds.inert = true;
+      const flaps = [0, 1, 2].map(i => {
+        const flap = document.createElement('div');
+        flap.className = 'flap';
+        const front = document.createElement('div');
+        front.className = 'front';
+        front.append(real.cloneNode(true));
+        front.firstElementChild.classList.remove('real');
+        const back = document.createElement('div');
+        back.className = 'back';
+        back.innerHTML = blank + (i === 0 ? '<div class="outside"><b>A note from the bench</b><small>Scroll to unfold</small></div>' : '');
+        flap.append(front, back, Object.assign(document.createElement('div'), { className:'shade' }));
+        folds.append(flap);
+        return flap;
+      });
+      // DOM order is paint order: middle at the bottom, then the bottom flap, then the top flap on top.
+      folds.append(flaps[1], flaps[2], flaps[0]);
+      letter.append(folds);
+
+      const size = () => {
+        const H = real.offsetHeight, h = H / 3;
+        flaps.forEach((flap, i) => {
+          flap.style.top = (i * h) + 'px';
+          flap.style.height = h + 'px';
+          flap.querySelector('.front > .sheet').style.top = (-i * h) + 'px';
+          flap.querySelector('.front > .sheet').style.height = H + 'px';
+        });
+        flaps[0].style.transformOrigin = '50% 100%';
+        flaps[2].style.transformOrigin = '50% 0%';
+        return h;
+      };
+      let third = size();
+      gsap.set([flaps[0], flaps[2]], { transformPerspective:1600 });
+      const shades = flaps.map(f => f.querySelector('.shade'));
+      const setOpen = open => letter.classList.toggle('folding', !open);
+      const tl = gsap.timeline({ scrollTrigger:{
+          trigger:letter, start:() => `top+=${third * 1.5} 55%`, end:() => '+=' + innerHeight * .9, pin:true,
+          scrub:true, invalidateOnRefresh:true,
+          onRefreshInit:() => { third = size(); },
+          onUpdate:self => setOpen(self.progress > .999),
+          onLeave:() => setOpen(true), onEnterBack:() => setOpen(false) } });
+      tl.fromTo(letter, { scale:.9, rotation:-2.5 }, { scale:1, rotation:0, ease:'power1.out', duration:1 }, 0)
+        .fromTo(flaps[0], { rotationX:-180 }, { rotationX:0, ease:'power2.inOut', duration:.55 }, 0)
+        .fromTo(shades[0], { opacity:.28 }, { opacity:0, ease:'power1.in', duration:.55 }, 0)
+        .fromTo(flaps[2], { rotationX:180 }, { rotationX:0, ease:'power2.inOut', duration:.55 }, .45)
+        .fromTo(shades[2], { opacity:.28 }, { opacity:0, ease:'power1.in', duration:.55 }, .45)
+        .fromTo(shades[1], { opacity:.12 }, { opacity:0, duration:.55 }, .45);
+      setOpen(false);
+      return () => { folds.remove(); setOpen(true); real.classList.remove('real'); gsap.set(letter, { clearProps:'transform' }); };
+    });
+
     // Each question's rule paints across as it comes into view, with its label stepping in.
     gsap.utils.toArray('.q').forEach(q => {
       gsap.timeline({ scrollTrigger:{ trigger:q, start:'top 90%', once:true } })
@@ -620,7 +738,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
     });
 
     // Everything else rises in softly, a few at a time, the first time it is scrolled to.
-    const items = gsap.utils.toArray('.wall figure, .build, .grp, .talk, .see > *, .book > *, .count, #stages .wrap > .gigs li, .all, .adv .lead, .roles li, .more, .quotes .empty, .press span, .small, .bio, .mb, .close .caps, .close .btn, footer a');
+    const items = gsap.utils.toArray('.wall figure, .talk, .see > *, .book > *, .count, #stages .wrap > .gigs li, .all, .adv .lead, .roles li, .more, .quotes .empty, .press span, .small, .bio, .mb, .close .caps, .close .btn, footer a');
     gsap.set(items, { autoAlpha:0, y:28 });
     ScrollTrigger.batch(items, { start:'top 92%', once:true,
       onEnter: group => gsap.to(group, { autoAlpha:1, y:0, duration:1.1, ease, stagger:.07, overwrite:true }) });
