@@ -22,7 +22,7 @@
 </style>
 <style>
 :root {
-  --ink:#05021a; --white:#fff; --cyan:#a6f4f0; --coral:#ff8674;
+  --ink:#05021a; --white:#fff; --cyan:#aaa6fa; --coral:#aaa6fa;
   --rule:rgba(255,255,255,.55); --faint:rgba(255,255,255,.16);
   --display:"Helix Mono",ui-monospace,monospace; --body:"Allo",system-ui,sans-serif;
 }
@@ -111,6 +111,77 @@ header::after { inset:auto 0 0 0; height:1px; transform-origin:left; transform:s
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 /* Headings in the chosen setting. The emphasised word and the bold "BELIEVE" keep their own. */
 h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, footer a { font-weight:450; letter-spacing:-.02em; }
+</style>
+<style id="fluid-text">
+/* Fluid gradient text, the same effect as .fluid on iamkhayyam.github.io (styles.css), fed with
+   the same inputs: --foreground and --info. The headline words are animated, and a gradient
+   clipped on the parent does not survive transformed children, so each word paints its own
+   slice of ONE gradient sized to the whole headline: the script below sets, per word, its
+   offset (--fx, --fy) inside the headline and the headline's size (--fw, --fh). */
+:root { --foreground:#fff; --info:#3b82f6; }
+h1 { position:relative; }
+@keyframes fluid-flow-block {
+  0%,100% { background-position: calc(var(--fx,0px) * -1) calc(var(--fy,0px) * -1); }
+  50%     { background-position: calc(var(--fx,0px) * -1 - var(--fw,0px)) calc(var(--fy,0px) * -1); }
+}
+h1 > b {
+  background: linear-gradient(110deg,
+    var(--foreground) 20%,
+    color-mix(in oklab, var(--info) 60%, var(--foreground)) 40%,
+    color-mix(in oklab, #a855f7 60%, var(--foreground)) 55%,
+    color-mix(in oklab, var(--info) 60%, var(--foreground)) 70%,
+    var(--foreground) 90%);
+  background-size: calc(var(--fw,100px) * 2) var(--fh,100%);
+  background-position: calc(var(--fx,0px) * -1) calc(var(--fy,0px) * -1);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  animation: fluid-flow-block 8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion:reduce) { h1 > b { animation:none; } }
+</style>
+<script id="fluid-text-layout">
+(function () {
+  var H1 = 'h1', WORD = 'h1 > b';
+  function layout() {
+    var h1 = document.querySelector(H1); if (!h1) return;
+    var words = Array.prototype.slice.call(h1.querySelectorAll(WORD));
+    if (!words.length) return;
+    var w = 0, h = 0;
+    words.forEach(function (el) { w = Math.max(w, el.offsetLeft + el.offsetWidth); h = Math.max(h, el.offsetTop + el.offsetHeight); });
+    words.forEach(function (el) {
+      el.style.setProperty('--fx', el.offsetLeft + 'px'); el.style.setProperty('--fy', el.offsetTop + 'px');
+      el.style.setProperty('--fw', w + 'px');            el.style.setProperty('--fh', h + 'px');
+    });
+  }
+  function start() {
+    var h1 = document.querySelector(H1); if (!h1) return;
+    layout();
+    new MutationObserver(layout).observe(h1, { childList:true });
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(h1);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    addEventListener('resize', layout); addEventListener('load', layout);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style id="fade-accent">
+/* The orange accent is retired. Everything that was orange now uses the purple-blue-white fade
+   from the site's .fluid text: --fade for fills and large text, and one solid mid-tone of it
+   (--coral, kept as the variable name so older rules follow) for small marks like arrows. */
+:root { --fade: linear-gradient(110deg, var(--white) 20%,
+    color-mix(in oklab, var(--info) 60%, var(--white)) 40%,
+    color-mix(in oklab, #a855f7 60%, var(--white)) 55%,
+    color-mix(in oklab, var(--info) 60%, var(--white)) 70%, var(--white) 90%); }
+@keyframes fade-flow { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+.btn { background:var(--fade) 0% 50% / 200% 100%; animation:fade-flow 8s ease-in-out infinite; }
+.btn:hover { background:var(--white); animation:none; }
+.loud b { background:var(--fade) 0% 50% / 200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent; animation:fade-flow 8s ease-in-out infinite; }
+.loud:hover, .loud:focus-visible { background:var(--fade) 0% 50% / 200% 100%; animation:fade-flow 8s ease-in-out infinite; color:var(--ink); }
+.loud:hover b, .loud:focus-visible b { background:none; color:var(--ink); -webkit-text-fill-color:var(--ink); animation:none; }
+header .handle { background:var(--fade) 0% 50% / 200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent; animation:fade-flow 8s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce) { header .handle, .btn, .loud, .loud b, .uwrap::after, .book-talk, .build:hover b { animation:none !important; } }
 </style>
 </head>
 <body>

@@ -83,7 +83,7 @@
     .tl-toggle { width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.4); background:rgba(5,2,26,.85); border-radius:50%;
       font:500 13px/1 Georgia, serif; color:#fff; cursor:grab; opacity:.6; transition:opacity .2s; position:relative; }
     .tl-toggle:hover, .tl-toggle:focus-visible { opacity:1; }
-    .tl-toggle.changed::after { content:""; position:absolute; top:1px; right:1px; width:8px; height:8px; border-radius:50%; background:#a6f4f0; }
+    .tl-toggle.changed::after { content:""; position:absolute; top:1px; right:1px; width:8px; height:8px; border-radius:50%; background:#aaa6fa; }
     .tl-toggle[hidden] { display:none; }
     .tl-panel { width:300px; max-height:calc(100vh - 28px); overflow:auto; padding:0 16px 16px; background:#0d0a26; border:1px solid rgba(255,255,255,.3); border-radius:14px; box-shadow:0 18px 50px rgba(0,0,0,.5); }
     .tl-panel[hidden] { display:none; }
@@ -95,16 +95,16 @@
     .tl-x { background:none; border:0; font-size:18px !important; line-height:1; padding:0 4px; opacity:.7; }
     .tl-presets { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:14px; }
     .tl-presets button { text-align:left; background:rgba(255,255,255,.05); border:1px solid transparent; border-radius:9px; padding:8px 10px; }
-    .tl-presets button[aria-pressed="true"] { border-color:#a6f4f0; background:rgba(166,244,240,.1); }
+    .tl-presets button[aria-pressed="true"] { border-color:#aaa6fa; background:rgba(170,166,250,.1); }
     .tl-presets b { display:block; font-size:17px; font-weight:300; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .tl-presets small { opacity:.55; font-size:11px; }
     .tl-panel label { display:grid; grid-template-columns:1fr auto; gap:4px 8px; margin-top:10px; }
     .tl-panel label output { opacity:.7; }
     .tl-panel select { grid-column:1 / -1; width:100%; background:#05021a; border:1px solid rgba(255,255,255,.3); border-radius:8px; padding:7px 8px; }
-    .tl-panel input[type=range] { grid-column:1 / -1; width:100%; accent-color:#a6f4f0; }
+    .tl-panel input[type=range] { grid-column:1 / -1; width:100%; accent-color:#aaa6fa; }
     .tl-reset { margin-top:14px; width:100%; background:none; border:1px solid rgba(255,255,255,.4); border-radius:100px; padding:8px; }
     .tl-panel p { margin-top:10px; opacity:.55; font-size:12px; }
-    .tl-toggle:focus-visible, .tl-panel button:focus-visible, .tl-panel input:focus-visible, .tl-panel select:focus-visible { outline:2px solid #a6f4f0; outline-offset:2px; }
+    .tl-toggle:focus-visible, .tl-panel button:focus-visible, .tl-panel input:focus-visible, .tl-panel select:focus-visible { outline:2px solid #aaa6fa; outline-offset:2px; }
   ` }));
 
   const options = FACES.map(f => `<option value="${f.id}">${f.name}${f.note ? ` (${f.note})` : ''}</option>`).join('');
