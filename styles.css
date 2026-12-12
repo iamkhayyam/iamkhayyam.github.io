@@ -28,14 +28,14 @@
     --r: 8px;
   }
   html[data-theme="dark"] {
-    --background: #09090b;
+    --background: #05021a;
     --foreground: #fafafa;
-    --muted:      #27272a;
+    --muted:      #28253a;
     --muted-fg:   #9f9fa9;
-    --border:     #27272a;
+    --border:     #28253a;
     --line:       color-mix(in oklab, var(--border) 80%, var(--background));
-    --card:       #18181b;
-    --accent:     #27272a;
+    --card:       #19162c;
+    --accent:     #28253a;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
