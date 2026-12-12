@@ -28,8 +28,6 @@
     --r: 8px;
   }
   html[data-theme="dark"] {
-    /* EXPERIMENT (local only): ground is the speaking side's ink, #05021a ("I MAKE BELIEVE").
-       Card and border are #05021a lifted toward white, matched to the old zinc luminance steps. */
     --background: #05021a;
     --foreground: #fafafa;
     --muted:      #28253a;
@@ -223,7 +221,22 @@
     font-family: var(--font-mono); font-size: 10px;
     color: var(--muted-fg);
   }
-  .locs span { padding: 3px 7px; border: 1px dashed var(--line); border-radius: 4px; }
+  .locs span { position: relative; padding: 2px 7px 4px; border: 1px dashed var(--line); border-radius: 4px; font-size: 14px; line-height: 1.2; }
+  /* Where Khayyam is now: underlined with the wordmark's flowing gradient */
+  .locs .here::after {
+    content: ""; position: absolute; left: 5px; right: 5px; bottom: 2px; height: 2px; border-radius: 2px;
+    background: linear-gradient(
+      110deg,
+      var(--foreground) 20%,
+      color-mix(in oklab, var(--info) 60%, var(--foreground)) 40%,
+      color-mix(in oklab, #a855f7 60%, var(--foreground)) 55%,
+      color-mix(in oklab, var(--info) 60%, var(--foreground)) 70%,
+      var(--foreground) 90%
+    );
+    background-size: 200% 100%;
+    animation: fluid-flow 8s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) { .locs .here::after { animation: none; } }
 
   /* ─── Utility ─── */
   .mono { font-family: var(--font-mono); }

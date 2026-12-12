@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Khayyam Wakil — Innovative Generalist</title>
 <meta name="description" content="Making people smile in CAN / USA / SUI / IND. Chasing World's Firsts.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#05021a">
 <meta name="author" content="Khayyam Wakil">
 
 <meta property="og:title" content="Khayyam Wakil — Innovative Generalist">
@@ -196,7 +196,7 @@
     </div>
     <p class="tagline">Making people smile + Making World's Firsts.</p>
     <div class="locs" aria-label="Home bases">
-      <span>CAN</span><span>USA</span><span>SUI</span><span>IND</span>
+      <span class="here" role="img" aria-label="Canada (here now)" title="Canada · here now">🇨🇦</span><span role="img" aria-label="United States" title="United States">🇺🇸</span><span role="img" aria-label="Switzerland" title="Switzerland">🇨🇭</span><span role="img" aria-label="India" title="India">🇮🇳</span>
     </div>
 
     <!-- CacheCow bio: hero + bullets + dropdown versions -->
@@ -635,8 +635,8 @@
   (function () {
     const root = document.documentElement;
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    root.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    // Dark by default; light only if the visitor picked it with the toggle
+    root.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
     document.getElementById('themeToggle').addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);

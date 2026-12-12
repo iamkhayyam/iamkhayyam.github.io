@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Speaking — Khayyam Wakil</title>
 <meta name="description" content="Twenty-plus talks across SXSW, Consensus, IBC, NAB, CES, Slush, and more.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#05021a">
 <meta name="author" content="Khayyam Wakil">
 <meta property="og:title" content="Speaking — Khayyam Wakil">
 <meta property="og:description" content="Twenty-plus talks across SXSW, Consensus, IBC, NAB, CES, Slush, and more.">
@@ -195,8 +195,8 @@
   (function () {
     const root = document.documentElement;
     const stored = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    root.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+    // Dark by default; light only if the visitor picked it with the toggle
+    root.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
     document.getElementById('themeToggle').addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
