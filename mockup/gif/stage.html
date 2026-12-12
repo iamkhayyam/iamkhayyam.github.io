@@ -24,7 +24,7 @@
 </style>
 <style>
 :root {
-  --ink:#05021a; --white:#fff; --cyan:#a6f4f0; --coral:#ff8674;
+  --ink:#05021a; --white:#fff; --cyan:#aaa6fa; --coral:#aaa6fa;
   --rule:rgba(255,255,255,.55); --faint:rgba(255,255,255,.16);
   --walk:33vh;
   --display:"Helix Mono",ui-monospace,monospace; --body:"Allo",system-ui,sans-serif;
@@ -142,13 +142,13 @@ h3 { font-size:clamp(28px,3.4vw,50px); }
 .sheet .build i { color:#1f4fc4; }
 .sheet .build span { color:rgba(5,2,26,.72); }
 .sheet .build em { color:rgba(5,2,26,.7); }
-.sheet .build s { color:#d9472f; }
+.sheet .build s { color:#5b3fd4; }
 .sheet .build:hover, .sheet .build:focus-visible { background:rgba(37,99,235,.06); }
-.sheet .build:hover b, .sheet .build:focus-visible b { color:#d9472f; }
+.sheet .build:hover b, .sheet .build:focus-visible b { color:#5b3fd4; }
 .sheet .build:focus-visible { outline-color:#1f4fc4; }
 .ps { margin-top:clamp(24px,3vw,36px); font:400 15px/1.5 var(--display); color:rgba(5,2,26,.7); }
 .ps a { color:#05021a; text-underline-offset:4px; }
-.ps a:hover { color:#d9472f; }
+.ps a:hover { color:#5b3fd4; }
 .letter { transform-origin:50% 0; }
 .folds { position:absolute; inset:0; pointer-events:none; perspective:2400px; }
 .flap { position:absolute; left:0; right:0; transform-style:preserve-3d; will-change:transform; }
@@ -291,6 +291,95 @@ footer img { width:90px; }
 .mb b { font-family:"Josefin Sans", var(--display); }
 /* Headings in the chosen setting. The emphasised word and the bold "BELIEVE" keep their own. */
 h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, footer a { font-weight:450; letter-spacing:-.02em; }
+</style>
+<style id="fluid-text">
+/* Fluid gradient text, the same effect as .fluid on iamkhayyam.github.io (styles.css), fed with
+   the same inputs: --foreground and --info. The headline words are animated, and a gradient
+   clipped on the parent does not survive transformed children, so each word paints its own
+   slice of ONE gradient sized to the whole headline: the script below sets, per word, its
+   offset (--fx, --fy) inside the headline and the headline's size (--fw, --fh). */
+:root { --foreground:#fff; --info:#3b82f6; }
+h1 { position:relative; }
+@keyframes fluid-flow-block {
+  0%,100% { background-position: calc(var(--fx,0px) * -1) calc(var(--fy,0px) * -1); }
+  50%     { background-position: calc(var(--fx,0px) * -1 - var(--fw,0px)) calc(var(--fy,0px) * -1); }
+}
+.hero h1 > .w {
+  background: linear-gradient(110deg,
+    var(--foreground) 20%,
+    color-mix(in oklab, var(--info) 60%, var(--foreground)) 40%,
+    color-mix(in oklab, #a855f7 60%, var(--foreground)) 55%,
+    color-mix(in oklab, var(--info) 60%, var(--foreground)) 70%,
+    var(--foreground) 90%);
+  background-size: calc(var(--fw,100px) * 2) var(--fh,100%);
+  background-position: calc(var(--fx,0px) * -1) calc(var(--fy,0px) * -1);
+  -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent;
+  animation: fluid-flow-block 8s ease-in-out infinite;
+}
+/* "nobody" rides the same shared gradient, same stops and same flow, at full strength
+   (white, blue, violet at full strength instead of their pale mixes) and heavier, so it stands out. */
+.hero h1 em.w {
+  font-weight:600;
+  background-image: linear-gradient(110deg,
+    var(--white) 20%, var(--info) 40%, #a855f7 55%, var(--info) 70%, var(--white) 90%);
+}
+@media (prefers-reduced-motion:reduce) { .hero h1 > .w { animation:none; } }
+</style>
+<script id="fluid-text-layout">
+(function () {
+  var H1 = '.hero h1', WORD = '.w';
+  function layout() {
+    var h1 = document.querySelector(H1); if (!h1) return;
+    var words = Array.prototype.slice.call(h1.querySelectorAll(WORD));
+    if (!words.length) return;
+    var w = 0, h = 0;
+    words.forEach(function (el) { w = Math.max(w, el.offsetLeft + el.offsetWidth); h = Math.max(h, el.offsetTop + el.offsetHeight); });
+    words.forEach(function (el) {
+      el.style.setProperty('--fx', el.offsetLeft + 'px'); el.style.setProperty('--fy', el.offsetTop + 'px');
+      el.style.setProperty('--fw', w + 'px');            el.style.setProperty('--fh', h + 'px');
+    });
+  }
+  function start() {
+    var h1 = document.querySelector(H1); if (!h1) return;
+    layout();
+    new MutationObserver(layout).observe(h1, { childList:true });
+    if (window.ResizeObserver) new ResizeObserver(layout).observe(h1);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    addEventListener('resize', layout); addEventListener('load', layout);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<style id="fade-accent">
+/* The orange accent is retired. Everything that was orange now uses the purple-blue-white fade
+   from the site's .fluid text: --fade for fills and large text, and one solid mid-tone of it
+   (--coral, kept as the variable name so older rules follow) for small marks like arrows. */
+:root { --fade: linear-gradient(110deg, var(--white) 20%,
+    color-mix(in oklab, var(--info) 60%, var(--white)) 40%,
+    color-mix(in oklab, #a855f7 60%, var(--white)) 55%,
+    color-mix(in oklab, var(--info) 60%, var(--white)) 70%, var(--white) 90%); }
+@keyframes fade-flow { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+.btn { background:var(--fade) 0% 50% / 200% 100%; animation:fade-flow 8s ease-in-out infinite; }
+.btn:hover { background:var(--white); animation:none; }
+.book-talk { background:var(--fade) 0% 50% / 200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent; animation:fade-flow 8s ease-in-out infinite; }
+.build:hover b, .build:focus-visible b { background:var(--fade) 0% 50% / 200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent; animation:fade-flow 8s ease-in-out infinite; }
+/* On the cream paper sheet white cannot show, so the same fade runs deep: indigo to violet. */
+.sheet .build s, .ps a:hover { color:#5b3fd4; }
+.sheet .build:hover b, .sheet .build:focus-visible b { background:none; color:#5b3fd4; -webkit-text-fill-color:#5b3fd4; animation:none; }
+/* The hand-drawn underline is an orange GIF. Turn its strokes white, then multiply the fade over
+   them on black, and screen the lot onto the page: the strokes take the fade, black vanishes. */
+.uwrap { display:block; position:relative; isolation:isolate; background:#000; mix-blend-mode:screen; margin-top:-3%; }
+.uwrap .under { margin-top:0; filter:brightness(0) invert(1); }
+.uwrap::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply;
+  background:var(--fade) 0% 50% / 200% 100%; animation:fade-flow 8s ease-in-out infinite; }
+.wall figcaption span, .build i, .talk h4, .book .facts, .adv .lead .years, .roles time, .gigs time { background:var(--fade) 0% 50% / 200% 100%; -webkit-background-clip:text; background-clip:text;
+  color:transparent; -webkit-text-fill-color:transparent; animation:fade-flow 8s ease-in-out infinite; }
+/* the sheet's own blue label stays as drawn */
+.sheet .build i { background:none; color:#1f4fc4; -webkit-text-fill-color:#1f4fc4; animation:none; }
+@media (prefers-reduced-motion:reduce) { .wall figcaption span, .build i, .talk h4, .book .facts, .adv .lead .years, .roles time, .gigs time, .btn, .loud, .loud b, .uwrap::after, .book-talk, .build:hover b { animation:none !important; } }
 </style>
 </head>
 <body>
@@ -568,7 +657,7 @@ h1, h1 b, h2, h3, .door b, .proof b, .creds b, .count b, .press, .cover b, foote
       <b class="i" aria-hidden="true">I</b>
       <img class="make blend anim" src="assets/make.gif" data-still="assets/make.png" alt="">
       <b aria-hidden="true">Believe</b>
-      <img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt="">
+      <span class="uwrap"><img class="under anim" src="assets/underline.gif" data-still="assets/underline.png" alt=""></span>
     </div>
     <p class="caps">SaaS — Storytelling-as-a-Service</p>
     <div class="row close-row"><a class="btn" href="#book" data-book="talk">Book a talk</a><a class="btn line" href="#book" data-book="briefing">Book a consulting briefing</a></div>

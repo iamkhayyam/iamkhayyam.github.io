@@ -20,9 +20,9 @@
   const SHAPES = ['Audit', 'Strategy'];
   const root = document.documentElement;
 
-  // The calendar in the site's palette: ink ground, white type, coral for the chosen day and button.
+  // The calendar in the site's palette: ink ground, white type, the fade's mid-tone for the chosen day and button.
   const CAL_COLOURS = {
-    'cal-brand':'#ff8674', 'cal-brand-emphasis':'#ffa496', 'cal-brand-text':'#05021a',
+    'cal-brand':'#aaa6fa', 'cal-brand-emphasis':'#c3c0fc', 'cal-brand-text':'#05021a',
     'cal-bg':'transparent', 'cal-bg-muted':'rgba(255,255,255,.04)', 'cal-bg-subtle':'rgba(255,255,255,.07)', 'cal-bg-emphasis':'rgba(255,255,255,.12)', 'cal-bg-inverted':'#ffffff',
     'cal-text':'#ffffff', 'cal-text-emphasis':'#ffffff', 'cal-text-subtle':'#b4b3ba', 'cal-text-muted':'#8e8d98', 'cal-text-inverted':'#05021a',
     'cal-border':'#504e5f', 'cal-border-subtle':'#2d2b3f', 'cal-border-emphasis':'#8e8d98', 'cal-border-booker':'#2d2b3f',
@@ -48,36 +48,36 @@
     .bk-paths { display:grid; gap:12px; }
     .bk-path { display:block; width:100%; text-align:left; padding:22px 22px 20px; background:rgba(5,2,26,.4); color:#fff; cursor:pointer;
       border:1px solid rgba(255,255,255,.3); border-radius:14px; transition:border-color .2s, background-color .2s; }
-    .bk-path:hover, .bk-path:focus-visible { border-color:var(--coral, #ff8674); background:rgba(255,134,116,.08); }
+    .bk-path:hover, .bk-path:focus-visible { border-color:var(--coral, #aaa6fa); background:rgba(170,166,250,.10); }
     .bk-path b { display:block; font:450 24px/1.15 var(--display); letter-spacing:-.02em; }
     .bk-path span { display:block; margin-top:8px; font-size:15px; opacity:.7; }
-    .bk-path i { font-style:normal; color:var(--coral, #ff8674); }
+    .bk-path i { font-style:normal; color:var(--coral, #aaa6fa); }
     .bk fieldset { border:0; margin:0 0 22px; padding:0; }
     .bk legend { display:block; margin-bottom:9px; font-size:14px; opacity:.75; }
     .bk-chips { display:flex; flex-wrap:wrap; gap:8px; }
     .bk-chips label { position:relative; }
     .bk-chips input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; }
     .bk-chips span { display:block; padding:9px 15px; border:1px solid rgba(255,255,255,.3); border-radius:100px; font-size:15px; transition:background-color .2s, border-color .2s, color .2s; }
-    .bk-chips input:checked + span { background:var(--coral, #ff8674); border-color:var(--coral, #ff8674); color:var(--ink, #05021a); font-weight:500; }
-    .bk-chips input:focus-visible + span { outline:2px solid var(--cyan, #a6f4f0); outline-offset:2px; }
+    .bk-chips input:checked + span { background:var(--coral, #aaa6fa); border-color:var(--coral, #aaa6fa); color:var(--ink, #05021a); font-weight:500; }
+    .bk-chips input:focus-visible + span { outline:2px solid var(--cyan, #aaa6fa); outline-offset:2px; }
     .bk-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .bk-field { display:block; margin-bottom:16px; }
     .bk-field input, .bk-field textarea { width:100%; margin-top:7px; padding:12px 14px; font:300 16px/1.3 var(--body); color:#fff;
       background:rgba(5,2,26,.45); border:1px solid rgba(255,255,255,.3); border-radius:10px; color-scheme:dark; }
     .bk-field textarea { min-height:84px; resize:vertical; }
-    .bk-field input:focus, .bk-field textarea:focus { outline:none; border-color:var(--cyan, #a6f4f0); }
+    .bk-field input:focus, .bk-field textarea:focus { outline:none; border-color:var(--cyan, #aaa6fa); }
     .bk-field small { opacity:.55; }
-    .bk-go { width:100%; margin-top:8px; padding:17px 22px; border:0; border-radius:100px; cursor:pointer; background:var(--coral, #ff8674); color:var(--ink, #05021a); font:500 17px/1 var(--body); }
-    .bk-go:hover { background:#fff; }
+    .bk-go { width:100%; margin-top:8px; padding:17px 22px; border:0; border-radius:100px; cursor:pointer; background:var(--fade, #aaa6fa) 0% 50% / 200% 100%; animation:fade-flow 8s ease-in-out infinite; color:var(--ink, #05021a); font:500 17px/1 var(--body); }
+    .bk-go:hover { background:#fff; animation:none; }
     .bk-note { margin-top:12px; font-size:13px; opacity:.55; text-align:center; }
     .bk-summary { display:flex; align-items:flex-start; gap:12px; margin-bottom:18px; padding:14px 16px; border:1px solid rgba(255,255,255,.18); border-radius:12px; font-size:15px; line-height:1.45; }
     .bk-summary p { margin-right:auto; }
-    .bk-link { background:none; border:0; padding:0; color:var(--cyan, #a6f4f0); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; white-space:nowrap; }
+    .bk-link { background:none; border:0; padding:0; color:var(--cyan, #aaa6fa); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer; white-space:nowrap; }
     .bk-cal { min-height:520px; }
     .bk-wait { padding:40px 0; text-align:center; opacity:.6; }
     .bk-done { padding-top:30px; }
     .bk-done h3 { font:450 32px/1.1 var(--display); letter-spacing:-.02em; margin-bottom:14px; }
-    .bk :focus-visible { outline:2px solid var(--cyan, #a6f4f0); outline-offset:2px; }
+    .bk :focus-visible { outline:2px solid var(--cyan, #aaa6fa); outline-offset:2px; }
     @media (max-width:520px) { .bk-head, .bk-body { padding-left:20px; padding-right:20px; } .bk-row { grid-template-columns:1fr; gap:0; } }
     @media (prefers-reduced-motion:reduce) { .bk, .bk-scrim { transition:none; } }
     @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { .bk { background:rgba(5,2,26,.94); } }
