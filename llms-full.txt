@@ -2,15 +2,15 @@
 
 > Innovative Generalist. Emmy winner. 3× Cannes Grand Prix. 27× Cannes Lions. Founder & President of CacheCow Technologies. Constitutional Forcing researcher. 20+ years pioneering World's Firsts in immersive media, deep tech, frontier research, and experiential strategy.
 
-**Site:** https://iamkhayyam.xyz
+**Site:** https://iamkhayyam.github.io
 **Handle:** @iamkhayyam
 **Email:** theusual@gmail.com
 **Calendar:** https://cal.com/theusual/45min
 **Based:** Calgary, AB (YYC) · CAN / USA / SUI / IND
 **Last updated:** 2026-09-26
 
-**Site pages:** [Home](https://iamkhayyam.xyz/) · [Work](https://iamkhayyam.xyz/work/) · [Projects](https://iamkhayyam.xyz/projects/) · [Speaking](https://iamkhayyam.xyz/speaking/) · [Play](https://iamkhayyam.xyz/play/) · [Learn](https://iamkhayyam.xyz/learn/) · [Writing](https://iamkhayyam.xyz/writing/)
-**Index for LLMs:** https://iamkhayyam.xyz/llms.txt · **Sitemap:** https://iamkhayyam.xyz/sitemap.xml
+**Site pages:** [Home](https://iamkhayyam.github.io/) · [Work](https://iamkhayyam.github.io/work/) · [Projects](https://iamkhayyam.github.io/projects/) · [Speaking](https://iamkhayyam.github.io/speaking/) · [Play](https://iamkhayyam.github.io/play/) · [Learn](https://iamkhayyam.github.io/learn/) · [Writing](https://iamkhayyam.github.io/writing/)
+**Index for LLMs:** https://iamkhayyam.github.io/llms.txt · **Sitemap:** https://iamkhayyam.github.io/sitemap.xml
 
 ---
 
@@ -334,7 +334,7 @@ Total Cannes Lions: 27 (3 Grand Prix, 9 Gold, 9 Silver, 6 Bronze).
 
 ## Play: Apps & Games
 
-Software from Knowware Ventures (Calgary, AB) — small tools, each designed so the operator can't betray the user. Shown at https://iamkhayyam.xyz/play/.
+Software from Knowware Ventures (Calgary, AB) — small tools, each designed so the operator can't betray the user. Shown at https://iamkhayyam.github.io/play/.
 
 - **Proper Feedback** — Organizational feedback. A phone number your people can call: voices masked, numbers hashed, honesty made sayable. For schools, teams, and cities. · properfeedback.com
 - **Better Letter** — Publishing. A newsletter platform you own outright: your CMS, your list, your payment rail. Flat fee, no revenue share. · betterletter.io
