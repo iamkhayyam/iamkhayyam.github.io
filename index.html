@@ -166,7 +166,8 @@ body.still-mode .clients.on li { transition:none !important; transform:none !imp
 /* home column; logos are white artwork */
 .clients { margin-top:0; }
 .clients-tabs { border-top-color:var(--line); }
-.clients-tabs button { font:12px var(--font-mono); color:var(--foreground); cursor:pointer; padding:12px 0; margin-right:16px; }
+.clients-tabs button { font:12px var(--font-mono); color:var(--foreground); cursor:pointer; padding:12px 0; margin-right:14px; white-space:nowrap; }
+.clients-tabs .all { margin-right:0; }
 .clients ul, .clients.on.every .clients-stage { grid-template-columns:repeat(5,1fr); grid-auto-rows:64px; gap:10px 16px; }
 .clients img { height:calc(var(--h) * .7); }
 html[data-theme="light"] .clients img { filter:invert(1); }
@@ -999,7 +1000,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
       list.classList.toggle('now', on);
     });
     tabs.forEach((tab, n) => tab.setAttribute('aria-pressed', !whole && n === now));
-    all.textContent = whole ? 'By group' : `Show all ${count}`;
+    all.textContent = whole ? 'By group' : 'Show all';
     run();
   };
   root.style.setProperty('--every', every + 'ms');
@@ -1012,7 +1013,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   }, { threshold: 0.4 }).observe(root);
   new MutationObserver(run).observe(document.body, { attributeFilter: ['class'] });
   tabs[0].setAttribute('aria-pressed', 'true');
-  all.textContent = `Show all ${count}`;
+  all.textContent = 'Show all';
 })();
 </script>
 <script>
@@ -1028,8 +1029,9 @@ html[data-theme="light"] .clients img { filter:invert(1); }
     sq.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 9; i++) {
       const c = document.createElement('i');
-      c.className = i < lit ? 'cell on' : 'cell';
-      if (i < lit) {
+      const on = lit === 1 ? i === 4 : i < lit;   // a single award sits in the centre
+      c.className = on ? 'cell on' : 'cell';
+      if (on) {
         c.style.setProperty('--d', (at++ * 28) + 'ms');
         c.style.setProperty('--s', (forever ? 1100 + (i % 3 + Math.floor(i / 3)) * 160 : 1300 + i * 40) + 'ms');
       }
