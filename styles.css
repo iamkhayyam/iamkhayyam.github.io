@@ -843,7 +843,6 @@
     cursor: pointer;
     transition: background .15s ease;
   }
-  .xp-company:hover { background: color-mix(in oklab, var(--accent) 60%, transparent); }
   .xp-co { font: inherit; color: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
   .xp-co-chevron { width: 14px; height: 14px; margin-left: auto; flex-shrink: 0; color: var(--muted-fg); transition: transform .2s ease; }
   .xp-group[data-open="true"] .xp-co-chevron { transform: rotate(180deg); }
@@ -895,6 +894,22 @@
   .xp-fx .xp-position[data-open="true"] .xp-body-inner > :nth-child(2) { transition-delay: 140ms; }
   .xp-fx .xp-position[data-open="true"] .xp-body-inner > :nth-child(3) { transition-delay: 220ms; }
 
+  /* Highlight the entry you are on: the company, then the role inside it.
+     Mixed from the text colour, so it lightens on dark and darkens on light. */
+  .xp-group, .xp-position { position: relative; z-index: 0; }
+  .xp-group::before, .xp-position::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    border-radius: 8px; opacity: 0; transition: opacity .25s ease;
+  }
+  .xp-group::before { inset: 5px -10px 4px; background: color-mix(in oklab, var(--foreground) 5%, transparent); }
+  .xp-position::before { inset: 1px 0 1px -4px; background: color-mix(in oklab, var(--foreground) 6%, transparent); }
+  .xp-group:hover::before, .xp-group[data-open="true"]::before,
+  .xp-position:hover::before, .xp-position[data-open="true"]::before { opacity: 1; }
+  .xp-position .xp-body { padding-right: 12px; }
+  .xp-position[data-open="true"] .xp-body-inner { padding-bottom: 4px; }
+  .xp-position .xp-body-inner ul.xp-skills li { border-color: color-mix(in oklab, var(--foreground) 24%, transparent); }
+  @media print { .xp-group::before, .xp-position::before { display: none; } }
+
   /* Positions list — vertical rail behind the icons */
   .xp-positions {
     list-style: none;
@@ -924,7 +939,6 @@
     cursor: pointer;
     transition: background .15s ease;
   }
-  .xp-trigger:hover { background: color-mix(in oklab, var(--accent) 60%, transparent); }
   .xp-icon {
     width: 24px; height: 24px;
     border-radius: 6px;
