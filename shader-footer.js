@@ -1,7 +1,7 @@
 /*
  * iamkhayyam.github.io — shader footer
  * Renders Reinder Nijhoff's "A lot of spheres" (Shadertoy /view/lsX3WH,
- * CC BY-NC-SA 4.0) as a monochromatic WebGL2 footer.
+ * CC BY-NC-SA 4.0) as a WebGL2 footer tinted to the site's blue.
  * Loaded by index.html and every subpage.
  *
  * Perf:
@@ -23,8 +23,8 @@
 
   // Original shader by Reinder Nijhoff (@reindernijhoff) — CC BY-NC-SA 4.0
   // https://www.shadertoy.com/view/lsX3WH
-  // Modified only to inject one line of luminance desaturation before
-  // vignetting so the output is monochrome.
+  // Modified only in the last lines: the colour is remapped to the site's blue
+  // before vignetting.
   var SHADER = [
     '#define SHADOW',
     '#define REFLECTION',
@@ -163,12 +163,14 @@
     '  vec3 ce = vec3( cos( 0.232*time) * 10., 6.+3.*cos(0.3*time), GRIDSIZE*(time/SPEED) );',
     '  vec3 ro = ce;',
     '  vec3 ta = ro + vec3( -sin( 0.232*time) * 10., -2.0+cos(0.23*time), 10.0 );',
-    '  float roll = -0.15*sin(0.5*time);',
+    '  float roll = -0.03*sin(0.5*time);',
     '  vec3 cw = normalize( ta-ro );',
     '  vec3 cp = vec3( sin(roll), cos(roll),0.0 );',
     '  vec3 cu = normalize( cross(cw,cp) );',
     '  vec3 cv = normalize( cross(cu,cw) );',
-    '  vec3 rd = normalize( p.x*cu + p.y*cv + 1.5*cw );',
+    '  /* wrap the view sideways so a wide, short strip keeps round spheres, and drop the horizon below the words */',
+    '  float a = p.x / max(1.5, iResolution.x/iResolution.y/1.1);',
+    '  vec3 rd = normalize( 1.5*sin(a)*cu + (p.y + 0.42)*cv + 1.5*cos(a)*cw );',
     '  int material;',
     '  vec3 normal, intersection;',
     '  float dist;',
@@ -185,10 +187,16 @@
     '#endif',
     '  col = pow( col * .5, vec3(1./2.2) );',
     '  col = clamp(col, 0.0, 1.0);',
-    '  /* MONOCHROMIZE — luminance-weighted desaturation before vignette */',
-    '  float _lum = dot(col, vec3(0.2126, 0.7152, 0.0722));',
-    '  col = vec3(_lum);',
-    '  col *= 0.25+0.75*pow( 16.0*q.x*q.y*(1.0-q.x)*(1.0-q.y), 0.15 );',
+    '  /* TINT: brightness mapped onto the site blue (#05021a), periwinkle and violet */',
+    '  float l = clamp(pow(dot(col, vec3(0.2126, 0.7152, 0.0722)), 0.72) * 1.5, 0.0, 1.0);',
+    '  vec3 ground = vec3(0.020, 0.008, 0.102);',
+    '  vec3 hue = mix(vec3(0.56, 0.71, 1.0), vec3(0.79, 0.62, 1.0), smoothstep(-0.12, 0.18, col.r - col.b));',
+    '  col = mix(ground, vec3(0.20, 0.15, 0.56), smoothstep(0.0, 0.26, l));',
+    '  col = mix(col, hue, smoothstep(0.20, 0.68, l));',
+    '  col = mix(col, mix(hue, vec3(1.0), 0.3), smoothstep(0.74, 1.0, l));',
+    '  /* a blue horizon, so the sky is never flat black */',
+    '  col += vec3(0.11, 0.08, 0.34) * exp(-abs(rd.y) * 5.0);',
+    '  col = mix(ground, col, 0.45 + 0.55 * pow(4.0*q.x*(1.0-q.x), 0.15));',
     '  fragColor = vec4( col,1.0);',
     '}'
   ].join('\n');

@@ -1268,7 +1268,11 @@
      * would go positive and crush the section. */
     margin-left:  calc(min(320px, 50vw) - 50vw);
     margin-right: calc(min(320px, 50vw) - 50vw);
-    padding: 44px max(20px, calc(50vw - 320px)) 72px;
+    padding: 44px max(20px, calc(50vw - 320px)) 40px;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
   .contact-shader > .signature-shader {
     position: absolute;
@@ -1279,44 +1283,16 @@
     background: transparent;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.52;
-    /* 0% at top, ~50% at "Book a call" (~36% down), full at 65%, fade at bottom */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 32%,
-      #000 72%,
-      #000 86%,
-      transparent 100%
-    );
-            mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 32%,
-      #000 72%,
-      #000 86%,
-      transparent 100%
-    );
-  }
-  /* Thin edge feather — hides the section boundary at very top and bottom */
-  .contact-shader::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      var(--background) 0%,
-      transparent 14%,
-      transparent 86%,
-      var(--background) 100%
-    );
-    z-index: 1;
-    pointer-events: none;
+    opacity: 0.33; /* a texture under the page, not a picture on top of it */
+    /* comes out of nowhere at the top, solid all the way to the bottom edge */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, rgba(0,0,0,.35) 45%, #000 80%);
+            mask-image: linear-gradient(to bottom, transparent 0%, transparent 12%, rgba(0,0,0,.35) 45%, #000 80%);
   }
   .contact-shader > *:not(canvas) { position: relative; z-index: 2; }
   /* Section headers on the shader read stronger */
   .contact-shader .sh { color: var(--foreground); }
-  .contact-shader .contact-p { color: var(--foreground); }
+  .contact-shader .ctas { align-self: flex-start; }
+  .contact-shader .contact-p { color: var(--foreground); text-shadow: 0 1px 8px var(--background), 0 0 3px var(--background); }
   /* Secondary CTAs need backdrop over the animated shader */
   .contact-shader .cta.secondary {
     background: color-mix(in oklab, var(--background) 55%, transparent);
@@ -1327,14 +1303,14 @@
     background: color-mix(in oklab, var(--foreground) 8%, var(--background));
   }
   .contact-meta {
-    margin-top: 32px;
+    margin-top: auto;
     padding-top: 14px;
     border-top: 1px dashed color-mix(in oklab, var(--line) 60%, transparent);
     font-family: var(--font-mono);
     font-size: 11px;
-    color: var(--muted-fg);
+    color: var(--foreground);
     text-align: center;
-    text-shadow: 0 1px 3px color-mix(in oklab, var(--background) 70%, transparent);
+    text-shadow: 0 1px 3px var(--background);
   }
   .contact-meta a {
     color: var(--foreground);
@@ -1343,7 +1319,7 @@
     text-underline-offset: 3px;
   }
   .contact-meta a:hover { text-decoration-color: currentColor; }
-  html:not([data-theme="dark"]) .signature-shader { filter: invert(1) contrast(0.92); }
+  html:not([data-theme="dark"]) .signature-shader { filter: invert(1) hue-rotate(180deg) contrast(0.92); }
   .signature-meta {
     font-family: var(--font-mono); font-size: 11px;
     color: var(--muted-fg);
