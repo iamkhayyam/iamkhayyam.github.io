@@ -1,8 +1,8 @@
 # Khayyam Wakil
 
-> Innovative Generalist. CEO of The Artofficial Company. Founder of CacheCow. Constitutional Forcing researcher. 20+ years of World's Firsts across immersive media, frontier tech, and deep tech. Based in Pioneertown, CA (YVR / LAX / LIS).
+> Innovative Generalist. Founder of CacheCow. Constitutional Forcing researcher. 20+ years of World's Firsts across immersive media, frontier tech, and deep tech. Based in Pioneertown, CA (YVR / LAX / LIS).
 
-Khayyam Wakil (@iamkhayyam) finds the structural constraints that force new technology fields into existence — then builds the company around them before anyone else names the category. He has done this three times: Immersive Media (800% revenue growth, 25% global market share, $100M acquisition by Digital Domain), LivePlanet/VideoCoin (co-founded with Halsey Minor, $65M raised, $460M peak market cap), and The Artofficial Company (100+ patents across edge AI, photonics, and ternary computing; $750M US government contract scaling COVID rapid tests from 2M to 200M units/month; 90-foot projected holograms at Super Bowl LIV). CacheCow is the current commercial vertical: coordinated edge intelligence for livestock operations in a market with 90%+ awareness and under 8% adoption. Emmy Award. 3× Cannes Grand Prix. 26× Cannes Lions.
+Khayyam Wakil (@iamkhayyam) finds the structural constraints that force new technology fields into existence — then builds the company around them before anyone else names the category. He has done this three times: Immersive Media (800% revenue growth, 25% global market share, $100M acquisition by Digital Domain), LivePlanet/VideoCoin (co-founded with Halsey Minor, $65M raised, $460M peak market cap), and The Artofficial Company (100+ patentable inventions across edge AI, photonics, and ternary computing, in drafting ever since; $750M US government contract scaling COVID rapid tests from 2M to 200M units/month; 90-foot projected holograms at Super Bowl LIV). CacheCow is the current commercial vertical: coordinated edge intelligence for livestock operations in a market with 90%+ awareness and under 8% adoption. Emmy Award. 3× Cannes Grand Prix. 26× Cannes Lions.
 
 His research programme — Constitutional Forcing — formalizes the instinct: every domain has structural constraints that uniquely determine its governing constants, forced by the algebra, not fitted from data. Nine papers, Lean4-verified, open-source.
 
@@ -39,5 +39,4 @@ Agents can call these endpoints directly — no authentication required.
 - X / Twitter: https://twitter.com/iamkhayyam
 - LinkedIn: https://linkedin.com/in/iamkhayyam
 - GitHub: https://github.com/iamkhayyam
-- Company: https://artofficial.ai
 - CacheCow: https://cachecow.ai
