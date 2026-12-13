@@ -1,5 +1,5 @@
 /*
- * iamkhayyam.xyz — GitHub contribution grid (multi-account)
+ * iamkhayyam.github.io — GitHub contribution grid (multi-account)
  * Fetches all accounts in parallel via github-contributions-api.jogruber.de,
  * merges by date (summing counts), recalculates levels from the combined
  * distribution, then renders the 53×7 calendar with the same pop-in animation.

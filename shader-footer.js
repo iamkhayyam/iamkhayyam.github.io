@@ -1,5 +1,5 @@
 /*
- * iamkhayyam.xyz — shader footer
+ * iamkhayyam.github.io — shader footer
  * Renders Reinder Nijhoff's "A lot of spheres" (Shadertoy /view/lsX3WH,
  * CC BY-NC-SA 4.0) as a monochromatic WebGL2 footer.
  * Loaded by index.html and every subpage.

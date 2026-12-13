@@ -1,4 +1,4 @@
-# iamkhayyam.xyz
+# iamkhayyam.github.io
 
 Personal site for **Khayyam Wakil** — Innovative Generalist. World's Firsts.
 
@@ -11,4 +11,3 @@ Open `index.html` in any browser.
 ## Deploy
 
 - **Host:** GitHub Pages (`iamkhayyam.github.io`), auto-deploys on push to `main`.
-- **Custom domain:** `iamkhayyam.xyz` via Cloudflare DNS → `iamkhayyam.github.io`.

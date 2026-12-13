@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "iamkhayyam.xyz agent actions",
+    "title": "iamkhayyam.github.io agent actions",
     "description": "Agent-callable actions for reaching Khayyam Wakil. POST /contact to send a message; visit the schedule URL to book a call.",
     "version": "1.0.0"
   },
@@ -77,6 +77,6 @@
   },
   "externalDocs": {
     "description": "Full profile",
-    "url": "https://iamkhayyam.xyz/llms-full.txt"
+    "url": "https://iamkhayyam.github.io/llms-full.txt"
   }
 }

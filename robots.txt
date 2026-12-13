@@ -1,4 +1,4 @@
-# iamkhayyam.xyz — humans, crawlers, and language models all welcome.
+# iamkhayyam.github.io — humans, crawlers, and language models all welcome.
 # LLM agents: start with /llms.txt (index) and /llms-full.txt (complete profile).
 
 User-agent: *
@@ -14,4 +14,4 @@ Disallow: /components/
 Disallow: /blocks/
 Disallow: /shared/
 
-Sitemap: https://iamkhayyam.xyz/sitemap.xml
+Sitemap: https://iamkhayyam.github.io/sitemap.xml
