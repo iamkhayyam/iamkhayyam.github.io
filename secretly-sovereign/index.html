@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }</script>
+<title>Secretly Sovereign: Compliance-native file exchange for regulated, cross-border work</title>
+<meta name="description" content="A compliance-enforcing sovereignty layer for file operations. Every request classified, judged against jurisdiction policy, routed to its sovereign zone, encrypted with zone-scoped keys, and audited. Evidence produced automatically, not attested afterward.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(0.975 0.005 85);
+    --paper-dim: oklch(0.955 0.006 85);
+    --ink: oklch(0.24 0.012 60);
+    --ink-soft: oklch(0.38 0.012 60);
+    --ink-faint: oklch(0.58 0.01 60);
+    --rule: oklch(0.85 0.008 70);
+    --rule-strong: oklch(0.32 0.012 60);
+    --signal: oklch(0.53 0.185 27);
+    --signal-deep: oklch(0.46 0.17 27);
+    --signal-tint: oklch(0.95 0.02 27);
+    --allow: oklch(0.45 0.09 150);
+    --mono: "Fragment Mono", ui-monospace, monospace;
+    --sans: "Archivo", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #scroll-cta, .cta, .cta-sm { transition: none; }
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .shell {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  a { color: inherit; }
+  ::selection { background: var(--signal); color: var(--paper); }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.01em;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- masthead ---------- */
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 150;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.1rem 0;
+    flex-wrap: wrap;
+  }
+  .lockup { display: inline-flex; align-items: baseline; gap: 0.5rem; white-space: nowrap; }
+  .logomark {
+    font-family: var(--mono);
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: var(--signal);
+    line-height: 1;
+  }
+  .wordmark {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .wordmark .tick { color: var(--signal); }
+  .foot .logomark { color: oklch(0.88 0.03 27); }
+  .masthead .meta { text-align: right; }
+
+  /* ---------- hero ---------- */
+
+  .hero {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 10;
+    padding: clamp(4.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 7.5vw, 5.5rem);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .hero h1 .provable { color: var(--signal); }
+  .hero .eyebrow { display: block; }
+  .hero-label { margin-bottom: 1.5rem; }
+  .hero .lede {
+    margin-top: 2rem;
+    max-width: 34rem;
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    color: var(--ink-soft);
+  }
+  .hero .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* the hero evidence artifact: a real audit row */
+  .specimen {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-dim);
+  }
+  .specimen-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .specimen-body { padding: 0.9rem; overflow-x: auto; }
+  .specimen table { border-collapse: collapse; }
+  .specimen td {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    vertical-align: top;
+    padding: 0.22rem 0;
+    white-space: nowrap;
+  }
+  .specimen td:first-child {
+    color: var(--ink-faint);
+    padding-right: 1.5rem;
+  }
+  .specimen td .wrap { white-space: normal; max-width: 26rem; display: inline-block; }
+  .specimen .denied { color: var(--signal); font-weight: 400; }
+
+  /* ---------- section scaffolding ---------- */
+
+  section {
+    border-top: 1px solid var(--rule-strong);
+    background: var(--paper);
+    position: relative;
+    z-index: 20;
+  }
+  .sect {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+  .sect-id { position: sticky; top: 5rem; align-self: start; }
+  .num {
+    font-family: var(--mono);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--signal);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .sect h2 {
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+    text-wrap: balance;
+  }
+  .sect .body-copy { max-width: 62ch; color: var(--ink-soft); }
+  .sect .body-copy strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- §01 pipeline ---------- */
+
+  .pipeline { margin-top: 2.25rem; border-top: 1px solid var(--rule); }
+  .step {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 11rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .step .n { font-family: var(--mono); font-size: 0.8125rem; color: var(--signal); }
+  .step h3 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; }
+  .step p { font-size: 1rem; color: var(--ink-soft); max-width: 52ch; }
+  .step code {
+    font-family: var(--mono);
+    font-size: 0.8125em;
+    background: var(--paper-dim);
+    border: 1px solid var(--rule);
+    padding: 0 0.3em;
+  }
+
+  /* ---------- §02 evidence ledger ---------- */
+
+  .ledger-wrap { overflow-x: auto; border: 1px solid var(--rule-strong); padding: 0.75rem; }
+  .evidence-body { padding-bottom: clamp(3rem, 7vw, 5.5rem); margin-top: 2rem; }
+  .ledger { border-collapse: collapse; width: 100%; }
+  .ledger caption {
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--paper-dim);
+  }
+  .ledger th {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-align: left;
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .ledger td {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .ledger tr:last-child td { border-bottom: none; }
+  .ledger .verdict-deny { color: var(--signal); }
+  .ledger .verdict-allow { color: var(--allow); }
+  .ledger .reason { color: var(--ink-soft); max-width: 24rem; }
+  .ledger-note {
+    margin-top: 0.9rem;
+    font-size: 0.875rem;
+    color: var(--ink-faint);
+    max-width: 62ch;
+  }
+
+  /* ---------- §03 findings ---------- */
+
+  .findings { margin-top: 2.25rem; border-top: 1px solid var(--rule); }
+  .finding {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .finding .n { font-family: var(--mono); font-size: 0.8125rem; color: var(--signal); }
+  .finding h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.35rem;
+  }
+  .finding p { font-size: 1rem; color: var(--ink-soft); max-width: 60ch; }
+
+  /* ---------- drench band: sovereignty debt ---------- */
+
+  .drench {
+    background: var(--signal-deep);
+    color: oklch(0.97 0.012 27);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .drench .num { color: oklch(0.88 0.03 27); }
+  .drench .label { color: oklch(0.88 0.03 27); }
+  .drench h2 { color: oklch(0.99 0.005 27); }
+  .drench .body-copy { color: oklch(0.94 0.02 27); line-height: 1.62; }
+  .drench .body-copy strong { color: oklch(0.99 0.005 27); }
+  .drench .verdicts {
+    margin-top: 2.25rem;
+    border-top: 1px solid oklch(0.62 0.14 27);
+    max-width: 62ch;
+  }
+  .drench .verdicts > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid oklch(0.62 0.14 27);
+  }
+  .drench .verdicts .tag {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding-top: 0.25rem;
+    color: oklch(0.88 0.03 27);
+  }
+  .drench .verdicts p { font-size: 1.0625rem; font-weight: 500; }
+  .drench .cta { background: oklch(0.99 0.005 27); color: var(--signal-deep); border-color: oklch(0.99 0.005 27); }
+  .drench .cta:hover { background: oklch(0.88 0.03 27); border-color: oklch(0.88 0.03 27); color: var(--signal-deep); }
+  .drench .cta:focus-visible { outline-color: oklch(0.88 0.03 27); }
+  .drench .cta-aside { color: oklch(0.78 0.05 27); }
+
+  /* ---------- §08 demonstration ---------- */
+
+  .demo-head {
+    padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
+    border-bottom: 1px solid oklch(0.42 0.14 27);
+  }
+  .demo-head .sect-id { margin-bottom: 1.25rem; }
+  .demo-head h2 {
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    color: oklch(0.99 0.005 27);
+    max-width: 20ch;
+  }
+  /* ---------- §08 access form ---------- */
+
+  .demo-form-wrap { padding: clamp(2rem, 5vw, 4rem) 0 clamp(4rem, 8vw, 6rem); border-top: 1px solid oklch(0.42 0.14 27); }
+  .access-form { display: flex; flex-direction: column; gap: 1rem; max-width: 52rem; }
+  .access-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .access-form input,
+  .access-form select {
+    background: oklch(0.36 0.10 27 / 0.6);
+    border: 1px solid oklch(0.52 0.14 27);
+    color: oklch(0.97 0.012 27);
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    padding: 0.875rem 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .access-form select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a07060' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+  }
+  .access-form option { background: oklch(0.38 0.12 27); color: oklch(0.97 0.012 27); }
+  .access-form input::placeholder { color: oklch(0.62 0.08 27); }
+  .access-form input:focus,
+  .access-form select:focus { border-color: oklch(0.78 0.06 27); }
+  .access-submit { margin-top: 0.5rem; align-self: flex-start; }
+  .access-note { font-family: var(--mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.1em; color: oklch(0.62 0.08 27); }
+  .access-success { max-width: 52rem; }
+  .success-head { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: oklch(0.99 0.005 27); margin-bottom: 1.25rem; }
+  .success-body { color: oklch(0.88 0.03 27); font-size: 1rem; line-height: 1.65; max-width: 46ch; margin-bottom: 2rem; }
+
+  /* ---------- colophon ---------- */
+
+  .colophon { padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem); border-top: 1px solid oklch(0.42 0.14 27); }
+  .colophon-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; }
+  .colophon-group { display: flex; flex-direction: column; gap: 0.75rem; }
+  .colophon-row { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; font-family: var(--mono); font-size: 0.6875rem; }
+  .colophon-key { text-transform: uppercase; letter-spacing: 0.1em; color: oklch(0.68 0.08 27); }
+  .colophon-val { color: oklch(0.88 0.03 27); }
+
+  /* ---------- §04 indications ---------- */
+
+  .indications { margin-top: 2rem; border-top: 1px solid var(--rule); }
+  .indication {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 16rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .indication .n { font-family: var(--mono); font-size: 0.8125rem; color: var(--signal); }
+  .indication h3 { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.25rem; }
+  .indication .who {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+  .indication p { font-size: 1rem; color: var(--ink-soft); max-width: 52ch; }
+
+  /* ---------- §05 limitations ---------- */
+
+  .boxed-warning {
+    margin-top: 2rem;
+    border: 1px solid var(--rule-strong);
+    max-width: 62ch;
+  }
+  .boxed-warning .bw-head {
+    padding: 0.55rem 1.1rem;
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--signal-tint);
+    color: var(--signal-deep);
+  }
+  .boxed-warning ul { list-style: none; padding: 0.4rem 0; }
+  .boxed-warning li {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+  }
+  .boxed-warning li:last-child { border-bottom: none; }
+  .boxed-warning li strong { color: var(--ink); font-weight: 600; }
+  .limit-note { margin-top: 1.1rem; font-size: 0.9375rem; color: var(--ink-soft); max-width: 62ch; }
+
+  /* ---------- §06 availability / cta ---------- */
+
+  .cta-row {
+    margin-top: 2.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex-wrap: wrap;
+  }
+  .cta {
+    display: inline-block;
+    appearance: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: var(--paper);
+    background: var(--signal-deep);
+    padding: 1rem 1.6rem;
+    border: 1px solid var(--signal-deep);
+    transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta:hover { background: var(--ink); border-color: var(--ink); }
+  .cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .cta-aside { font-size: 0.875rem; color: var(--ink-faint); max-width: 26rem; }
+
+  /* ---------- footer ---------- */
+
+  footer { border-top: none; background: var(--signal-deep); }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.25rem 0 2rem;
+    flex-wrap: wrap;
+    border-top: 1px solid oklch(0.42 0.14 27);
+  }
+  .foot .wordmark { color: oklch(0.97 0.012 27); }
+  .foot .mono { color: oklch(0.62 0.08 27); }
+
+  /* ---------- scroll cta bar ---------- */
+
+  #scroll-cta {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 200;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-strong);
+    transform: translateY(-110%);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    will-change: transform;
+  }
+  #scroll-cta.visible {
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .scroll-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 0.65rem 0;
+  }
+  .cta-sm {
+    display: inline-block;
+    appearance: none;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--paper);
+    background: var(--signal-deep);
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--signal-deep);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cta-sm:hover { background: var(--ink); border-color: var(--ink); }
+  .cta-sm:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 56rem) {
+    .hero { grid-template-columns: 1fr; align-items: start; }
+    .sect { grid-template-columns: 1fr; gap: 1.5rem; }
+    .sect-id { position: static; display: flex; gap: 1rem; align-items: baseline; }
+    .step { grid-template-columns: 3rem 1fr; }
+    .step p { grid-column: 2; }
+    .indication { grid-template-columns: 3rem 1fr; }
+    .indication p { grid-column: 2; }
+    .finding { grid-template-columns: 3rem 1fr; }
+
+    .ledger-wrap { padding: 0.5rem 0.75rem; }
+    .ledger { min-width: 0; }
+    .ledger thead { display: none; }
+    .ledger tbody tr {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ledger tbody tr:last-child { border-bottom: none; }
+    .ledger td {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.75rem;
+      padding: 0.2rem 0;
+      border-bottom: none;
+    }
+    .ledger td::before {
+      content: attr(data-label);
+      font-family: var(--mono);
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-faint);
+      padding-top: 0.05rem;
+    }
+    .ledger .reason { max-width: none; }
+
+    /* masthead: meta wraps on narrow viewports — hide it */
+    .masthead .meta { display: none; }
+
+    /* scroll CTA: wordmark + gap + long button = overflow at 375px */
+    #scroll-cta .wordmark { display: none; }
+    .cta-sm { flex: 1; text-align: center; }
+
+    /* primary CTA: full-width touch target */
+    .cta { width: 100%; text-align: center; justify-content: center; }
+    .cta-row { gap: 1rem; }
+
+    /* colophon: stack columns */
+    .colophon-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .colophon-row { grid-template-columns: 6rem 1fr; }
+    .access-row { grid-template-columns: 1fr; }
+    .access-submit { width: 100%; text-align: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell masthead">
+    <span class="lockup">
+      <span class="logomark">00</span>
+      <span class="wordmark">Secretly<span class="tick">·</span>Sovereign</span>
+    </span>
+    <span class="label meta">Phases 1&ndash;3 built, deployed, verified &middot; 2026 &middot; <a href="cachecow" style="text-decoration:underline; text-underline-offset:3px;">CacheCow IoT &rarr;</a></span>
+  </div>
+</header>
+
+<div id="scroll-cta">
+  <div class="shell scroll-cta-inner">
+    <span class="lockup">
+      <span class="logomark">00</span>
+      <span class="wordmark">Secretly<span class="tick">·</span>Sovereign</span>
+    </span>
+    <button class="cta-sm" type="button" tabindex="-1" data-cal-link="knowware/secretly-sovereign">Request a demonstration</button>
+  </div>
+</div>
+
+<main>
+
+  <div class="shell hero">
+    <div>
+      <div class="hero-label">
+        <span class="num">00</span>
+        <span class="label eyebrow">Compliance-native file exchange</span>
+      </div>
+      <h1>Dropbox&#8209;simple.<br><span class="provable">GDPR&#8209;provable.</span></h1>
+      <p class="lede">Secretly Sovereign is a compliance-enforcing file sync layer: your data stays in its sovereign zone by construction, not by promise. Compliance runs in the request path, not in a document. Every file operation is <strong>classified, judged against jurisdiction policy, routed to its sovereign zone, encrypted with keys that never leave that zone, and audited.</strong> The user never thinks about regions. The system makes the residency decision, and when a transfer should not happen, it refuses, live, and writes down who asked, what was refused, and why.</p>
+    </div>
+
+    <figure class="specimen" aria-label="Audit log specimen: a policy denial captured on the deployed system">
+      <figcaption class="specimen-head">
+        <span class="label">Specimen &middot; audit_log (us)</span>
+        <span class="label">captured live</span>
+      </figcaption>
+      <div class="specimen-body">
+        <table>
+          <tr><td>event</td><td>upload</td></tr>
+          <tr><td>session</td><td>us &middot; usr_demo</td></tr>
+          <tr><td>file</td><td>passport-scan.txt &middot; eu-resident</td></tr>
+          <tr><td>decision</td><td class="denied">POLICY_DENIED</td></tr>
+          <tr><td>reason</td><td><span class="wrap">&ldquo;EU PII must remain in the &lsquo;eu&rsquo; zone; a us session cannot place it there&rdquo;</span></td></tr>
+          <tr><td>rule</td><td>eu-data-refuse &middot; set us-2.0.0</td></tr>
+          <tr><td>audited</td><td>us zone &middot; its own log</td></tr>
+        </table>
+      </div>
+    </figure>
+  </div>
+
+  <section id="mechanism" aria-labelledby="h-mechanism">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">01</span>
+        <span class="label">Mechanism</span>
+      </div>
+      <div>
+        <h2 id="h-mechanism">One pipeline, enforced in line. Not bolted on.</h2>
+        <p class="body-copy">Sovereign hosts store data in a region. Secure-file-sharing platforms hand you a policy document. Here the compliance story <strong>is the request path</strong>: five stages, every operation, no bypass to discipline yourself around. Buyers are moving from periodic attestations to continuous proof; the shortest route to continuous proof is a system that produces evidence for you.</p>
+
+        <div class="pipeline">
+          <div class="step">
+            <span class="n">1.0</span>
+            <h3>Classify</h3>
+            <p>Content, not filename. A spreadsheet of social security numbers named <code>notes.txt</code> is treated as US-resident data. A binary disguised with an innocent extension is flagged in the audit trail.</p>
+          </div>
+          <div class="step">
+            <span class="n">2.0</span>
+            <h3>Decide</h3>
+            <p>Versioned, per-zone rule sets judge the operation. Every denial records the exact rule and rule-set version that decided, so the decision is reconstructable months later.</p>
+          </div>
+          <div class="step">
+            <span class="n">3.0</span>
+            <h3>Route</h3>
+            <p>The jurisdiction router places data in the correct sovereign zone. Going from one zone to two changed zero interfaces; the router itself was never touched.</p>
+          </div>
+          <div class="step">
+            <span class="n">4.0</span>
+            <h3>Encrypt</h3>
+            <p>Zone-scoped keys held in the zone&rsquo;s own namespace. The US side of the system physically cannot address EU key material. No code path to leak across, so no discipline required not to.</p>
+          </div>
+          <div class="step">
+            <span class="n">5.0</span>
+            <h3>Audit</h3>
+            <p>The refusing zone keeps the record. Each jurisdiction holds the evidence of its own enforcement, which is exactly the form a regulator asks for it in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence" aria-labelledby="h-evidence">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">02</span>
+        <span class="label">Evidence</span>
+      </div>
+      <div>
+        <h2 id="h-evidence">Captured against the deployed system, not a slide.</h2>
+        <p class="body-copy">Bidirectional enforcement, verified live. EU personal data pushed from a US session is denied by the US zone&rsquo;s own rules; the symmetric case is denied symmetrically; a session reaching across zones is refused by the zone that owns the file.</p>
+      </div>
+    </div>
+    <div class="shell evidence-body">
+      <div class="ledger-wrap">
+          <table class="ledger">
+            <caption class="label">Enforcement record &middot; Phases 2&ndash;3 verification &middot; captured against the deployed Worker</caption>
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Session</th>
+                <th scope="col">File</th>
+                <th scope="col">Decision</th>
+                <th scope="col">Reason recorded</th>
+                <th scope="col">Audited in</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Case">eu blocks us-data</td>
+                <td data-label="Session">eu</td>
+                <td data-label="File">medicare-enrollment.txt</td>
+                <td data-label="Decision" class="verdict-deny">POLICY_DENIED</td>
+                <td data-label="Reason" class="reason">US-resident data must live in the &ldquo;us&rdquo; zone; an eu session cannot place it there</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">us blocks eu-data</td>
+                <td data-label="Session">us</td>
+                <td data-label="File">passport-scan.txt</td>
+                <td data-label="Decision" class="verdict-deny">POLICY_DENIED</td>
+                <td data-label="Reason" class="reason">EU PII must remain in the &ldquo;eu&rdquo; zone; a us session cannot place it there</td>
+                <td data-label="Audited">us audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">home zone allows</td>
+                <td data-label="Session">eu / us</td>
+                <td data-label="File">same files, home zone</td>
+                <td data-label="Decision" class="verdict-allow">ALLOWED</td>
+                <td data-label="Reason" class="reason">routed and encrypted in the correct zone</td>
+                <td data-label="Audited">respective zone</td>
+              </tr>
+              <tr>
+                <td data-label="Case">cross-zone reach</td>
+                <td data-label="Session">us</td>
+                <td data-label="File">eu-owned file</td>
+                <td data-label="Decision" class="verdict-deny">REGION_MISMATCH</td>
+                <td data-label="Reason" class="reason">refused by the owning eu zone itself</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">content vs. name</td>
+                <td data-label="Session">eu</td>
+                <td data-label="File">team-notes.txt (SSN inside)</td>
+                <td data-label="Decision" class="verdict-deny">POLICY_DENIED</td>
+                <td data-label="Reason" class="reason">classified us-resident from content, not filename</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">SSO share redeemed</td>
+                <td data-label="Session">verified identity</td>
+                <td data-label="File">shared file (eu)</td>
+                <td data-label="Decision" class="verdict-allow">ALLOWED</td>
+                <td data-label="Reason" class="reason">audit row records who redeemed, verified cryptographically</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">device uploads telemetry</td>
+                <td data-label="Session">device:collar-eu-01</td>
+                <td data-label="File">telemetry (eu)</td>
+                <td data-label="Decision" class="verdict-allow">ALLOWED</td>
+                <td data-label="Reason" class="reason">audited under the device&rsquo;s own identity, not the operator&rsquo;s</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">offline buffer drains FIFO</td>
+                <td data-label="Session">device:collar-eu-01</td>
+                <td data-label="File">3 queued samples</td>
+                <td data-label="Decision" class="verdict-allow">ALLOWED</td>
+                <td data-label="Reason" class="reason">oldest-first on reconnect, then the fresh cycle uploads</td>
+                <td data-label="Audited">eu audit_log</td>
+              </tr>
+              <tr>
+                <td data-label="Case">non-fallback refusal</td>
+                <td data-label="Session">device:collar-eu-01</td>
+                <td data-label="File">ssn-report (us-resident)</td>
+                <td data-label="Decision" class="verdict-deny">POLICY_DENIED</td>
+                <td data-label="Reason" class="reason">quarantined with the eu zone&rsquo;s exact reason; never retried against the us zone</td>
+                <td data-label="Audited">eu audit_log &middot; held locally</td>
+              </tr>
+              <tr>
+                <td data-label="Case">cross-zone device auth</td>
+                <td data-label="Session">device:collar-eu-01</td>
+                <td data-label="File">auth vs the us zone</td>
+                <td data-label="Decision" class="verdict-deny">UNAUTHORIZED</td>
+                <td data-label="Reason" class="reason">refused at the resource level &mdash; no record exists in the us zone</td>
+                <td data-label="Audited">us zone &middot; structurally</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-note">Every row above is reproducible from the repository&rsquo;s proof artifacts, with commands and captured output. The denial happens in front of the auditor and the audit row appears in the correct country&rsquo;s log.</p>
+    </div>
+  </section>
+
+  <section id="findings" aria-labelledby="h-findings">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">03</span>
+        <span class="label">Findings</span>
+      </div>
+      <div>
+        <h2 id="h-findings">What has been proven. Not planned: proven.</h2>
+
+        <div class="findings">
+          <div class="finding">
+            <span class="n">3.1</span>
+            <div>
+              <h3>Two sovereign zones coexist on one codebase.</h3>
+              <p>An EU zone and a US zone, each with its own storage, database, and encryption key held in its own namespace. Key isolation is structural, not procedural.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.2</span>
+            <div>
+              <h3>The refuser keeps the record.</h3>
+              <p>Enforcement is bidirectional, and the refusal lands in the refusing jurisdiction&rsquo;s own audit log. Each country holds the evidence of its own enforcement.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.3</span>
+            <div>
+              <h3>One product, nothing sensitive crosses the border.</h3>
+              <p>A federated metadata layer gives every user a single view of their files across zones. The federation store has no filename column at all; sensitive files appear across borders only as generated labels. Resolved by construction, not by promise.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.4</span>
+            <div>
+              <h3>Classification looks inside the file.</h3>
+              <p>Residency decisions attach to what data is, not what it&rsquo;s called. Magic-byte and content scanning catch mislabeled and disguised files.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.5</span>
+            <div>
+              <h3>Sharing carries identity when it should.</h3>
+              <p>Ordinary share links are signed and time-limited. Sensitive shares require SSO before redemption, and the audit row records who redeemed, verified cryptographically.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.6</span>
+            <div>
+              <h3>Growth was rehearsed, and it was cheap.</h3>
+              <p>Going from one zone to two changed zero interfaces. The next zone, a third country, a customer&rsquo;s national cloud, an air-gapped deployment, is configuration and provisioning, not a rewrite. Claimed in Phase 1, treated as a falsifiable checkpoint in Phase 2, passed.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.7</span>
+            <div>
+              <h3>Devices are first-class sovereign clients.</h3>
+              <p>Phase 3 added the IoT tier: a sensor collar registered in the eu zone cannot authenticate in the us zone &mdash; refused at the resource level, not by a policy check. Uploads audit under the device&rsquo;s own identity. When the zone is unreachable, telemetry buffers offline and drains in order &mdash; and a policy refusal is quarantined with the zone&rsquo;s exact reason, never retried against another jurisdiction. That is the &ldquo;no stealth cross-border transfer&rdquo; contract, proven. This is the CacheCow line.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.8</span>
+            <div>
+              <h3>Keys are envelope-encrypted and rotatable.</h3>
+              <p>Each file is encrypted with its own data key, wrapped by a zone key-encryption key that never touches file bytes. Rotating the zone key is additive &mdash; old versions unwrap older files, no re-encryption ever &mdash; and objects written before the scheme existed still decrypt. A real HSM slots in as configuration: it holds only KEKs and wraps/unwraps, which is exactly the division of labor the system already implements.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.9</span>
+            <div>
+              <h3>Sign-in can carry real identity.</h3>
+              <p>An Access-backed SSO path issues region-scoped sessions and audits them as the verified identity, beside the mock IdP kept for CLI and demos. The verifier fails closed when the assertion is missing. Live browser redemption is one Access dashboard field away.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.10</span>
+            <div>
+              <h3>The harder variants are designed &mdash; and the pattern survived.</h3>
+              <p>The nation-state variant (air-gapped, national HSM, national PKI, mesh federation) is designed to IDD rigor, and the patent invention disclosure is drafted with a claim-support table mapping every element to code and proof. Three phases of construction have not moved a single IDD &sect;3 interface contract.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="n">3.11</span>
+            <div>
+              <h3>CacheCow: the IoT line takes its fleet shape.</h3>
+              <p>On-device classification is now honored server-side &mdash; the collar declares what it produces and the zone records it. Fleet lifecycle is built: roster, deactivate (revokes at the resource level), credential rotation (the old token dies immediately), and heartbeat status. The offline buffer gained spool caps and retention, with every eviction quarantined and explained. Built in this pass; deployment verification is the next step.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drench" id="debt" aria-labelledby="h-debt">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">04</span>
+        <span class="label">Warning</span>
+      </div>
+      <div>
+        <h2 id="h-debt">Sovereignty debt accrues silently. Compliance is graduating to proof.</h2>
+        <p class="body-copy">Every feature shipped, market entered, and partner integrated while data location is unmanaged becomes something to untangle later: under regulatory pressure, at migration prices, on someone else&rsquo;s deadline. The regulatory direction is one-way. GDPR set the template; PIPL, DPDP, and LGPD are converging on the same demand: <strong>prove where data lives, where it&rsquo;s processed, and who holds the keys.</strong> The buyer&rsquo;s question is shifting from &ldquo;show me your policy&rdquo; to &ldquo;show me the enforcement record.&rdquo; The products that answer with a system, not a document, will price like it.</p>
+
+        <div class="verdicts">
+          <div>
+            <span class="tag">Yesterday&rsquo;s answer</span>
+            <p>&ldquo;We have a policy.&rdquo;</p>
+          </div>
+          <div>
+            <span class="tag">Today&rsquo;s answer</span>
+            <p>&ldquo;Here is the audit row showing the system refused the transfer.&rdquo;</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="indications" aria-labelledby="h-indications">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">05</span>
+        <span class="label">Indications</span>
+      </div>
+      <div>
+        <h2 id="h-indications">Priced against fines, not against 2TB plans.</h2>
+        <p class="body-copy">Moving bytes is commoditized. What monetizes is <strong>the refusal and the receipt</strong>: provable, on-demand evidence that data could not have gone where it shouldn&rsquo;t. Four models, in the order they&rsquo;re reachable. Packaging principle: <strong>everyone pays for sovereignty, only some pay for identity complexity.</strong></p>
+
+        <div class="indications">
+          <div class="indication">
+            <span class="n">5.1</span>
+            <div>
+              <h3>Compliance-grade file exchange</h3>
+              <span class="who">regulated SMB &middot; legal, clinical, cross-border HR</span>
+            </div>
+            <p>Per-seat SaaS across three tiers. Core is a pilot-friendly self-serve plan with sovereignty built in. Business layers on SSO, SCIM, and identity-aware governance. Enterprise is priced as a platform, for regulated buyers who need customer-managed identity, dedicated deployments, and audit exports on demand.</p>
+          </div>
+          <div class="indication">
+            <span class="n">5.2</span>
+            <div>
+              <h3>Sovereign deployment licensing</h3>
+              <span class="who">governments &middot; critical infrastructure &middot; national cloud</span>
+            </div>
+            <p>Per-deployment annual license and support. Few customers, high value, high stickiness; what the hardened Phase 3 variants exist for.</p>
+          </div>
+          <div class="indication">
+            <span class="n">5.3</span>
+            <div>
+              <h3>Sovereignty middleware / OEM</h3>
+              <span class="who">SaaS platforms entering EU, India, Brazil</span>
+            </div>
+            <p>The classify, decide, route, encrypt, audit layer embedded under their product, so residency doesn&rsquo;t require re-architecting theirs.</p>
+          </div>
+          <div class="indication">
+            <span class="n">5.4</span>
+            <div>
+              <h3>IoT telemetry sovereignty</h3>
+              <span class="who">field sensors &middot; agricultural fleets</span>
+            </div>
+            <p>Telemetry that stays local to a jurisdiction by default, per device or per fleet. The device tier is built &mdash; collars that authenticate as themselves, classify on the collar, buffer offline without ever falling back across zones. <a href="cachecow">CacheCow &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limitations" aria-labelledby="h-limitations">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">06</span>
+        <span class="label">Limitations</span>
+      </div>
+      <div>
+        <h2 id="h-limitations">Honest boundaries.</h2>
+        <p class="body-copy">This is a working prototype that proves a pattern. Read the label.</p>
+
+        <div class="boxed-warning">
+          <div class="bw-head label">Known limitations &middot; disclosed</div>
+          <ul>
+            <li><strong>Sign-in has two paths.</strong> A mock IdP remains for CLI and demos; the portal&rsquo;s SSO path is worker-verified and fails closed, with live browser redemption pending a one-field Access dashboard addition.</li>
+            <li><strong>The KEK back-end is a KV stand-in.</strong> Keys are envelope-encrypted with per-file DEKs and a rotatable zone KEK, but the KEK itself lives in KV &mdash; a real HSM slots in as configuration, not re-architecture.</li>
+            <li><strong>Device telemetry is simulated.</strong> CacheCow generates plausible samples on the collar; sensor hardware integration is a hardware decision, not a code one.</li>
+            <li><strong>National ID is designed, not built</strong> &mdash; a third identity-provider variant under the same interface.</li>
+            <li><strong>Zone geography is logical,</strong> not yet contractually pinned to soil.</li>
+            <li><strong>Compliance mappings are engineering approximations,</strong> not legal advice.</li>
+          </ul>
+        </div>
+        <p class="limit-note">None of these are unknowns. Each has a designed slot, and none required an interface change to defer &mdash; the IDD &sect;3 contracts have now survived three phases of construction without moving.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="availability" aria-labelledby="h-availability">
+    <div class="shell sect">
+      <div class="sect-id">
+        <span class="num">07</span>
+        <span class="label">Availability</span>
+      </div>
+      <div>
+        <h2 id="h-availability">Live now. The denial happens in front of you.</h2>
+        <p class="body-copy">Portal, CLI, both zones, SSO shares, and the device tier are deployed and verified end to end at a single URL. A demonstration takes minutes: upload the wrong file from the wrong place, watch the system refuse, read the audit row in the correct country&rsquo;s log &mdash; then watch a sensor collar authenticate as itself and land telemetry under its own identity. <a href="cachecow">The CacheCow IoT tier has its own page &rarr;</a></p>
+
+        <div class="cta-row">
+          <a class="cta" href="#demonstration">Learn more</a>
+          <p class="cta-aside">Compliance owners, platform operators, field-IoT fleets, and regulated-industry teams seeking early access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drench" id="demonstration" aria-labelledby="h-demonstration">
+    <div class="shell demo-head">
+      <div class="sect-id">
+        <span class="num">08</span>
+        <span class="label">Demonstration</span>
+      </div>
+      <h2 id="h-demonstration">The system is live. See it refuse.</h2>
+    </div>
+    <div class="shell demo-form-wrap">
+      <form class="access-form" id="access-form" novalidate>
+        <div class="access-row">
+          <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+          <input type="text" name="name" placeholder="Name (optional)" autocomplete="name">
+        </div>
+        <div class="access-row">
+          <select name="vertical">
+            <option value="" disabled selected>Vertical of interest (optional)</option>
+            <option value="financial">Financial Services</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="legal">Legal / Compliance</option>
+            <option value="saas">SaaS / Cloud</option>
+            <option value="government">Government / Defense</option>
+            <option value="other">Other</option>
+          </select>
+          <select name="role">
+            <option value="" disabled selected>Your role (optional)</option>
+            <option value="compliance">Compliance Officer</option>
+            <option value="platform">Platform Operator</option>
+            <option value="counsel">Legal Counsel</option>
+            <option value="cto">CTO / Engineering</option>
+            <option value="product">Product Manager</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button class="cta access-submit" type="submit">Request access &rarr;</button>
+        <p class="access-note">No sign-in yet. Accounts require interviews.</p>
+      </form>
+      <div class="access-success" id="access-success" hidden>
+        <p class="success-head">Received.</p>
+        <p class="success-body">Check your inbox &mdash; we&rsquo;ll follow up to arrange a demonstration. If you&rsquo;d like to move faster, book directly.</p>
+        <button class="cta" type="button" data-cal-link="knowware/secretly-sovereign" data-cal-namespace="secretly-sovereign">Book a demonstration &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="shell colophon">
+    <div class="colophon-grid">
+      <div class="colophon-group">
+        <div class="colophon-row"><span class="colophon-key">Status</span><span class="colophon-val">Live &middot; end-to-end verified</span></div>
+        <div class="colophon-row"><span class="colophon-key">Deployment</span><span class="colophon-val">Cloudflare Workers</span></div>
+        <div class="colophon-row"><span class="colophon-key">Zones</span><span class="colophon-val">EU Ireland &middot; US Virginia</span></div>
+      </div>
+      <div class="colophon-group">
+        <div class="colophon-row"><span class="colophon-key">Enforcement</span><span class="colophon-val">Bidirectional deny + audit</span></div>
+        <div class="colophon-row"><span class="colophon-key">Access</span><span class="colophon-val">SSO shares + SSO login</span></div>
+        <div class="colophon-row"><span class="colophon-key">Storage</span><span class="colophon-val">D1 + R2 per zone</span></div>
+      </div>
+      <div class="colophon-group">
+        <div class="colophon-row"><span class="colophon-key">IoT tier</span><span class="colophon-val"><a href="cachecow">CacheCow &middot; collar fleet</a></span></div>
+        <div class="colophon-row"><span class="colophon-key">Disclosure</span><span class="colophon-val">Drafted for counsel</span></div>
+        <div class="colophon-row"><span class="colophon-key">Codebase</span><span class="colophon-val">Private repository</span></div>
+        <div class="colophon-row"><span class="colophon-key">Proofs</span><span class="colophon-val">Reproducible on request</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="shell foot">
+    <span class="lockup">
+      <span class="logomark">00</span>
+      <span class="wordmark">Secretly<span class="tick">·</span>Sovereign</span>
+    </span>
+    <span class="mono">&copy; 2026 ForcedField Technologies</span>
+  </div>
+</footer>
+
+<!-- Cal.com popup embed -->
+<script type="text/javascript">
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "secretly-sovereign", {origin:"https://app.cal.com"});
+Cal.ns["secretly-sovereign"]("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#c02c29"}},"hideEventTypeDetails":false,"layout":"month_view"});
+</script>
+
+<!-- Access form handler -->
+<script>
+(function(){
+  var form = document.getElementById('access-form');
+  var success = document.getElementById('access-success');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function(v, k){ if (v) data[k] = v; });
+    fetch('https://secretly-sovereign-worker.theusual.workers.dev/api/access-request', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    }).catch(function(){});
+    form.hidden = true;
+    success.hidden = false;
+  });
+})();
+</script>
+
+
+<!-- Scroll CTA -->
+<script>
+(function(){
+  var bar=document.getElementById('scroll-cta');
+  var btn=bar.querySelector('button');
+  var ticking=false;
+  function check(){
+    var show=window.scrollY>window.innerHeight*0.8;
+    bar.classList.toggle('visible',show);
+    btn.tabIndex=show?0:-1;
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){requestAnimationFrame(check);ticking=true;}
+  },{passive:true});
+  check();
+})();
+</script>
+
+</body>
+</html>
