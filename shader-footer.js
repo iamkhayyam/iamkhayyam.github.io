@@ -168,9 +168,9 @@
     '  vec3 cp = vec3( sin(roll), cos(roll),0.0 );',
     '  vec3 cu = normalize( cross(cw,cp) );',
     '  vec3 cv = normalize( cross(cu,cw) );',
-    '  /* wrap the view sideways so a wide, short strip keeps round spheres, and drop the horizon below the words */',
-    '  float a = p.x / max(1.5, iResolution.x/iResolution.y/1.1);',
-    '  vec3 rd = normalize( 1.5*sin(a)*cu + (p.y + 0.42)*cv + 1.5*cos(a)*cw );',
+    '  /* same scale up and sideways, so spheres stay round; iHorizon drops the horizon below the words */',
+    '  float a = p.x / 1.5;',
+    '  vec3 rd = normalize( 1.5*sin(a)*cu + (p.y - iHorizon)*cv + 1.5*cos(a)*cw );',
     '  int material;',
     '  vec3 normal, intersection;',
     '  float dist;',
@@ -209,9 +209,11 @@
     'precision highp float;\n' +
     'uniform vec2 iResolution;\n' +
     'uniform float iTime;\n' +
+    'uniform float iShift;\n' +
+    'uniform float iHorizon;\n' +
     'out vec4 fragColor;\n' +
     SHADER + '\n' +
-    'void main() { mainImage(fragColor, gl_FragCoord.xy); }\n';
+    'void main() { mainImage(fragColor, gl_FragCoord.xy + vec2(0.0, iShift)); }\n';
 
   function compile(type, src) {
     var s = gl.createShader(type);
@@ -241,6 +243,8 @@
   var posLoc = gl.getAttribLocation(prog, 'aPos');
   var uTime = gl.getUniformLocation(prog, 'iTime');
   var uRes = gl.getUniformLocation(prog, 'iResolution');
+  var uShift = gl.getUniformLocation(prog, 'iShift');
+  var uHorizon = gl.getUniformLocation(prog, 'iHorizon');
 
   var buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -275,7 +279,12 @@
     var elapsed = (t - start) / 1000;
     gl.useProgram(prog);
     gl.uniform1f(uTime, elapsed);
-    gl.uniform2f(uRes, canvas.width, canvas.height);
+    // The scene is framed taller than the footer: same top edge, the rest falls
+    // below the page. That keeps the frame near 1.65:1, so spheres stay round.
+    var tall = Math.max(canvas.height, canvas.width / 1.65);
+    gl.uniform2f(uRes, canvas.width, tall);
+    gl.uniform1f(uShift, tall - canvas.height);
+    gl.uniform1f(uHorizon, 1.0 - 1.42 * canvas.height / tall);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     if (visible) rafId = requestAnimationFrame(draw);
   }
