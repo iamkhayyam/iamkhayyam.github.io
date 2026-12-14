@@ -1282,7 +1282,7 @@
      * would go positive and crush the section. */
     margin-left:  calc(min(320px, 50vw) - 50vw);
     margin-right: calc(min(320px, 50vw) - 50vw);
-    padding: 44px max(20px, calc(50vw - 320px)) 40px;
+    padding: 44px max(20px, calc(50vw - 300px)) 40px;
     min-height: 300px;
     display: flex;
     flex-direction: column;
@@ -1306,10 +1306,11 @@
   /* Section headers on the shader read stronger */
   .contact-shader .sh { color: var(--foreground); }
   .contact-shader .ctas { align-self: flex-start; }
-  /* wider than the text column on desktop, so details and dates sit side by side */
-  .cal-foot { margin: 4px 0 24px; width: min(960px, calc(100vw - 40px)); align-self: center; }
-  .cal-foot #calFoot { min-height: 420px; }
-  .cal-foot .cal-loading[hidden] { display: none; }
+  .contact-shader .ctas .cal-toggle { font-size: 13px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .contact-shader .ctas .cal-toggle:hover { text-decoration-color: currentColor; }
+  .contact-shader .cal-tray.open { margin-bottom: 8px; }
+  #calFoot { min-height: 420px; }
+  .cal-loading[hidden] { display: none; }
   .contact-shader .contact-p { color: var(--foreground); text-shadow: 0 1px 8px var(--background), 0 0 3px var(--background); }
   /* Secondary CTAs need backdrop over the animated shader */
   .contact-shader .cta.secondary {
