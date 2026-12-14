@@ -83,7 +83,7 @@
     '}',
     '',
     '/* only some cells hold a sphere */',
-    'bool here( vec2 cell ) { return fract( sin( dot( cell, vec2(12.9898,78.233) ) )*43758.5453 ) < 0.140; }',
+    'bool here( vec2 cell ) { return fract( sin( dot( cell, vec2(12.9898,78.233) ) )*43758.5453 ) < 0.196; }',
     '',
     'vec3 trace(vec3 ro, vec3 rd, out vec3 intersection, out vec3 normal, out float dist, out int material) {',
     '  material = 0;',
