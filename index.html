@@ -119,7 +119,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <style>
 .clients { margin-top:56px; }
 .clients-label { margin:0 0 16px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; opacity:.55; }
@@ -808,11 +808,13 @@ html[data-theme="light"] .clients img { filter:invert(1); }
     <canvas class="signature-shader" id="shaderCanvas" aria-hidden="true"></canvas>
     <h2 class="sh" id="contact-t"><span>Get in Touch</span></h2>
     <p class="contact-p">Working on a <strong>World's First</strong>? Need the full tool belt of a generalist? <em>The time is now.</em></p>
-    <div class="ctas">
-      <button class="cta" data-cal-link="theusual/45min" data-cal-namespace="45min" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a call →</button>
+    <div class="cal-box cal-foot">
+      <p class="cal-loading" id="calFootLoading">Loading calendar…</p>
+      <div id="calFoot"></div>
+      <p class="cal-alt">45 min · <a href="https://cal.com/theusual/45min">Open in a new tab ↗</a></p>
     </div>
     <div class="contact-meta">
-      © <span id="year">2026</span> · Made in CAN / USA / SUI / IND · <a href="mailto:theusual@gmail.com">theusual@gmail.com</a> · <a href="https://www.shadertoy.com/view/lsX3WH" title="Shader by Reinder Nijhoff — CC BY-NC-SA 4.0">◈</a>
+      © <span id="year">2026</span> · Made in CAN / USA / SUI / IND · <a href="https://www.shadertoy.com/view/lsX3WH" title="Shader by Reinder Nijhoff — CC BY-NC-SA 4.0">◈</a>
     </div>
   </section>
 
@@ -891,6 +893,20 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", "45min", {origin:"https://app.cal.com"});
   Cal.ns["45min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  // The calendar in the site's own colours (both inline calendars use this)
+  window.calSkin = (function () {
+    const vars = (bg, raised, line, text, soft, faint) => ({
+      'cal-bg': bg, 'cal-bg-muted': bg, 'cal-bg-subtle': raised, 'cal-bg-emphasis': line,
+      'cal-border': line, 'cal-border-subtle': line, 'cal-border-booker': line, 'cal-border-muted': line, 'cal-border-emphasis': soft,
+      'cal-text-emphasis': text, 'cal-text': text, 'cal-text-subtle': soft, 'cal-text-muted': faint,
+      'cal-brand': text, 'cal-brand-emphasis': soft, 'cal-brand-text': bg
+    });
+    const cssVarsPerTheme = {
+      dark:  vars('#05021a', '#19162c', '#28253a', '#fafafa', '#9f9fa9', '#6f6c84'),
+      light: vars('#ffffff', '#f4f4f5', '#e4e4e7', '#09090b', '#71717a', '#a1a1aa')
+    };
+    return (theme) => ({ theme, cssVarsPerTheme, styles: { body: { background: 'transparent' } }, hideEventTypeDetails: false, layout: 'month_view' });
+  })();
 </script>
 <script>
   // Overview → Calendar: dropdown tray with the Cal.com booking calendar inline (loaded on first open)
@@ -910,13 +926,35 @@ html[data-theme="light"] .clients img { filter:invert(1); }
       toggle.setAttribute('aria-expanded', String(open));
       if (open && !loaded) {
         loaded = true;
-        cal('inline', { elementOrSelector: '#calInline', calLink: 'theusual/45min', layout: 'month_view', config: { layout: 'month_view', theme: theme() } });
-        cal('ui', { theme: theme(), hideEventTypeDetails: false, layout: 'month_view' });
+        cal('inline', { elementOrSelector: '#calInline', calLink: 'theusual/45min', layout: 'month_view', config: { layout: 'month_view' } });
+        cal('ui', calSkin(theme()));
         cal('on', { action: 'linkReady', callback: () => { document.getElementById('calLoading').hidden = true; } });
       }
     });
     const themeBtn = document.getElementById('themeToggle');
-    if (themeBtn) themeBtn.addEventListener('click', () => { if (loaded) setTimeout(() => cal('ui', { theme: theme() }), 0); });
+    if (themeBtn) themeBtn.addEventListener('click', () => { if (loaded) setTimeout(() => cal('ui', calSkin(theme())), 0); });
+  })();
+</script>
+<script>
+  // Footer → the same calendar, full and inline; loaded as the visitor gets near it
+  (function () {
+    const host = document.getElementById('calFoot');
+    if (!host || !window.Cal) return;
+    const theme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    let cal = null;
+    const load = () => {
+      // its own namespace: the Overview tray already owns the inline calendar in "45min"
+      Cal('init', 'footer', { origin: 'https://app.cal.com' });
+      cal = Cal.ns.footer;
+      cal('inline', { elementOrSelector: '#calFoot', calLink: 'theusual/45min', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' } });
+      cal('ui', calSkin(theme()));
+      cal('on', { action: 'linkReady', callback: () => { document.getElementById('calFootLoading').hidden = true; } });
+    };
+    new IntersectionObserver(([entry], watcher) => {
+      if (entry.isIntersecting) { watcher.disconnect(); load(); }
+    }, { rootMargin: '700px 0px' }).observe(host);
+    const themeBtn = document.getElementById('themeToggle');
+    if (themeBtn) themeBtn.addEventListener('click', () => { if (cal) setTimeout(() => cal('ui', calSkin(theme())), 0); });
   })();
 </script>
 <script>

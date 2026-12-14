@@ -1290,9 +1290,9 @@
   }
   .contact-shader > .signature-shader {
     position: absolute;
-    inset: 0;
+    left: 0; right: 0; bottom: 0;
     width: 100%;
-    height: 100%;
+    height: 300px; /* the scene stays this tall, at the foot, however tall the section gets */
     border-radius: 0;
     background: transparent;
     z-index: 0;
@@ -1306,6 +1306,10 @@
   /* Section headers on the shader read stronger */
   .contact-shader .sh { color: var(--foreground); }
   .contact-shader .ctas { align-self: flex-start; }
+  /* wider than the text column on desktop, so details and dates sit side by side */
+  .cal-foot { margin: 4px 0 24px; width: min(960px, calc(100vw - 40px)); align-self: center; }
+  .cal-foot #calFoot { min-height: 420px; }
+  .cal-foot .cal-loading[hidden] { display: none; }
   .contact-shader .contact-p { color: var(--foreground); text-shadow: 0 1px 8px var(--background), 0 0 3px var(--background); }
   /* Secondary CTAs need backdrop over the animated shader */
   .contact-shader .cta.secondary {
