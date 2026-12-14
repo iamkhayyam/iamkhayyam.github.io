@@ -59,7 +59,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=4">
 <style>
   /* Per-page overrides for subpages */
   .subhero {
@@ -140,6 +140,11 @@
   </header>
 
   <!-- SPEAKING -->
+  <section id="featured-in" class="press-feed" aria-labelledby="featured-in-t">
+    <h2 class="sh" id="featured-in-t"><span>As Featured In</span><a class="more" href="../writing/#features">All features &amp; press →</a></h2>
+    <div class="marquee-wrap"><div class="marquee" data-press-feed></div></div>
+  </section>
+
   <section id="speaking" aria-labelledby="speaking-t">
     <h2 class="sh" id="speaking-t"><span>Speaking</span><a class="more" href="#">All talks →</a></h2>
     <div class="list">
@@ -218,6 +223,7 @@
     });
   })();
 </script>
+<script src="../press.js" defer></script>
 <script src="../shader-footer.js?v=4" defer></script>
 </body>
 </html>
