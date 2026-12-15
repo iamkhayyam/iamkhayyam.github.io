@@ -535,11 +535,6 @@
     white-space: nowrap;
   }
 
-  /* ─── What am I building now? ─── */
-  .bgrp { display: flex; justify-content: space-between; margin: 20px 0 2px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); }
-  #building .row { grid-template-columns: 1fr auto; }
-  #building .row-desc { display: block; margin-top: 6px; color: var(--muted-fg); font-size: 13px; line-height: 1.5; max-width: 62ch; }
-  #building .row-meta { white-space: normal; max-width: 170px; text-align: right; overflow-wrap: anywhere; }
 
   /* ─── Award Tour headline stats ─── */
   .stats {

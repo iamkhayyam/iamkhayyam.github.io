@@ -182,6 +182,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
 @keyframes sq-wave { 0%,60%,100% { opacity:.3; } 30% { opacity:1; } }
 @media (prefers-reduced-motion:reduce) { .stats .sq .cell { animation:none !important; } }
 </style>
+<link rel="stylesheet" href="bench-letter.css">
 </head>
 <body>
 <div class="frame" id="top">
@@ -477,29 +478,60 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   </section>
 
   <!-- WHAT AM I BUILDING NOW? -->
-  <section id="building" aria-labelledby="building-t">
-    <h2 class="sh" id="building-t"><span>What am I building now?</span><a class="more" href="play/">The bench →</a></h2>
-    <p class="bgrp"><span>Projects</span></p>
-    <div class="list">
-      <div class="row"><span class="row-title"><a href="tvbnb/">TVBNB</a><span class="row-sub">Privacy appliance · Rentals</span><span class="row-desc">A local-first box between the router and the guest network. It audits what the smart TV sends home, restricts it, listens for trackers and drones, and signs a turnover report after every stay.</span></span><span class="row-meta">./tvbnb</span></div>
-      <div class="row"><span class="row-title"><a href="https://benchtime.tech" rel="noopener">Benchtime</a><span class="row-sub">Marketplace prototype</span><span class="row-desc">An hour with the people actually building the thing: PCB layout models, RTL in an afternoon, SLS, ALD. Describe what you're stuck on and get routed to a practitioner.</span></span><span class="row-meta">benchtime.tech</span></div>
-      <div class="row"><span class="row-title"><a href="https://h1a.ca/" rel="noopener">H1, eh?</a><span class="row-sub">Frontier lab recruitment</span><span class="row-desc">Are you better than the machine? A lab for the people who can still make the new move. Thirteen slots. The problem is the application.</span></span><span class="row-meta">h1a.ca</span></div>
+<section id="building">
+  <div class="bench-wrap">
+    <p class="q"><span>What am I building now?</span></p>
+    <div class="letter">
+      <div class="sheet">
+        <div class="lh"><span>From the bench</span><span>Khayyam Wakil</span></div>
+      <div class="grp"><span>Projects</span></div>
+      <div class="builds">
+        <a class="build" href="https://iamkhayyam.github.io/tvbnb/" data-peek="https://iamkhayyam.com/assets/play/tvbnb.webp">
+          <b>TVBNB</b><i>Privacy appliance · Rentals</i><span>A local-first box between the router and the guest network. It audits what the smart TV sends home, restricts it, listens for trackers and drones, and signs a turnover report after every stay.</span><em>./tvbnb <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://benchtime.tech" data-peek="https://iamkhayyam.com/assets/play/benchtime.webp" target="_blank" rel="noopener">
+          <b>Benchtime</b><i>Marketplace prototype</i><span>An hour with the people actually building the thing: PCB layout models, RTL in an afternoon, SLS, ALD. Describe what you&#x27;re stuck on and get routed to a practitioner.</span><em>benchtime.tech <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://h1a.ca/" data-peek="https://iamkhayyam.com/assets/play/h1a.webp" target="_blank" rel="noopener">
+          <b>H1, eh?</b><i>Frontier lab recruitment</i><span>Are you better than the machine? A lab for the people who can still make the new move. Thirteen slots. The problem is the application.</span><em>h1a.ca <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+      <div class="grp"><span>Apps</span><span>Knowware Ventures</span></div>
+      <div class="builds">
+        <a class="build" href="https://properfeedback.com" data-peek="https://iamkhayyam.com/assets/play/proper-feedback.webp" target="_blank" rel="noopener">
+          <b>Proper Feedback</b><i>Organizational feedback</i><span>A phone number your people can call. Voices masked, numbers hashed, honesty made sayable. For schools, teams, and cities.</span><em>properfeedback.com <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://iamkhayyam.github.io/better-letter/" data-peek="https://iamkhayyam.com/assets/play/better-letter.webp">
+          <b>Better Letter</b><i>Publishing</i><span>A newsletter platform you own outright: your CMS, your list, your payment rail. Flat fee. No revenue share, ever.</span><em>betterletter.io <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://iamkhayyam.github.io/secretly-sovereign/" data-peek="https://iamkhayyam.com/assets/play/secretly-sovereign.webp">
+          <b>Secretly Sovereign</b><i>Data sovereignty</i><span>File sync and share where residency, processing locality, and key ownership are architectural properties, not policy documents.</span><em>./secretly-sovereign <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://arcproof.ing" data-peek="https://iamkhayyam.com/assets/play/arcproof.webp" target="_blank" rel="noopener">
+          <b>ARC Proof</b><i>Evidentiary infrastructure</i><span>Two products, one anchor. Proof timestamps records on Bitcoin; Cadence makes time tracking itself audit-grade evidence.</span><em>arcproof.ing <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://psa.xyz" data-peek="https://iamkhayyam.com/assets/play/psa.webp" target="_blank" rel="noopener">
+          <b>PSA.XYZ</b><i>Public voice</i><span>A free anonymous public voicemail archive. Call, speak, publish. No login, no algorithm. A wall, not a feed.</span><em>psa.xyz <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://claudacio.us" data-peek="https://iamkhayyam.com/assets/play/claudacious.webp" target="_blank" rel="noopener">
+          <b>Claudacio.us</b><i>Social bookmarking</i><span>del.icio.us reborn: save in one move, agents tag and summarize, curators you follow surface what&#x27;s worth reading.</span><em>claudacio.us <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+      <div class="grp"><span>Games</span><span>Clickers</span></div>
+      <div class="builds">
+        <a class="build" href="https://herdboss.cachecow.io" data-peek="https://iamkhayyam.com/assets/play/herd-boss.webp" target="_blank" rel="noopener">
+          <b>Herd Boss</b><i>Idle ranching tycoon</i><span>Click the cow, build a ranching empire, and chase a billion head. Fight outbreaks, prestige for DNA, and climb the global leaderboard.</span><em>herdboss.cachecow.io <s aria-hidden="true">→</s></em>
+        </a>
+        <a class="build" href="https://agi-tycoon.pages.dev/" data-peek="https://iamkhayyam.com/assets/play/agi-tycoon.webp" target="_blank" rel="noopener">
+          <b>AGI Tycoon</b><i>Idle AI-lab tycoon</i><span>Build an AI lab, outrun 16 rival labs and 40+ world events, and reach the Singularity with 100% Benevolence.</span><em>/agi-tycoon <s aria-hidden="true">→</s></em>
+        </a>
+      </div>
+        <p class="ps">P.S. <a href="https://iamkhayyam.github.io/play/">Everything on the bench, including the DAOs →</a></p>
+      </div>
     </div>
-    <p class="bgrp"><span>Apps</span><span>Knowware Ventures</span></p>
-    <div class="list">
-      <div class="row"><span class="row-title"><a href="https://properfeedback.com" rel="noopener">Proper Feedback</a><span class="row-sub">Organizational feedback</span><span class="row-desc">A phone number your people can call. Voices masked, numbers hashed, honesty made sayable. For schools, teams, and cities.</span></span><span class="row-meta">properfeedback.com</span></div>
-      <div class="row"><span class="row-title"><a href="better-letter/">Better Letter</a><span class="row-sub">Publishing</span><span class="row-desc">A newsletter platform you own outright: your CMS, your list, your payment rail. Flat fee. No revenue share, ever.</span></span><span class="row-meta">betterletter.io</span></div>
-      <div class="row"><span class="row-title"><a href="secretly-sovereign/">Secretly Sovereign</a><span class="row-sub">Data sovereignty</span><span class="row-desc">File sync and share where residency, processing locality, and key ownership are architectural properties, not policy documents.</span></span><span class="row-meta">./secretly-sovereign</span></div>
-      <div class="row"><span class="row-title"><a href="https://arcproof.ing" rel="noopener">ARC Proof</a><span class="row-sub">Evidentiary infrastructure</span><span class="row-desc">Two products, one anchor. Proof timestamps records on Bitcoin; Cadence makes time tracking itself audit-grade evidence.</span></span><span class="row-meta">arcproof.ing</span></div>
-      <div class="row"><span class="row-title"><a href="https://psa.xyz" rel="noopener">PSA.XYZ</a><span class="row-sub">Public voice</span><span class="row-desc">A free anonymous public voicemail archive. Call, speak, publish. No login, no algorithm. A wall, not a feed.</span></span><span class="row-meta">psa.xyz</span></div>
-      <div class="row"><span class="row-title"><a href="https://claudacio.us" rel="noopener">Claudacio.us</a><span class="row-sub">Social bookmarking</span><span class="row-desc">del.icio.us reborn: save in one move, agents tag and summarize, curators you follow surface what's worth reading.</span></span><span class="row-meta">claudacio.us</span></div>
-    </div>
-    <p class="bgrp"><span>Games</span><span>Clickers</span></p>
-    <div class="list">
-      <div class="row"><span class="row-title"><a href="https://herdboss.cachecow.io" rel="noopener">Herd Boss</a><span class="row-sub">Idle ranching tycoon</span><span class="row-desc">Click the cow, build a ranching empire, and chase a billion head. Fight outbreaks, prestige for DNA, and climb the global leaderboard.</span></span><span class="row-meta">herdboss.cachecow.io</span></div>
-      <div class="row"><span class="row-title"><a href="https://agi-tycoon.pages.dev/" rel="noopener">AGI Tycoon</a><span class="row-sub">Idle AI-lab tycoon</span><span class="row-desc">Build an AI lab, outrun 16 rival labs and 40+ world events, and reach the Singularity with 100% Benevolence.</span></span><span class="row-meta">/agi-tycoon</span></div>
-    </div>
-  </section>
+
+  </div>
+</section>
 
   <!-- BRANDED ROSTER (Logos Carousel · 155+ brands) -->
   <section id="trusted" aria-labelledby="trusted-t">
@@ -1104,5 +1136,8 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { stats.classList.add('go'); o.disconnect(); } }, { threshold: .5 }).observe(stats);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+<script src="bench-letter.js" defer></script>
 </body>
 </html>
