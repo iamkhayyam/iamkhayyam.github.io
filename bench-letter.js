@@ -2,7 +2,6 @@
 (() => {
   if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     gsap.registerPlugin(ScrollTrigger);
-    const ease = 'power3.out';
     // What am I building now? A tri-fold letter, anchored at the top. Folded, only the top
     // third shows (its outside reads "A note from the bench"). Scrolling pins it under the
     // question and opens it: the middle third swings down from the top third carrying the
@@ -74,13 +73,6 @@
         .to(st, { s:() => 1 / fit, duration:.35, ease:'power1.inOut' }, 1.05);
       render();
       return () => { folds.remove(); letter.classList.remove('folding'); real.classList.remove('real'); gsap.set(letter, { clearProps:'transform' }); };
-    });
-
-    // Each question's rule paints across as it comes into view, with its label stepping in.
-    gsap.utils.toArray('#building .q').forEach(q => {
-      gsap.timeline({ scrollTrigger:{ trigger:q, start:'top 90%', toggleActions:'play none none none' } })
-        .fromTo(q, { '--line':0 }, { '--line':1, duration:1.4, ease:'power3.inOut' }, 0)
-        .fromTo(q.children, { autoAlpha:0, x:-18 }, { autoAlpha:1, x:0, duration:.9, ease, stagger:.1 }, .3);
     });
 
     // Content above the letter arrives late (images, the press strip, the graph), which moves it.
