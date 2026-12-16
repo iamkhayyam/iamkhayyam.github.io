@@ -1,7 +1,8 @@
 // "What am I building now?": a tri-fold note in the text column. It arrives folded with the next
 // section right under it. Scrolling opens it downward, pushing what follows out of the way, and
-// reads through it. At the end it closes the way it opened, run backwards and from the top: the
-// top third folds down, then the pair folds down onto the last third, and the page carries on.
+// reads through it. At the end it is folded up like a letter: the top third comes down, then the
+// bottom third folds back up over it with the cover on its back, and the closed note settles where
+// it started, under its heading, with the next section right below.
 // Three clipped copies of the sheet do the folding; once flat, the real, clickable sheet takes over.
 // The note and everything after it are held still together with position:sticky, so nothing
 // jitters. Narrow screens and reduced motion get the flat sheet.
@@ -27,7 +28,7 @@
         const back = document.createElement('div');
         back.className = 'back';
         back.innerHTML = '<div class="sheet sheet-blank" aria-hidden="true"></div>'
-          + (i === 1 ? '<div class="outside"><b>A note from the bench</b><small>Scroll to unfold</small></div>' : '');
+          + (i ? '<div class="outside"><b>A note from the bench</b><small>Scroll to unfold</small></div>' : '');
         p.append(front, back, Object.assign(document.createElement('div'), { className:'shade' }));
         p.style.transformOrigin = '50% 0';
         return p;
@@ -37,6 +38,8 @@
       letter.append(folds);
       const shade = panels.map(p => p.querySelector('.shade'));
       const hint = mid.querySelector('.outside small');
+      const lastCover = bot.querySelector('.outside'), heading = section.querySelector('h2');
+      lastCover.querySelector('small').style.visibility = 'hidden';
       const spacer = document.createElement('div');      // the scroll the folding takes up
       tail.append(spacer);
 
@@ -51,7 +54,7 @@
         // By the end of the reading the top third can be above the screen. Start its fold at the
         // angle where its free edge comes into view (2400 is the perspective), so none of it is unseen.
         for (from = 0; read && from < 180; from += 2) {
-          const r = from * Math.PI / 180, edge = 2 * h + (-h - h * Math.cos(r)) * 2400 / (2400 - h * Math.sin(r));
+          const r = from * Math.PI / 180, edge = 1.5 * h + (-h / 2 - h * Math.cos(r)) * 2400 / (2400 - h * Math.sin(r));
           if (edge > read - 90) break;
         }
         panels.forEach((p, i) => {
@@ -65,8 +68,6 @@
         hold = PIN - (wrap.getBoundingClientRect().top - section.getBoundingClientRect().top);
         stick.style.top = hold + 'px';
         spacer.style.height = (open + read + close) + 'px';
-        // Closed onto its last third, the note sits lower than it began; give the page that room.
-        stick.style.marginBottom = Math.max(0, 2 * h - read) + 'px';
       };
 
       const flat = () => { [top, mid, bot].forEach(p => p.style.transform = ''); shade.forEach(el => el.style.opacity = 0); };
@@ -77,6 +78,7 @@
       // Returns how far down the paper now reaches.
       const opening = (a, b) => {
         flat();
+        lastCover.style.display = 'none';
         mid.style.transform = `rotateX(${a}deg)`;
         bot.style.transform = `translateY(${-h}px) rotateX(${a}deg) translateY(${h}px) rotateX(${b}deg)`;
         // Folded, the bottom third is tucked between the other two; once the middle third
@@ -90,22 +92,24 @@
         return h * (1 + Math.max(0, second, third));
       };
 
-      // Closing, the mirror of it. c: the top third folding down onto the middle one.
-      // d: that pair folding down onto the last third. The paper's foot stays put.
+      // Closing, like folding a letter. c: the top third folding down onto the middle one.
+      // d: the bottom third folding back up over both. Returns how far down the paper now reaches.
       const closing = (c, d) => {
         flat();
-        mid.style.transform = `translateY(${h}px) rotateX(${-d}deg) translateY(${-h}px)`;
-        top.style.transform = `translateY(${2 * h}px) rotateX(${-d}deg) translateY(${-h}px) rotateX(${-c}deg) translateY(${-h}px)`;
-        bot.style.zIndex = 0; mid.style.zIndex = d > 90 ? 2 : 1; top.style.zIndex = d > 90 ? 1 : 2;
+        lastCover.style.display = '';
+        top.style.transform = `translateY(${h}px) rotateX(${-c}deg) translateY(${-h}px)`;
+        bot.style.transform = `rotateX(${d}deg)`;
+        mid.style.zIndex = 1; top.style.zIndex = 2; bot.style.zIndex = 3;
         shade[0].style.opacity = shadow(c);
-        shade[1].style.opacity = shadow(d);
-        folds.style.perspectiveOrigin = `50% ${2 * h}px`;
+        shade[2].style.opacity = shadow(d);
+        folds.style.perspectiveOrigin = `50% ${1.5 * h}px`;
         letter.classList.toggle('folding', c > .5 || d > .5);
+        return h * (2 + Math.max(0, Math.cos(d * Math.PI / 180)));
       };
 
       const render = () => {
         const px = Math.min(open + read + close, Math.max(0, hold - tail.getBoundingClientRect().top));
-        let reach = H, y = 0, tilt = 0, pivot = h / 2;
+        let reach = H, y = 0, tilt = 0, pivot = h / 2, back = 0;
         if (px < open) {
           const t = px / open;
           tilt = -2 * (1 - clamp(t / .2));
@@ -115,15 +119,18 @@
           opening(0, 0);
         } else {
           const t = (px - open - read) / close;
-          y = -read;
+          y = -read + (read - h) * ease(clamp((t - .2) / .7));   // ends where it began
           tilt = -2 * clamp((t - .8) / .2);
-          pivot = 2.5 * h;
-          closing(t > 0 ? from + (180 - from) * ease(clamp(t / .55)) : 0, 180 * ease(clamp((t - .35) / .65)));
+          pivot = 1.5 * h;
+          back = clamp((t - .85) / .15);                       // its heading returns above it
+          reach = closing(t > 0 ? from + (180 - from) * ease(clamp(t / .55)) : 0, 180 * ease(clamp((t - .35) / .65)));
         }
         hint.style.visibility = px > open ? 'hidden' : '';
         letter.style.transformOrigin = `50% ${pivot}px`;
         letter.style.transform = `rotate(${tilt}deg)`;
         section.style.transform = y ? `translateY(${y}px)` : '';
+        heading.style.transform = back ? `translateY(${-y}px)` : '';
+        heading.style.opacity = back ? back : '';
         const push = y + reach - h;                        // what follows stays right under the paper
         rest.style.transform = push ? `translateY(${push}px)` : '';
       };
@@ -150,7 +157,7 @@
         real.removeEventListener('focusin', show);
         cancelAnimationFrame(frame);
         spacer.remove(); folds.remove(); letter.classList.remove('folding'); real.classList.remove('real');
-        [wrap, stick, section, rest, letter].forEach(el => { el.style.height = el.style.top = el.style.transform = el.style.marginBottom = el.style.transformOrigin = ''; });
+        [wrap, stick, section, heading, rest, letter].forEach(el => { el.style.height = el.style.top = el.style.transform = el.style.opacity = el.style.transformOrigin = ''; });
       };
   };
   const apply = () => {
