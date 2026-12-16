@@ -1944,7 +1944,7 @@ body {
 section {
   position: relative;
 }
-section:not(:first-of-type)::before {
+section:not(:first-of-type)::before, .bench-stick > section::before, .bench-rest > section:first-of-type::before {
   content: "";
   position: absolute;
   top: 0;

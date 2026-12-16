@@ -1,5 +1,7 @@
 /* "What am I building now?": the folding note. It sits in the page's text column and uses the
    page's own typefaces; the paper is the note's. bench-letter.js folds and unfolds it. */
+.bench-stick > section, .bench-rest > section:first-of-type { border-top:1px dashed var(--line); }
+#building { z-index:2; }
 #building .bench-wrap { position:relative; z-index:2; margin-top:16px; }
 #building :where(.bench-wrap, .bench-wrap *) { box-sizing:border-box; margin:0; padding:0; }
 #building :where(.bench-wrap a) { color:inherit; text-decoration:none; }
@@ -54,3 +56,5 @@
 .bench-peek.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
 .bench-peek img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 @media (hover:none), (max-width:900px) { .bench-peek { display:none; } }
+
+.bench-tail.holds > .bench-stick { position:sticky; }

@@ -1,13 +1,16 @@
-// "What am I building now?": a tri-fold note in the text column. It arrives folded, opens as you
-// scroll, grows to reading size, scrolls through, then folds itself back up before the next
-// section. Three clipped copies of the sheet do the folding; once it is flat, the real,
-// clickable sheet takes over. Narrow screens and reduced motion get the flat sheet.
+// "What am I building now?": a tri-fold note in the text column. It arrives folded with the next
+// section right under it. Scrolling opens it downward, pushing what follows out of the way, reads
+// through it, then folds it back up and brings the next section up to meet it. Three clipped
+// copies of the sheet do the folding; once it is flat, the real, clickable sheet takes over.
+// The note and everything after it are held still together with position:sticky, so nothing
+// jitters. Narrow screens and reduced motion get the flat sheet.
 (() => {
-  if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.matchMedia().add('(min-width:901px)', () => {
-      const wrap = document.querySelector('#building .bench-wrap');
-      const letter = wrap.querySelector('.letter'), real = letter.querySelector('.sheet');
+  const tail = document.querySelector('.bench-tail');
+  const wide = matchMedia('(min-width:901px) and (prefers-reduced-motion: no-preference)');
+  let stop = null;
+  const start = () => {
+    const stick = tail.querySelector('.bench-stick'), section = stick.querySelector('#building'), rest = stick.querySelector('.bench-rest');
+    const wrap = section.querySelector('.bench-wrap'), letter = wrap.querySelector('.letter'), real = letter.querySelector('.sheet');
       real.classList.add('real');
       const folds = document.createElement('div');
       folds.className = 'folds';
@@ -33,16 +36,17 @@
       letter.append(folds);
       const shade = panels.map(p => p.querySelector('.shade'));
       const hint = mid.querySelector('.outside small');
+      const spacer = document.createElement('div');      // the scroll the folding takes up
+      tail.append(spacer);
 
-      const ease = gsap.parseEase('power2.inOut'), clamp = gsap.utils.clamp(0, 1), lerp = gsap.utils.interpolate;
-      // Distances are in pixels of scroll: open, zoom to reading size, read, zoom back, fold, rest.
-      let H = 0, h = 0, view = 0, shut = 1, whole = 1, open = 0, zoom = 0, read = 0, close = 0, rest = 240;
+      const PIN = 120;                                   // where the note holds, below the header
+      const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      const clamp = t => Math.min(1, Math.max(0, t));
+      let H = 0, h = 0, view = 0, hold = 0, open = 0, read = 0, close = 0;
       const size = () => {
         H = real.offsetHeight; h = H / 3;
-        view = innerHeight - 120;                 // the window below the pinned top
-        shut = Math.min(1, view / h);             // folded: the column's full width
-        whole = Math.min(1, view / H);            // open: all of it on screen
-        open = innerHeight; zoom = innerHeight * .35; read = Math.max(0, H - view); close = innerHeight * .8;
+        view = innerHeight - PIN - 24;
+        open = h * 1.6; read = Math.max(0, H - view); close = h * 1.6;
         panels.forEach((p, i) => {
           p.style.top = (i * h) + 'px';
           p.style.height = h + 'px';
@@ -51,12 +55,15 @@
           copy.style.height = H + 'px';
         });
         folds.style.perspectiveOrigin = `50% ${h}px`;
-        wrap.style.height = (h * shut) + 'px';   // only the folded note takes room on the page
+        wrap.style.height = h + 'px';                    // folded, the next section sits right under it
+        hold = PIN - (wrap.getBoundingClientRect().top - section.getBoundingClientRect().top);
+        stick.style.top = hold + 'px';
+        spacer.style.height = (open + read + close) + 'px';
       };
-      const length = () => open + zoom + read + zoom + close + rest;
 
       // a: the middle third's angle at the top third's bottom edge (180 = folded over it).
       // b: the bottom third's angle at the middle third's bottom edge (-180 = tucked inside).
+      // Returns how far down the paper now reaches.
       const draw = (a, b) => {
         mid.style.transform = `rotateX(${a}deg)`;
         bot.style.transform = `translateY(${-h}px) rotateX(${a}deg) translateY(${h}px) rotateX(${b}deg)`;
@@ -66,69 +73,69 @@
         shade[1].style.opacity = (1 - Math.cos(a * Math.PI / 180)) * .14;
         shade[2].style.opacity = (1 - Math.cos(b * Math.PI / 180)) * .14;
         letter.classList.toggle('folding', b < -0.5);
+        const second = Math.cos(a * Math.PI / 180), third = second + Math.cos((a + b) * Math.PI / 180);
+        return h * (1 + Math.max(0, second, third));
       };
-      const fitted = (a, b) => Math.min(shut, view / (h * (1 + (1 - a / 180) + (1 + b / 180))));
 
-      const render = px => {
-        // The cover's invitation is for the way in, not for the folded note on the way out.
-        hint.style.visibility = px > open ? 'hidden' : '';
-        let a = 0, b = 0, scale = 1, y = 0, tilt = 0, t;
+      const render = () => {
+        const px = Math.min(open + read + close, Math.max(0, hold - tail.getBoundingClientRect().top));
+        let a = 0, b = 0, reach, y = 0, tilt = 0;
         if (px < open) {
-          t = px / open;
-          a = 180 * (1 - ease(clamp((t - .05) / .45)));
-          b = -180 * (1 - ease(clamp((t - .5) / .45)));
-          scale = t > .95 ? whole : fitted(a, b);
+          const t = px / open;
+          a = 180 * (1 - ease(clamp(t / .65)));
+          b = -180 * (1 - ease(clamp((t - .45) / .55)));
           tilt = -2 * (1 - clamp(t / .2));
-        } else if ((px -= open) < zoom) {
-          scale = lerp(whole, 1, ease(px / zoom));
-        } else if ((px -= zoom) < read) {
-          y = -px;
-        } else if ((px -= read) < zoom) {
-          t = ease(px / zoom);
-          scale = lerp(1, whole, t); y = -read * (1 - t);
+          reach = draw(a, b);
+        } else if (px <= open + read) {
+          y = open - px;
+          reach = draw(0, 0);
         } else {
-          t = clamp((px - zoom) / close);
-          b = -180 * ease(clamp((t - .05) / .45));
-          a = 180 * ease(clamp((t - .5) / .45));
-          scale = t < .05 ? whole : fitted(a, b);
+          const t = (px - open - read) / close;
+          b = -180 * ease(clamp(t / .5));
+          a = 180 * ease(clamp((t - .45) / .55));
           tilt = -2 * clamp((t - .8) / .2);
+          reach = draw(a, b);
+          y = Math.min(0, Math.max(-read, view - reach));  // keep the fold in sight as it closes
         }
-        draw(a, b);
-        gsap.set(letter, { scale, y, rotation:tilt });
+        hint.style.visibility = px > open ? 'hidden' : '';
+        letter.style.transform = `rotate(${tilt}deg)`;
+        section.style.transform = y ? `translateY(${y}px)` : '';
+        const push = y + reach - h;                        // what follows stays right under the paper
+        rest.style.transform = push ? `translateY(${push}px)` : '';
       };
 
-      let trigger = null;
-      size();
-      trigger = ScrollTrigger.create({
-        trigger:wrap, start:'top 96px', end:() => '+=' + length(), pin:wrap, invalidateOnRefresh:true,
-        onRefreshInit:size, onRefresh:self => render(self.progress * length()), onUpdate:self => render(self.progress * length()),
-      });
-      render(trigger.progress * length());
-
-      // Tabbing to a row brings it on screen: the note is pinned, so the page has to move instead.
+      let frame = 0;
+      const later = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; render(); }); };
+      const resize = () => { size(); render(); };
+      // Tabbing to a row brings it on screen: the note is held still, so the page has to move instead.
       const show = event => {
         const row = event.target.closest('.build, .ps a');
         if (!row || !row.matches(':focus-visible')) return;
-        const at = Math.min(read, Math.max(0, row.offsetTop - 120));
-        window.scrollTo({ top:trigger.start + open + zoom + at, behavior:'instant' });
+        const at = Math.min(read, Math.max(0, row.offsetTop - 100));
+        window.scrollTo({ top:tail.getBoundingClientRect().top + scrollY - hold + open + at, behavior:'instant' });
       };
+      resize();
+      addEventListener('scroll', later, { passive:true });
+      addEventListener('resize', resize);
       real.addEventListener('focusin', show);
+      document.fonts.ready.then(() => { if (stop) resize(); });
 
       return () => {
+        removeEventListener('scroll', later);
+        removeEventListener('resize', resize);
         real.removeEventListener('focusin', show);
-        folds.remove(); letter.classList.remove('folding'); real.classList.remove('real');
-        wrap.style.height = ''; gsap.set(letter, { clearProps:'transform' });
+        cancelAnimationFrame(frame);
+        spacer.remove(); folds.remove(); letter.classList.remove('folding'); real.classList.remove('real');
+        [wrap, stick, section, rest, letter].forEach(el => { el.style.height = el.style.top = el.style.transform = ''; });
       };
-    });
-
-    // Content above the note arrives late (images, the press strip, the graph), which moves it.
-    let timer, last = 0;
-    const section = document.querySelector('#building');
-    const refresh = () => { const y = Math.round(section.previousElementSibling.getBoundingClientRect().bottom + scrollY); if (Math.abs(y - last) > 2) { last = y; ScrollTrigger.refresh(); } };
-    new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(refresh, 200); }).observe(document.body);
-    addEventListener('load', () => ScrollTrigger.refresh());
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-  }
+  };
+  const apply = () => {
+    tail.classList.toggle('holds', wide.matches);
+    if (wide.matches && !stop) stop = start();
+    else if (!wide.matches && stop) { stop(); stop = null; }
+  };
+  wide.addEventListener('change', apply);
+  apply();
 
   // Each row shows that app's own screen beside the cursor.
   (() => {
