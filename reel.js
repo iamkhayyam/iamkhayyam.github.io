@@ -3,13 +3,17 @@
 // disappears; where it comes in at the bottom it unrolls the same way. The middle of the feed is the
 // real thing, so links and hover work. Mark a feed with data-reel.
 //
-// How it stays smooth: the real feed is lifted into a fixed band the height of the flat middle, with a
-// blank of the same height left in the page. Everything that moves is a transform driven by the page's
-// own scroll position (CSS scroll-driven animation), so it runs with the scroll instead of a frame
-// behind it, and no script runs while scrolling. The curls are thin slices, each a window onto a copy
-// of the feed, tilted and pushed back along a half circle, so text foreshortens as it turns. Past the
-// top, the back of the ribbon shows through, upside down and faint. Browsers without scroll-driven
-// animation, narrow screens and reduced motion get the plain list.
+// How it stays smooth:
+//  - The real feed is lifted into a fixed band the height of the flat middle, with a blank of the same
+//    height left in the page. Everything that moves is a transform tied to the page's own scroll
+//    position (CSS scroll-driven animation), so it runs with the scroll, not a frame behind it.
+//  - The curls are thin slices, each a window onto a copy of the feed, tilted and pushed back along a
+//    half circle so text foreshortens as it turns. Past the top, the back of the ribbon shows through,
+//    upside down and faint.
+//  - A slice only ever shows a few rows, so each copy holds only the rows near its window. A row is
+//    added a little before it is needed and dropped after it has gone, so the layers stay small. The
+//    only script that runs while scrolling is a handful of comparisons; the copies are built once.
+// Browsers without scroll-driven animation, narrow screens and reduced motion get the plain list.
 (() => {
   const feeds = [...document.querySelectorAll('[data-reel]')];
   if (!feeds.length || !(window.CSS && CSS.supports('animation-timeline: scroll()'))) return;
@@ -17,13 +21,14 @@
   const nav = document.querySelector('.nav');
   const root = document.documentElement;
   const K = 22;                                        // slices in each curl (a half turn round the drum)
-  const E = 2;                                         // the real feed overlaps the curls by this much so no seam shows
+  const E = 2;                                         // the flat middle runs this far over the curls, on top of them, so an edge never shows a seam
+  const M = 220;                                       // rows are added this far before they reach a slice's window
   const clamp = (t, a, b) => Math.min(b, Math.max(a, t));
   let stop = null;
 
   const start = () => {
-    let HT = 0, R = 0, vh = 0, timer = 0, idle = 0;
-    const items = feeds.map(feed => ({ feed, host:feed.parentElement, hold:null, band:null, top:null, bot:null, W:0, left:0, docTop:0, dirty:true, near:false }));
+    let HT = 0, R = 0, vh = 0, timer = 0, raf = 0;
+    const items = feeds.map(feed => ({ feed, host:feed.parentElement, hold:null, band:null, top:null, bot:null, geo:[], W:0, left:0, docTop:0, BT:0, BB:0 }));
     const measure = () => { vh = innerHeight; HT = nav ? nav.offsetHeight : 0; R = Math.round(clamp(vh * .2, 110, 170)); };
 
     const lift = it => {
@@ -46,11 +51,31 @@
       it.feed.style.removeProperty('--top'); it.feed.style.removeProperty('--bt');
     };
 
+    // One entry per row of the feed: where it sits and a lifeless copy of it to show in the curls.
+    const scan = it => {
+      it.geo = [...it.feed.children].map(c => {
+        const copy = c.cloneNode(true);
+        for (const n of [copy, ...copy.querySelectorAll('[id]')]) n.removeAttribute('id');
+        copy.querySelectorAll('a').forEach(a => {      // the copies are only for looking at: no links in them
+          const d = document.createElement('div');
+          d.className = a.className;
+          d.append(...a.childNodes);
+          a.replaceWith(d);
+        });
+        copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+        const last = !c.nextElementSibling;
+        Object.assign(copy.style, { position:'absolute', left:c.offsetLeft + 'px', top:c.offsetTop + 'px', width:c.offsetWidth + 'px', height:c.offsetHeight + 'px', margin:'0' });
+        if (last) copy.style.borderBottom = '0';
+        return { copy, top:c.offsetTop, bottom:c.offsetTop + c.offsetHeight };
+      });
+    };
+
     // Where everything sits, from the page's position now. The scroll animations do the rest.
     const place = it => {
       const r = it.hold.getBoundingClientRect();
       it.W = Math.round(r.width); it.left = r.left; it.docTop = r.top + scrollY;
-      const BT = HT + R, BB = vh - R;
+      const dpr = window.devicePixelRatio || 1, snap = v => Math.round(v * dpr) / dpr;   // edges on whole device pixels, so a join never lands between two
+      const BT = it.BT = snap(HT + R), BB = it.BB = snap(vh - R);
       Object.assign(it.band.style, { left:it.left + 'px', width:it.W + 'px', top:(BT - E) + 'px', height:(BB - BT + 2 * E) + 'px' });
       it.feed.style.setProperty('--top', it.docTop + 'px');
       it.feed.style.setProperty('--bt', (BT - E) + 'px');
@@ -58,8 +83,11 @@
       for (const side of ['top', 'bot']) {
         const cap = it[side];
         if (!cap) continue;
-        Object.assign(cap.box.style, { left:it.left + 'px', width:it.W + 'px', top:(side === 'top' ? HT : BB) + 'px' });
-        for (const s of cap.slices) s.clone.style.setProperty('--c', (side === 'top' ? s.along + s.h - BT + it.docTop : it.docTop - BB - s.along) + 'px');
+        Object.assign(cap.box.style, { left:it.left + 'px', width:it.W + 'px', top:(side === 'top' ? BT - R : BB) + 'px' });
+        for (const s of cap.slices) {
+          s.inner.style.width = it.W + 'px';
+          s.inner.style.setProperty('--c', (side === 'top' ? s.along + s.h - BT + it.docTop : it.docTop - BB - s.along) + 'px');
+        }
       }
     };
 
@@ -69,28 +97,15 @@
       box.setAttribute('aria-hidden', 'true');
       box.inert = true;
       box.style.height = R + 'px';
-      // What each row of the real feed measures.
-      const heights = [...it.feed.children].map(c => c.getBoundingClientRect().height);
-      const da = Math.PI * R / K, h = da + 1.2, slices = [];
+      const da = Math.PI * R / K, h = da + 2.4, slices = [];
       for (let j = K - 1; j >= 0; j--) {                 // far side first, so the near side paints over it
         const el = document.createElement('div');
         el.className = 'reel-slice';
         el.style.height = h + 'px';
-        const clone = it.feed.cloneNode(true);
-        for (const a of ['data-reel', 'id', 'style']) clone.removeAttribute(a);
-        clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-        clone.querySelectorAll('a').forEach(a => {       // the copies are only for looking at: no links in them
-          const d = document.createElement('div');
-          d.className = a.className;
-          d.append(...a.childNodes);
-          a.replaceWith(d);
-        });
-        clone.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
-        // Each row in a copy is given the height its original has, so a copy can never drift from the feed
-        // (a logo still loading would otherwise make a row shorter), and rows out of sight are skipped.
-        [...clone.children].forEach((c, n) => { c.style.height = (heights[n] || 0) + 'px'; c.style.contentVisibility = 'auto'; c.style.containIntrinsicBlockSize = (heights[n] || 0) + 'px'; });
-        clone.style.width = it.W + 'px';
-        el.append(clone);
+        const inner = document.createElement('div');
+        inner.className = it.feed.className;
+        inner.append(document.createElement('span'));    // keeps every row from being the last child
+        el.append(inner);
         const th = j * da / R, mid = (j + .5) * da / R, z = -R * (1 - Math.cos(th));
         // Over the drum it fades as it turns edge-on; past that the back of the ribbon is only a faint ghost.
         el.style.opacity = mid < Math.PI / 2 ? Math.cos(mid) ** .85 * .96 + .04 : .02 + .13 * Math.sin(mid - Math.PI / 2) ** .8;
@@ -102,43 +117,59 @@
           el.style.transform = `translate3d(0, ${R * Math.sin(th)}px, ${z}px) rotateX(${-mid}rad)`;
         }
         box.append(el);
-        slices.push({ clone, along:j * da, h });
+        slices.push({ inner, along:j * da, h, on:new Map() });
       }
       it.host.append(box);
       return { box, slices };
     };
 
-    // The copies only exist while the feed is within a screen or so of the viewport.
     const rebuild = () => {
-      idle = 0;
       for (const it of items) {
-        if (!it.near) { if (it.top) { it.top.box.remove(); it.bot.box.remove(); it.top = it.bot = null; } it.dirty = true; continue; }
-        if (!it.dirty && it.top) continue;
-        it.dirty = false;
         if (it.top) { it.top.box.remove(); it.bot.box.remove(); }
+        scan(it);
         it.top = caps(it, 'top');
         it.bot = caps(it, 'bot');
       }
       layout();
     };
-    const soon = () => { if (!idle) idle = ('requestIdleCallback' in window) ? requestIdleCallback(rebuild, { timeout:600 }) : setTimeout(rebuild, 30); };
-    const layout = () => {
-      root.style.setProperty('--reel-max', Math.max(1, root.scrollHeight - innerHeight) + 'px');
+
+    // Rows each slice needs right now (the stretch of the feed in its window, plus a margin).
+    // Has the page moved under us (a section above grew, fonts or images arrived)? Cheap enough to ask on every scroll.
+    let lastSH = 0;
+    const stale = () => {
+      const sh = root.scrollHeight;
+      if (sh !== lastSH) return true;
+      return items.some(it => it.hold && Math.abs(it.hold.getBoundingClientRect().top + scrollY - it.docTop) > .5);
+    };
+    const apply = () => {
+      lastSH = root.scrollHeight;
+      root.style.setProperty('--reel-max', Math.max(1, lastSH - innerHeight) + 'px');
       items.forEach(place);
     };
+    const sync = () => {
+      raf = 0;
+      if (stale()) apply();
+      for (const it of items) {
+        if (!it.top) continue;
+        const s0 = scrollY + it.BT - it.docTop, s1 = scrollY + it.BB - it.docTop;   // feed positions at the two joins
+        for (const side of ['top', 'bot']) {
+          for (const s of it[side].slices) {
+            const lo = (side === 'top' ? s0 - s.along - s.h : s1 + s.along) - M, hi = lo + s.h + 2 * M;
+            for (let i = 0; i < it.geo.length; i++) {
+              const g = it.geo[i], need = g.bottom > lo && g.top < hi, node = s.on.get(i);
+              if (need && !node) { const c = g.copy.cloneNode(true); s.inner.insertBefore(c, s.inner.lastChild); s.on.set(i, c); }
+              else if (!need && node) { node.remove(); s.on.delete(i); }
+            }
+          }
+        }
+      }
+    };
+    const soon = () => { if (!raf) raf = requestAnimationFrame(sync); };
+    const layout = () => { apply(); sync(); };
     const refresh = (full = false) => {
       clearTimeout(timer);
-      timer = setTimeout(() => {
-        measure();
-        if (full) items.forEach(it => { it.dirty = true; });
-        soon();
-        layout();
-      }, 120);
+      timer = setTimeout(() => { measure(); if (full) rebuild(); else layout(); }, 120);
     };
-    const nearby = new IntersectionObserver(entries => {
-      for (const e of entries) { const it = items.find(i => i.hold === e.target); if (it) it.near = e.isIntersecting; }
-      soon();
-    }, { rootMargin:'120% 0px 120% 0px' });
 
     // Tabbing to a row under a curl: nudge the page so it lands in the flat middle.
     const show = event => {
@@ -151,19 +182,24 @@
     // Rows added after load (press badges) mean the copies are stale; the page growing means the offsets are.
     const watch = new MutationObserver(() => refresh(true));
     const resizes = new ResizeObserver(() => refresh(false));
+    const onResize = () => refresh(true);
 
     measure();
     items.forEach(lift);
-    items.forEach(it => { watch.observe(it.feed, { childList:true, subtree:true, characterData:true }); it.feed.addEventListener('focusin', show); });
-    items.forEach(it => nearby.observe(it.hold));
+    items.forEach(it => { watch.observe(it.feed, { childList:true, subtree:true, characterData:true }); it.feed.addEventListener('focusin', show); resizes.observe(it.feed); });
     resizes.observe(document.body);
-    items.forEach(it => resizes.observe(it.feed));
-    addEventListener('resize', () => refresh(true));
+    addEventListener('scroll', soon, { passive:true });
+    addEventListener('resize', onResize);
     document.fonts.ready.then(() => { if (stop) refresh(true); });
-    layout();
+    rebuild();
+    // Things above the feeds settle after load; keep checking for the first few seconds, then rely on scrolling.
+    let ticks = 0; const settle = setInterval(() => { soon(); if (++ticks > 20) clearInterval(settle); }, 400);
+    addEventListener('load', soon);
 
     return () => {
-      nearby.disconnect(); watch.disconnect(); resizes.disconnect(); clearTimeout(timer);
+      clearInterval(settle); removeEventListener('load', soon);
+      watch.disconnect(); resizes.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf);
+      removeEventListener('scroll', soon); removeEventListener('resize', onResize);
       items.forEach(it => { it.feed.removeEventListener('focusin', show); drop(it); });
       root.style.removeProperty('--reel-max');
     };

@@ -16,12 +16,12 @@
 /* The roll. Everything that moves is a transform tied to the page's scroll position; --reel-max is how
    far the page can scroll, --top is where the feed starts in the page, --bt where the flat middle starts
    on screen, --c is each slice's own offset. All are set by reel.js. */
-.reel-band { position:fixed; z-index:15; overflow:hidden; pointer-events:none; }
+.reel-band { position:fixed; z-index:16; overflow:hidden; pointer-events:none; }
 .reel-band > [data-reel] { position:absolute; left:0; top:0; width:100%; pointer-events:auto;
   animation:reel-feed linear both; animation-timeline:scroll(root block); }
 .reel-cap { position:fixed; z-index:15; pointer-events:none; perspective:950px; perspective-origin:50% 50%; }
 .reel-slice { position:absolute; left:0; top:0; width:100%; overflow:hidden; pointer-events:none; }
-.reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box;
+.reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box; display:block; padding:0; border:0; background:none; min-height:0;
   animation:reel-slide linear both; animation-timeline:scroll(root block); }
 @keyframes reel-feed  { from { transform:translate3d(0, calc(var(--top) - var(--bt)), 0); }
                         to   { transform:translate3d(0, calc(var(--top) - var(--bt) - var(--reel-max)), 0); } }
