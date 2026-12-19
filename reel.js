@@ -136,6 +136,8 @@
         it.top = caps(it, 'top');
         it.bot = caps(it, 'bot');
       }
+      rowWatch.disconnect();
+      items.forEach(it => { for (const c of it.feed.children) rowWatch.observe(c); });
       layout();
     };
 
@@ -191,6 +193,10 @@
       if (r.top < top) window.scrollBy({ top:r.top - top, behavior:'instant' });
       else if (r.bottom > bottom) window.scrollBy({ top:r.bottom - bottom, behavior:'instant' });
     };
+    // A row that changes size (a logo arriving, a badge added, a font) leaves its copy the wrong size and every row below it the wrong place.
+    const geoOff = it => it.geo.length !== it.feed.children.length || it.geo.some((g, i) => { const c = it.feed.children[i]; return c.offsetTop !== g.top || c.offsetTop + c.offsetHeight !== g.bottom; });
+    const check = () => { if (items.some(it => it.hold && it.top && geoOff(it))) refresh(true); };
+    const rowWatch = new ResizeObserver(check);
     // Rows added after load (press badges) mean the copies are stale; the page growing means the offsets are.
     const watch = new MutationObserver(() => refresh(true));
     const resizes = new ResizeObserver(() => refresh(false));
@@ -205,11 +211,12 @@
     document.fonts.ready.then(() => { if (stop) refresh(true); });
     rebuild();
     // Things above the feeds settle after load; keep checking for the first few seconds, then rely on scrolling.
-    let ticks = 0; const settle = setInterval(() => { soon(); if (++ticks > 20) clearInterval(settle); }, 400);
-    addEventListener('load', soon);
+    let ticks = 0; const settle = setInterval(() => { soon(); check(); if (++ticks > 20) clearInterval(settle); }, 400);
+    const onLoad = () => { soon(); check(); };
+    addEventListener('load', onLoad);
 
     return () => {
-      clearInterval(settle); removeEventListener('load', soon);
+      clearInterval(settle); removeEventListener('load', onLoad); rowWatch.disconnect();
       watch.disconnect(); resizes.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf);
       removeEventListener('scroll', soon); removeEventListener('resize', onResize);
       items.forEach(it => { it.feed.removeEventListener('focusin', show); drop(it); });
