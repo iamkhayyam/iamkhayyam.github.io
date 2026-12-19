@@ -1,0 +1,57 @@
+/* Number cards, in the site's own colours (they follow the light and dark themes).
+   Near Misses and Research on /learn, Featured Work on the home page.
+   Each list tells its own small story as it arrives (see steps.js):
+     miss    the rule runs most of the way and stops short; hover and it lands.
+     thread  the rule runs all the way, then keeps moving, because the work is ongoing.
+     work    the rule runs all the way and rests. */
+.steps { --ease:cubic-bezier(.16,1,.3,1); --reach:1; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none; }
+.steps--3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.steps[data-steps="miss"] { --reach:.78; }
+
+.steps > .step { position:relative; isolation:isolate; display:flex; flex-direction:column; gap:6px; min-width:0; min-height:140px;
+  padding:14px 16px 18px; color:var(--foreground); background:var(--card); border:1px solid var(--border);
+  border-radius:10px; text-decoration:none; transition:border-color .2s ease, transform .35s var(--ease); }
+.steps--3 > .step { min-height:168px; }
+.steps > .step:hover { border-color:color-mix(in oklab, var(--foreground) 22%, var(--border)); transform:translateY(-2px); }
+.steps > a.step:focus-visible { outline:2px solid var(--foreground); outline-offset:2px; }
+
+/* A soft light that follows the pointer (Featured Work already has its own). */
+.steps > .step:not(.glow-card)::before { content:""; position:absolute; inset:-1px; z-index:-1; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s ease;
+  background:radial-gradient(300px circle at var(--gx, 50%) var(--gy, 50%), color-mix(in oklab, var(--foreground) 11%, transparent), transparent 60%); }
+.steps > .step:not(.glow-card):hover::before { opacity:1; }
+
+/* The number, with a rule running off to the right of it. */
+.step .s-num { display:flex; align-items:center; gap:10px; margin-bottom:auto; padding-bottom:22px;
+  font:500 10px/1 var(--font-mono); letter-spacing:.14em; color:var(--muted-fg); }
+.step .s-num::after { content:""; flex:1; height:1px; transform-origin:left center; transform:scaleX(var(--reach));
+  background:repeating-linear-gradient(90deg, color-mix(in oklab, var(--muted-fg) 55%, transparent) 0 4px, transparent 4px 8px);
+  transition:transform .8s var(--ease); }
+.steps[data-steps="miss"] .step:hover .s-num::after { transform:scaleX(1); }
+
+.step .s-main, .steps .g-title { font:500 20px/1.2 var(--font-serif); letter-spacing:-.005em; color:var(--foreground); overflow-wrap:anywhere; }
+.steps--3 .g-title { font-size:18px; line-height:1.25; }
+.step .s-sub { font:400 10.5px/1.5 var(--font-mono); letter-spacing:.04em; color:var(--muted-fg); overflow-wrap:anywhere; }
+
+/* Learn: a block for each list, with room between them. */
+.learn-block + .learn-block { margin-top:44px; }
+.learn-block .learn-head { margin-bottom:14px; }
+
+/* ── The arrival. Played once, when the list comes into view; --i is each card's place in line. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .steps-js .steps:not(.in) .step { opacity:0; }
+  .steps.in .step { --d:calc(var(--i, 0) * 110ms);
+    animation:step-in 1s var(--ease) var(--d) backwards; }
+  .steps.in .step .s-num { animation:step-fade .6s ease calc(var(--d) + 180ms) backwards; }
+  .steps.in .step .s-num::after { animation:step-draw 1.3s var(--ease) calc(var(--d) + 280ms) backwards; }
+  .steps.in .step .s-main, .steps.in .step .g-title { animation:step-up .9s var(--ease) calc(var(--d) + 320ms) backwards; }
+  .steps.in .step .s-sub, .steps.in .step .g-flag, .steps.in .step .g-org { animation:step-up .9s var(--ease) calc(var(--d) + 440ms) backwards; }
+  .steps[data-steps="thread"].in .step .s-num::after {
+    animation:step-draw 1.3s var(--ease) calc(var(--d) + 280ms) backwards, step-march 3.2s linear calc(var(--d) + 1600ms) infinite; }
+}
+@keyframes step-in   { from { opacity:0; transform:translateY(26px) scale(.97); filter:blur(7px); } to { opacity:1; transform:none; filter:blur(0); } }
+@keyframes step-fade { from { opacity:0; } }
+@keyframes step-draw { from { transform:scaleX(0); } }
+@keyframes step-up   { from { opacity:0; transform:translateY(10px); } }
+@keyframes step-march { to { background-position-x:8px; } }
+
+@media (max-width:600px) { .steps--3 { grid-template-columns:repeat(2, minmax(0,1fr)); } .steps--3 > .step, .steps > .step { min-height:132px; } }

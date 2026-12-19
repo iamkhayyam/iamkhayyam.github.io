@@ -1,0 +1,36 @@
+/* Feeds that roll over a drum at the top and bottom of the screen (reel.js builds the roll).
+   Without the script, on narrow screens and with reduced motion they are plain lists. */
+
+/* Featured Work (home): tall cards. */
+.reel-feed { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.reel-card { min-height:400px; padding:16px 16px 20px; display:flex; flex-direction:column; gap:7px; }
+.reel-card .s-num { display:flex; align-items:center; gap:10px; font:500 10px/1 var(--font-mono); letter-spacing:.14em; color:var(--muted-fg); }
+.reel-card .s-num::after { content:""; flex:1; height:1px;
+  background:repeating-linear-gradient(90deg, color-mix(in oklab, var(--muted-fg) 55%, transparent) 0 4px, transparent 4px 8px); }
+.reel-card .s-year { margin-top:8px; font:400 84px/1 var(--font-serif); letter-spacing:-.04em; color:color-mix(in oklab, var(--foreground) 15%, transparent); }
+.reel-card .g-flag { margin-top:auto; }
+.reel-card .g-title { font:500 22px/1.2 var(--font-serif); letter-spacing:-.005em; overflow-wrap:anywhere; }
+.reel-card .g-org { line-height:1.45; }
+@media (max-width:540px) { .reel-card { min-height:300px; } .reel-card .s-year { font-size:56px; } .reel-card .g-title { font-size:18px; } }
+
+/* The roll. Everything that moves is a transform tied to the page's scroll position; --reel-max is how
+   far the page can scroll, --top is where the feed starts in the page, --bt where the flat middle starts
+   on screen, --c is each slice's own offset. All are set by reel.js. */
+.reel-band { position:fixed; z-index:15; overflow:hidden; pointer-events:none; }
+.reel-band > [data-reel] { position:absolute; left:0; top:0; width:100%; pointer-events:auto;
+  animation:reel-feed linear both; animation-timeline:scroll(root block); }
+.reel-cap { position:fixed; z-index:15; pointer-events:none; perspective:950px; perspective-origin:50% 50%; }
+.reel-slice { position:absolute; left:0; top:0; width:100%; overflow:hidden; pointer-events:none; }
+.reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box;
+  animation:reel-slide linear both; animation-timeline:scroll(root block); }
+@keyframes reel-feed  { from { transform:translate3d(0, calc(var(--top) - var(--bt)), 0); }
+                        to   { transform:translate3d(0, calc(var(--top) - var(--bt) - var(--reel-max)), 0); } }
+@keyframes reel-slide { from { transform:translate3d(0, var(--c), 0); }
+                        to   { transform:translate3d(0, calc(var(--c) - var(--reel-max)), 0); } }
+
+/* No hover glow or shine ring on the rolling cards. They only run on the real card, so a card that
+   turned into a curl would lose them and show a bare border. Flat and curled look the same. */
+.reel-feed .glow-card::before,
+.reel-feed .glow-card::after { content:none; display:none; animation:none; }
+.reel-feed .glow-card, .reel-feed .glow-card:hover { transition:none; border-color:var(--border); }
+.reel-feed .glow-card:hover .g-title { text-decoration:underline; text-decoration-color:var(--muted-fg); text-underline-offset:4px; }

@@ -115,10 +115,6 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="styles.css?v=4">
 <style>
 .clients { margin-top:56px; }
@@ -183,6 +179,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
 @media (prefers-reduced-motion:reduce) { .stats .sq .cell { animation:none !important; } }
 </style>
 <link rel="stylesheet" href="bench-letter.css">
+<link rel="stylesheet" href="reel.css">
 </head>
 <body>
 <div class="frame" id="top">
@@ -443,33 +440,45 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   <!-- FEATURED WORK -->
   <section id="work" aria-labelledby="work-t">
     <h2 class="sh" id="work-t"><span>Featured Work</span><a class="more" href="work/">See all work →</a></h2>
-    <div class="glow-grid" id="glowGrid">
-      <a class="glow-card" href="https://www.sony.com/en/SonyInfo/technology/stories/entries/20230929/">
+    <div class="glow-grid reel-feed" id="glowGrid" data-reel>
+      <a class="glow-card reel-card" href="https://www.sony.com/en/SonyInfo/technology/stories/entries/20230929/">
+        <span class="s-num" aria-hidden="true">01</span>
+        <span class="s-year" aria-hidden="true">2021</span>
         <span class="g-flag">⚑ 2021 · TELEPRESENCE</span>
         <span class="g-title">MADO Telepresence System</span>
         <span class="g-org">@ Sony · Artofficial</span>
       </a>
-      <a class="glow-card" href="https://artofficial.bit.ai/pl/efLVyl1VnQjc8pP7">
+      <a class="glow-card reel-card" href="https://artofficial.bit.ai/pl/efLVyl1VnQjc8pP7">
+        <span class="s-num" aria-hidden="true">02</span>
+        <span class="s-year" aria-hidden="true">2020</span>
         <span class="g-flag">⚑ 2020 · WORLD'S FIRST</span>
         <span class="g-title">World's Biggest Drive-In</span>
         <span class="g-org">@ SoFi Stadium · AEG · Warner Bros</span>
       </a>
-      <a class="glow-card" href="#">
+      <a class="glow-card reel-card" href="#">
+        <span class="s-num" aria-hidden="true">03</span>
+        <span class="s-year" aria-hidden="true">2020</span>
         <span class="g-flag">⚑ 2020 · HOLOGRAMS</span>
         <span class="g-title">Super Bowl LIV · Holograms</span>
         <span class="g-org">@ Hard Rock Stadium</span>
       </a>
-      <a class="glow-card" href="https://www.radicalmedia.com/work/amex-unstaged-taylor-swift-experience">
+      <a class="glow-card reel-card" href="https://www.radicalmedia.com/work/amex-unstaged-taylor-swift-experience">
+        <span class="s-num" aria-hidden="true">04</span>
+        <span class="s-year" aria-hidden="true">2014</span>
         <span class="g-flag">🏆 2014 · EMMY WINNER</span>
         <span class="g-title">Taylor Swift × AMEX UNSTAGED</span>
         <span class="g-org">@ American Express · @radical Media</span>
       </a>
-      <a class="glow-card" href="https://www.forsman.com/work/volvo-trucks-live-test-series">
+      <a class="glow-card reel-card" href="https://www.forsman.com/work/volvo-trucks-live-test-series">
+        <span class="s-num" aria-hidden="true">05</span>
+        <span class="s-year" aria-hidden="true">2014</span>
         <span class="g-flag">⭐ 2014 · CANNES GRAND PRIX</span>
         <span class="g-title">Volvo Trucks: Live Test Series</span>
         <span class="g-org">@ Volvo · Forsman &amp; Bodenfors</span>
       </a>
-      <a class="glow-card" href="https://www.vatican.va/content/francesco/en/travels/2013/outside/documents/papa-francesco-gmg-rio-de-janeiro-2013.html">
+      <a class="glow-card reel-card" href="https://www.vatican.va/content/francesco/en/travels/2013/outside/documents/papa-francesco-gmg-rio-de-janeiro-2013.html">
+        <span class="s-num" aria-hidden="true">06</span>
+        <span class="s-year" aria-hidden="true">2013</span>
         <span class="g-flag">⚑ 2013 · WORLD'S FIRST</span>
         <span class="g-title">Pope Francis Livestream</span>
         <span class="g-org">@ World Youth Day · The Vatican</span>
@@ -484,138 +493,138 @@ html[data-theme="light"] .clients img { filter:invert(1); }
       <div class="clients-tabs" role="group" aria-label="Client groups"></div>
       <div class="clients-stage">
         <ul data-group="Brands">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/coca-cola.png" alt="Coca-Cola" style="--h:46px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/doritos.png" alt="Doritos" style="--h:65px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/gatorade.png" alt="Gatorade" style="--h:65px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mountain-dew.png" alt="Mountain Dew" style="--h:71px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/red-bull.png?v=2" alt="Red Bull" style="--h:58px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/bacardi.png" alt="Bacardi" style="--h:78px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/dewars.png" alt="Dewar's" style="--h:32px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/gh-mumm.png" alt="G.H. Mumm" style="--h:76px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nike.png" alt="Nike" style="--h:51px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/under-armour.png" alt="Under Armour" style="--h:61px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/burberry.png" alt="Burberry" style="--h:59px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/michael-kors.png" alt="Michael Kors" style="--h:73px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/tag-heuer.png" alt="TAG Heuer" style="--h:67px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/converse.png" alt="Converse" style="--h:21px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/hasbro.png" alt="Hasbro" style="--h:71px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/lloyds-tsb.png" alt="Lloyds TSB" style="--h:81px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/western-union.png" alt="Western Union" style="--h:33px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/castrol.png" alt="Castrol" style="--h:37px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/shimano.png" alt="Shimano" style="--h:21px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/coca-cola.webp" alt="Coca-Cola" style="--h:46px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/doritos.webp" alt="Doritos" style="--h:65px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/gatorade.webp" alt="Gatorade" style="--h:65px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mountain-dew.webp" alt="Mountain Dew" style="--h:71px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/red-bull.webp?v=2" alt="Red Bull" style="--h:58px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/bacardi.webp" alt="Bacardi" style="--h:78px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/dewars.webp" alt="Dewar's" style="--h:32px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/gh-mumm.webp" alt="G.H. Mumm" style="--h:76px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nike.webp" alt="Nike" style="--h:51px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/under-armour.webp" alt="Under Armour" style="--h:61px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/burberry.webp" alt="Burberry" style="--h:59px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/michael-kors.webp" alt="Michael Kors" style="--h:73px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/tag-heuer.webp" alt="TAG Heuer" style="--h:67px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/converse.webp" alt="Converse" style="--h:21px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/hasbro.webp" alt="Hasbro" style="--h:71px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/lloyds-tsb.webp" alt="Lloyds TSB" style="--h:81px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/western-union.webp" alt="Western Union" style="--h:33px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/castrol.webp" alt="Castrol" style="--h:37px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/shimano.webp" alt="Shimano" style="--h:21px" decoding="async"></li>
         </ul>
         <ul data-group="Tech">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/telus.png" alt="TELUS" style="--h:27px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/att.png" alt="AT&T" style="--h:57px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/orange.png" alt="Orange" style="--h:58px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/samsung.png" alt="Samsung" style="--h:50px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/samsung-gear-vr.png" alt="Samsung Gear VR" style="--h:61px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/sony.png" alt="Sony" style="--h:26px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/google.png" alt="Google" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/google-cardboard.png" alt="Google Cardboard" style="--h:69px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/youtube.png" alt="YouTube" style="--h:43px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/intel.png" alt="Intel" style="--h:66px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/akamai.png" alt="Akamai" style="--h:54px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/xbox.png?v=2" alt="Xbox" style="--h:71px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/ea-sports.png" alt="EA Sports" style="--h:75px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nokia.svg" alt="Nokia" style="--h:25px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/true-diagnostics.png" alt="True Diagnostics" style="--h:27px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/general-electric.png" alt="General Electric" style="--h:66px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/telus.webp" alt="TELUS" style="--h:27px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/att.webp" alt="AT&T" style="--h:57px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/orange.webp" alt="Orange" style="--h:58px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/samsung.webp" alt="Samsung" style="--h:50px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/samsung-gear-vr.webp" alt="Samsung Gear VR" style="--h:61px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/sony.webp" alt="Sony" style="--h:26px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/google.webp" alt="Google" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/google-cardboard.webp" alt="Google Cardboard" style="--h:69px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/youtube.webp" alt="YouTube" style="--h:43px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/intel.webp" alt="Intel" style="--h:66px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/akamai.webp" alt="Akamai" style="--h:54px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/xbox.webp?v=2" alt="Xbox" style="--h:71px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/ea-sports.webp" alt="EA Sports" style="--h:75px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nokia.svg" alt="Nokia" style="--h:25px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/true-diagnostics.webp" alt="True Diagnostics" style="--h:27px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/general-electric.webp" alt="General Electric" style="--h:66px" decoding="async"></li>
         </ul>
         <ul data-group="Auto &amp; Travel">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mercedes-benz.png" alt="Mercedes-Benz" style="--h:69px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/audi.png" alt="Audi" style="--h:61px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/chevrolet.png?v=2" alt="Chevrolet" style="--h:43px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/cadillac.png?v=2" alt="Cadillac" style="--h:91px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/chrysler.png" alt="Chrysler" style="--h:24px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/jeep.png" alt="Jeep" style="--h:53px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/land-rover.png" alt="Land Rover" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/lexus.png" alt="Lexus" style="--h:58px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mini.png" alt="Mini" style="--h:54px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/volvo-trucks.png" alt="Volvo Trucks" style="--h:66px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/union-pacific.png" alt="Union Pacific" style="--h:72px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/surfair.png" alt="SurfAir" style="--h:24px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/travel-alberta.png" alt="Travel Alberta" style="--h:60px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/reunion-island.png" alt="Réunion Island" style="--h:45px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/wynn.png" alt="Wynn Resorts" style="--h:60px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mercedes-benz.webp" alt="Mercedes-Benz" style="--h:69px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/audi.webp" alt="Audi" style="--h:61px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/chevrolet.webp?v=2" alt="Chevrolet" style="--h:43px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/cadillac.webp?v=2" alt="Cadillac" style="--h:91px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/chrysler.webp" alt="Chrysler" style="--h:24px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/jeep.webp" alt="Jeep" style="--h:53px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/land-rover.webp" alt="Land Rover" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/lexus.webp" alt="Lexus" style="--h:58px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mini.webp" alt="Mini" style="--h:54px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/volvo-trucks.webp" alt="Volvo Trucks" style="--h:66px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/union-pacific.webp" alt="Union Pacific" style="--h:72px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/surfair.webp" alt="SurfAir" style="--h:24px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/travel-alberta.webp" alt="Travel Alberta" style="--h:60px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/reunion-island.webp" alt="Réunion Island" style="--h:45px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/wynn.webp" alt="Wynn Resorts" style="--h:60px" decoding="async"></li>
         </ul>
         <ul data-group="Sport">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mlb.png" alt="MLB" style="--h:50px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nba.png" alt="NBA" style="--h:91px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nfl.png" alt="NFL" style="--h:79px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nhl.png" alt="NHL" style="--h:87px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mls.png" alt="MLS" style="--h:60px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/cfl.png" alt="CFL" style="--h:76px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/espn.png" alt="ESPN" style="--h:42px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nbc-sports.png" alt="NBC Sports" style="--h:72px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nbc-olympics.png" alt="NBC Olympics" style="--h:70px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/x-games.png?v=2" alt="X Games" style="--h:73px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/indy-500.png" alt="Indy 500" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/super-bowl.png?v=2" alt="Super Bowl XLVII" style="--h:81px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/sf-giants.png?v=2" alt="San Francisco Giants" style="--h:67px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/la-kings.png" alt="LA Kings" style="--h:75px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/tough-mudder.png" alt="Tough Mudder" style="--h:68px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mlb.webp" alt="MLB" style="--h:50px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nba.webp" alt="NBA" style="--h:91px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nfl.webp" alt="NFL" style="--h:79px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nhl.webp" alt="NHL" style="--h:87px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mls.webp" alt="MLS" style="--h:60px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/cfl.webp" alt="CFL" style="--h:76px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/espn.webp" alt="ESPN" style="--h:42px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nbc-sports.webp" alt="NBC Sports" style="--h:72px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nbc-olympics.webp" alt="NBC Olympics" style="--h:70px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/x-games.webp?v=2" alt="X Games" style="--h:73px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/indy-500.webp" alt="Indy 500" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/super-bowl.webp?v=2" alt="Super Bowl XLVII" style="--h:81px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/sf-giants.webp?v=2" alt="San Francisco Giants" style="--h:67px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/la-kings.webp" alt="LA Kings" style="--h:75px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/tough-mudder.webp" alt="Tough Mudder" style="--h:68px" decoding="async"></li>
         </ul>
         <ul data-group="Music">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/sony-music.svg" alt="Sony Music" style="--h:11px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/billboard-awards.svg" alt="Billboard Music Awards" style="--h:39px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/black-eyed-peas.png" alt="Black Eyed Peas" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/will-i-am.png" alt="will.i.am" style="--h:42px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/taylor-swift.png" alt="Taylor Swift" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/kings-of-leon.png" alt="Kings of Leon" style="--h:64px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/ll-cool-j.png" alt="LL Cool J" style="--h:28px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/lmfao.png" alt="LMFAO" style="--h:46px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/knaan.png" alt="K'naan" style="--h:38px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/k-os.png" alt="k-os" style="--h:65px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/calle-13.png" alt="Calle 13" style="--h:37px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/disclosure.png" alt="Disclosure" style="--h:91px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/kaskade.png?v=2" alt="Kaskade" style="--h:30px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/z-trip.png" alt="Z-Trip" style="--h:41px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mtv.png" alt="MTV" style="--h:45px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/muchmusic.png" alt="MuchMusic" style="--h:56px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/iheartradio.png" alt="iHeartRadio" style="--h:63px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/aeg.png" alt="AEG" style="--h:44px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/galvanized-souls.png?v=2" alt="Galvanized Souls" style="--h:78px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/sony-music.svg" alt="Sony Music" style="--h:11px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/billboard-awards.svg" alt="Billboard Music Awards" style="--h:39px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/black-eyed-peas.webp" alt="Black Eyed Peas" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/will-i-am.webp" alt="will.i.am" style="--h:42px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/taylor-swift.webp" alt="Taylor Swift" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/kings-of-leon.webp" alt="Kings of Leon" style="--h:64px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/ll-cool-j.webp" alt="LL Cool J" style="--h:28px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/lmfao.webp" alt="LMFAO" style="--h:46px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/knaan.webp" alt="K'naan" style="--h:38px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/k-os.webp" alt="k-os" style="--h:65px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/calle-13.webp" alt="Calle 13" style="--h:37px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/disclosure.webp" alt="Disclosure" style="--h:91px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/kaskade.webp?v=2" alt="Kaskade" style="--h:30px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/z-trip.webp" alt="Z-Trip" style="--h:41px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mtv.webp" alt="MTV" style="--h:45px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/muchmusic.webp" alt="MuchMusic" style="--h:56px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/iheartradio.webp" alt="iHeartRadio" style="--h:63px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/aeg.webp" alt="AEG" style="--h:44px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/galvanized-souls.webp?v=2" alt="Galvanized Souls" style="--h:78px" decoding="async"></li>
         </ul>
         <ul data-group="TV &amp; Film">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/cbs.png" alt="CBS" style="--h:35px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/warner-bros.png" alt="Warner Bros." style="--h:66px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/universal.png" alt="Universal" style="--h:63px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/mgm.png" alt="MGM" style="--h:67px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/disney.png" alt="Disney" style="--h:58px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/syfy.png" alt="Syfy" style="--h:50px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/usa-network.png" alt="USA Network" style="--h:54px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/telemundo.png?v=2" alt="Telemundo" style="--h:76px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/discovery.png" alt="Discovery" style="--h:32px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/shark-week.png" alt="Shark Week" style="--h:48px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/the-expanse.png" alt="The Expanse" style="--h:39px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/fifty-shades.png" alt="Fifty Shades of Grey" style="--h:47px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/conan.png" alt="Conan" style="--h:64px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/lip-sync-battle.png" alt="Lip Sync Battle" style="--h:60px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/hulu.svg" alt="Hulu" style="--h:40px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/amex-unstaged.png" alt="AMEX Unstaged" style="--h:25px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/emmys.png" alt="The Emmys" style="--h:64px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/sag.png" alt="SAG Awards" style="--h:68px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/tribeca.png" alt="Tribeca Film Festival" style="--h:70px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/roddenberry.png?v=2" alt="Roddenberry" style="--h:84px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/brain-farm.png?v=2" alt="Brain Farm" style="--h:65px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/anthill-films.png" alt="Anthill Films" style="--h:41px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/sxsw.png?v=2" alt="SXSW" style="--h:65px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/cbs.webp" alt="CBS" style="--h:35px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/warner-bros.webp" alt="Warner Bros." style="--h:66px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/universal.webp" alt="Universal" style="--h:63px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/mgm.webp" alt="MGM" style="--h:67px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/disney.webp" alt="Disney" style="--h:58px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/syfy.webp" alt="Syfy" style="--h:50px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/usa-network.webp" alt="USA Network" style="--h:54px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/telemundo.webp?v=2" alt="Telemundo" style="--h:76px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/discovery.webp" alt="Discovery" style="--h:32px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/shark-week.webp" alt="Shark Week" style="--h:48px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/the-expanse.webp" alt="The Expanse" style="--h:39px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/fifty-shades.webp" alt="Fifty Shades of Grey" style="--h:47px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/conan.webp" alt="Conan" style="--h:64px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/lip-sync-battle.webp" alt="Lip Sync Battle" style="--h:60px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/hulu.svg" alt="Hulu" style="--h:40px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/amex-unstaged.webp" alt="AMEX Unstaged" style="--h:25px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/emmys.webp" alt="The Emmys" style="--h:64px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/sag.webp" alt="SAG Awards" style="--h:68px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/tribeca.webp" alt="Tribeca Film Festival" style="--h:70px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/roddenberry.webp?v=2" alt="Roddenberry" style="--h:84px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/brain-farm.webp?v=2" alt="Brain Farm" style="--h:65px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/anthill-films.webp" alt="Anthill Films" style="--h:41px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/sxsw.webp?v=2" alt="SXSW" style="--h:65px" decoding="async"></li>
         </ul>
         <ul data-group="News &amp; Culture">
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/new-york-times.png" alt="The New York Times" style="--h:82px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/cnn.png" alt="CNN" style="--h:43px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/national-geographic.png" alt="National Geographic" style="--h:80px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/nasa.png?v=2" alt="NASA" style="--h:60px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/darpa.png" alt="DARPA" style="--h:57px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/us-army.png" alt="US Army" style="--h:67px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/un-foundation.svg" alt="UN Foundation" style="--h:35px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/vatican-world-youth-day.png" alt="Vatican · World Youth Day" style="--h:63px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/democratic-convention.png?v=2" alt="Democratic National Convention" style="--h:72px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/republican-convention.png?v=2" alt="Republican National Convention" style="--h:64px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/global-dirt.png?v=2" alt="Global DIRT" style="--h:91px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/gagosian.png" alt="Gagosian" style="--h:8px" loading="lazy"></li>
-          <li><img src="https://iamkhayyam-assets.pages.dev/logos/clients/guinness-world-records.png" alt="Guinness World Records" style="--h:60px" loading="lazy"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/new-york-times.webp" alt="The New York Times" style="--h:82px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/cnn.webp" alt="CNN" style="--h:43px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/national-geographic.webp" alt="National Geographic" style="--h:80px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/nasa.webp?v=2" alt="NASA" style="--h:60px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/darpa.webp" alt="DARPA" style="--h:57px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/us-army.webp" alt="US Army" style="--h:67px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/un-foundation.svg" alt="UN Foundation" style="--h:35px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/vatican-world-youth-day.webp" alt="Vatican · World Youth Day" style="--h:63px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/democratic-convention.webp?v=2" alt="Democratic National Convention" style="--h:72px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/republican-convention.webp?v=2" alt="Republican National Convention" style="--h:64px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/global-dirt.webp?v=2" alt="Global DIRT" style="--h:91px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/gagosian.webp" alt="Gagosian" style="--h:8px" decoding="async"></li>
+          <li><img data-src="https://iamkhayyam-assets.pages.dev/logos/clients/guinness-world-records.webp" alt="Guinness World Records" style="--h:60px" decoding="async"></li>
         </ul>
       </div>
     </div>
@@ -960,14 +969,22 @@ html[data-theme="light"] .clients img { filter:invert(1); }
     });
   })();
 </script>
+<script>
+// Client logos: ask for them when the roster is a screen or so away, not with the page.
+(() => {
+  const sec = document.getElementById('trusted');
+  if (!sec) return;
+  const go = () => sec.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+  if (!('IntersectionObserver' in window)) return go();
+  new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { go(); o.disconnect(); } }, { rootMargin:'900px 0px' }).observe(sec);
+})();
+</script>
 <script src="press.js" defer></script>
 <script src="shader-footer.js?v=4" defer></script>
 <script src="github-graph.js" defer></script>
 <!-- Cal.com embed -->
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", "45min", {origin:"https://app.cal.com"});
-  Cal.ns["45min"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
   // The calendar in the site's own colours (both inline calendars use this)
   window.calSkin = (function () {
     const vars = (bg, raised, line, text, soft, faint) => ({
@@ -986,7 +1003,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
 <script>
   // "Schedule a call" (Overview and footer): a drop-down with the Cal.com calendar inline, loaded on first open
   (function () {
-    if (!window.Cal || !Cal.ns) return;
+    if (!window.Cal) return;
     const theme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     const themeBtn = document.getElementById('themeToggle');
     // each calendar needs its own Cal namespace
@@ -1005,7 +1022,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
         toggle.setAttribute('aria-expanded', String(open));
         if (!open) return;
         if (!cal) {
-          if (!Cal.ns[ns]) Cal('init', ns, { origin: 'https://app.cal.com' });
+          if (!Cal.ns || !Cal.ns[ns]) Cal('init', ns, { origin: 'https://app.cal.com' });
           cal = Cal.ns[ns];
           cal('inline', { elementOrSelector: '#' + hostId, calLink: 'theusual/45min', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' } });
           cal('ui', calSkin(theme()));
@@ -1141,5 +1158,6 @@ html[data-theme="light"] .clients img { filter:invert(1); }
 })();
 </script>
 <script src="bench-letter.js" defer></script>
+<script src="reel.js" defer></script>
 </body>
 </html>

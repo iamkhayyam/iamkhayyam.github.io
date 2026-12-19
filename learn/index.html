@@ -56,10 +56,9 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=4">
+<link rel="stylesheet" href="../steps.css">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('steps-js');setTimeout(function(){if(!window.__stepsReady)d.classList.remove('steps-js')},3000)}})(document.documentElement)</script>
 <style>
   /* Per-page overrides for subpages */
   .subhero {
@@ -142,31 +141,29 @@
   <!-- LEARN · Near Misses + Research -->
   <section id="learn" aria-labelledby="learn-t">
     <h2 class="sh" id="learn-t"><span>Learn</span><span class="more">Near Misses · Research</span></h2>
-    <div class="learn-grid">
-      <div class="learn-col">
-        <div class="learn-head">
-          <span class="sig">Near Misses /</span>
-          <span>the ones that got away</span>
-        </div>
-        <ul class="learn-list">
-          <li>Paramount<span class="learn-sub">Interstellar</span></li>
-          <li>HBO<span class="learn-sub">Game of Thrones</span></li>
-          <li>HBO<span class="learn-sub">HBO Go</span></li>
-          <li>Ogilvy<span class="learn-sub">British Airways</span></li>
-        </ul>
+    <div class="learn-block">
+      <div class="learn-head">
+        <span class="sig">Near Misses /</span>
+        <span>the ones that got away</span>
       </div>
-      <div class="learn-col">
-        <div class="learn-head">
-          <span class="sig">Research /</span>
-          <span>ongoing threads</span>
-        </div>
-        <ul class="learn-list">
-          <li>Covid Risk Mitigation<span class="learn-sub">containment · airflow · signal</span></li>
-          <li>Vocal Biomarkers<span class="learn-sub">detection · diagnostics</span></li>
-          <li>(IR) Ultra Wideband<span class="learn-sub">sensing · positioning</span></li>
-          <li>NLP / NLU / NLG<span class="learn-sub">the road to AGI</span></li>
-        </ul>
+      <ol class="steps" data-steps="miss">
+          <li class="step"><span class="s-num" aria-hidden="true">01</span><span class="s-main">Paramount</span><span class="s-sub">Interstellar</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">02</span><span class="s-main">HBO</span><span class="s-sub">Game of Thrones</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">03</span><span class="s-main">HBO</span><span class="s-sub">HBO Go</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">04</span><span class="s-main">Ogilvy</span><span class="s-sub">British Airways</span></li>
+      </ol>
+    </div>
+    <div class="learn-block">
+      <div class="learn-head">
+        <span class="sig">Research /</span>
+        <span>ongoing threads</span>
       </div>
+      <ol class="steps" data-steps="thread">
+          <li class="step"><span class="s-num" aria-hidden="true">01</span><span class="s-main">Covid Risk Mitigation</span><span class="s-sub">containment · airflow · signal</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">02</span><span class="s-main">Vocal Biomarkers</span><span class="s-sub">detection · diagnostics</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">03</span><span class="s-main">(IR) Ultra Wideband</span><span class="s-sub">sensing · positioning</span></li>
+          <li class="step"><span class="s-num" aria-hidden="true">04</span><span class="s-main">NLP / NLU / NLG</span><span class="s-sub">the road to AGI</span></li>
+      </ol>
     </div>
   </section>
 
@@ -260,5 +257,6 @@
   })();
 </script>
 <script src="../shader-footer.js?v=4" defer></script>
+<script src="../steps.js" defer></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 // "What am I building now?": a tri-fold note in the text column. It arrives folded with the next
 // section right under it. Scrolling opens it downward, pushing what follows out of the way, and
-// reads through it. At the end it is folded up like a letter: the top third comes down, then the
-// bottom third folds back up over it with the cover on its back, and the closed note settles where
-// it started, under its heading, with the next section right below.
+// reads through it. At the end it folds back up the way it opened, run backwards: the bottom third
+// folds up and tucks in, then the middle third folds over the top one, so its "A note from the bench"
+// cover ends on the very top, under the heading, with the next section right below.
 // Three clipped copies of the sheet do the folding; once flat, the real, clickable sheet takes over.
 // The note and everything after it are held still together with position:sticky, so nothing
 // jitters. Narrow screens and reduced motion get the flat sheet.
@@ -28,7 +28,7 @@
         const back = document.createElement('div');
         back.className = 'back';
         back.innerHTML = '<div class="sheet sheet-blank" aria-hidden="true"></div>'
-          + (i ? '<div class="outside"><b>A note from the bench</b><small>Scroll to unfold</small></div>' : '');
+          + (i === 1 ? '<div class="outside"><b>A note from the bench</b><small>Scroll to unfold</small></div>' : '');
         p.append(front, back, Object.assign(document.createElement('div'), { className:'shade' }));
         p.style.transformOrigin = '50% 0';
         return p;
@@ -38,25 +38,18 @@
       letter.append(folds);
       const shade = panels.map(p => p.querySelector('.shade'));
       const hint = mid.querySelector('.outside small');
-      const lastCover = bot.querySelector('.outside'), heading = section.querySelector('h2');
-      lastCover.querySelector('small').style.visibility = 'hidden';
+      const heading = section.querySelector('h2');
       const spacer = document.createElement('div');      // the scroll the folding takes up
       tail.append(spacer);
 
       const PIN = 120;                                   // where the note holds, below the header
       const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
       const clamp = t => Math.min(1, Math.max(0, t));
-      let H = 0, h = 0, view = 0, hold = 0, open = 0, read = 0, close = 0, from = 0;
+      let H = 0, h = 0, view = 0, hold = 0, open = 0, read = 0, close = 0;
       const size = () => {
         H = real.offsetHeight; h = H / 3;
         view = innerHeight - PIN - 24;
-        open = h * 1.6; read = Math.max(0, H - view); close = h * 1.6;
-        // By the end of the reading the top third can be above the screen. Start its fold at the
-        // angle where its free edge comes into view (2400 is the perspective), so none of it is unseen.
-        for (from = 0; read && from < 180; from += 2) {
-          const r = from * Math.PI / 180, edge = 1.5 * h + (-h / 2 - h * Math.cos(r)) * 2400 / (2400 - h * Math.sin(r));
-          if (edge > read - 90) break;
-        }
+        open = h * 1.6; read = Math.max(0, H - view); close = h * 2.2;
         panels.forEach((p, i) => {
           p.style.top = (i * h) + 'px';
           p.style.height = h + 'px';
@@ -74,11 +67,11 @@
       const shadow = angle => (1 - Math.cos(angle * Math.PI / 180)) * .14;
 
       // Opening. a: the middle third's angle at the top third's bottom edge (180 = folded over it).
-      // b: the bottom third's angle at the middle third's bottom edge (-180 = tucked inside).
+      // b: the bottom third's angle at the middle third's bottom edge (-180 or 180 = tucked inside; opening
+      // swings it out from behind the page, closing swings it up toward the reader).
       // Returns how far down the paper now reaches.
       const opening = (a, b) => {
         flat();
-        lastCover.style.display = 'none';
         mid.style.transform = `rotateX(${a}deg)`;
         bot.style.transform = `translateY(${-h}px) rotateX(${a}deg) translateY(${h}px) rotateX(${b}deg)`;
         // Folded, the bottom third is tucked between the other two; once the middle third
@@ -87,29 +80,14 @@
         shade[1].style.opacity = shadow(a);
         shade[2].style.opacity = shadow(b);
         folds.style.perspectiveOrigin = `50% ${h}px`;
-        letter.classList.toggle('folding', b < -0.5);
+        letter.classList.toggle('folding', Math.abs(b) > 0.5);
         const second = Math.cos(a * Math.PI / 180), third = second + Math.cos((a + b) * Math.PI / 180);
         return h * (1 + Math.max(0, second, third));
       };
 
-      // Closing, like folding a letter. c: the top third folding down onto the middle one.
-      // d: the bottom third folding back up over both. Returns how far down the paper now reaches.
-      const closing = (c, d) => {
-        flat();
-        lastCover.style.display = '';
-        top.style.transform = `translateY(${h}px) rotateX(${-c}deg) translateY(${-h}px)`;
-        bot.style.transform = `rotateX(${d}deg)`;
-        mid.style.zIndex = 1; top.style.zIndex = 2; bot.style.zIndex = 3;
-        shade[0].style.opacity = shadow(c);
-        shade[2].style.opacity = shadow(d);
-        folds.style.perspectiveOrigin = `50% ${1.5 * h}px`;
-        letter.classList.toggle('folding', c > .5 || d > .5);
-        return h * (2 + Math.max(0, Math.cos(d * Math.PI / 180)));
-      };
-
       const render = () => {
         const px = Math.min(open + read + close, Math.max(0, hold - tail.getBoundingClientRect().top));
-        let reach = H, y = 0, tilt = 0, pivot = h / 2, back = 0;
+        let reach = H, y = 0, tilt = 0, back = 0;
         if (px < open) {
           const t = px / open;
           tilt = -2 * (1 - clamp(t / .2));
@@ -118,15 +96,17 @@
           y = open - px;
           opening(0, 0);
         } else {
+          // Closing is the opening run backwards: the bottom third folds back up and tucks in, the
+          // note slides back to the top, then the middle third folds over the top one, so its
+          // "A note from the bench" cover ends on the very top where the note began.
           const t = (px - open - read) / close;
-          y = -read + (read - h) * ease(clamp((t - .2) / .7));   // ends where it began
+          y = -read * (1 - ease(clamp((t - .3) / .4)));
           tilt = -2 * clamp((t - .8) / .2);
-          pivot = 1.5 * h;
-          back = clamp((t - .85) / .15);                       // its heading returns above it
-          reach = closing(t > 0 ? from + (180 - from) * ease(clamp(t / .55)) : 0, 180 * ease(clamp((t - .35) / .65)));
+          back = clamp((t - .5) / .4);                         // its heading returns above it
+          reach = opening(180 * ease(clamp((t - .6) / .4)), 180 * ease(clamp(t / .35)));   // +: it swings up toward the reader, not back into the page
         }
         hint.style.visibility = px > open ? 'hidden' : '';
-        letter.style.transformOrigin = `50% ${pivot}px`;
+        letter.style.transformOrigin = `50% ${h / 2}px`;
         letter.style.transform = `rotate(${tilt}deg)`;
         section.style.transform = y ? `translateY(${y}px)` : '';
         heading.style.transform = back ? `translateY(${-y}px)` : '';
