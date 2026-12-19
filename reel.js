@@ -22,7 +22,9 @@
   const root = document.documentElement;
   const K = 22;                                        // slices in each curl (a half turn round the drum)
   const E = 2;                                         // the flat middle runs this far over the curls, on top of them, so an edge never shows a seam
-  const M = 220;                                       // rows are added this far before they reach a slice's window
+  const M = 320;                                       // rows are added this far before they reach a slice's window
+  const H = 320;                                       // ...and kept this much longer, so a row at the edge isn't added and dropped over and over
+  const LOOK = 260;                                    // ms of scrolling to be ready for: the page scrolls on its own thread, this script a frame or two behind
   const clamp = (t, a, b) => Math.min(b, Math.max(a, t));
   let stop = null;
 
@@ -62,10 +64,13 @@
           d.append(...a.childNodes);
           a.replaceWith(d);
         });
-        copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
-        const last = !c.nextElementSibling;
+        copy.querySelectorAll('img').forEach(i => { i.loading = 'eager'; i.decoding = 'sync'; });
         Object.assign(copy.style, { position:'absolute', left:c.offsetLeft + 'px', top:c.offsetTop + 'px', width:c.offsetWidth + 'px', height:c.offsetHeight + 'px', margin:'0' });
-        if (last) copy.style.borderBottom = '0';
+        // A row's borders can depend on its neighbours (last row, odd column). The copies hold only some rows, so pin each border as the real row shows it.
+        const cs = getComputedStyle(c);
+        for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+          copy.style['border' + side] = parseFloat(cs['border' + side + 'Width']) ? cs['border' + side + 'Width'] + ' ' + cs['border' + side + 'Style'] + ' ' + cs['border' + side + 'Color'] : '0';
+        }
         return { copy, top:c.offsetTop, bottom:c.offsetTop + c.offsetHeight };
       });
     };
@@ -124,6 +129,7 @@
     };
 
     const rebuild = () => {
+      items.forEach(place);                              // give each band its width first, so rows are measured at their real size
       for (const it of items) {
         if (it.top) { it.top.box.remove(); it.bot.box.remove(); }
         scan(it);
@@ -146,19 +152,25 @@
       root.style.setProperty('--reel-max', Math.max(1, lastSH - innerHeight) + 'px');
       items.forEach(place);
     };
+    let lastY = scrollY, lastT = performance.now(), vel = 0;
     const sync = () => {
       raf = 0;
       if (stale()) apply();
+      const now = performance.now(), dt = now - lastT;
+      if (dt > 0) { vel = vel * .6 + (scrollY - lastY) / dt * .4; lastY = scrollY; lastT = now; }   // px per ms, smoothed
+      const lead = Math.max(-900, Math.min(900, vel * LOOK));
       for (const it of items) {
         if (!it.top) continue;
         const s0 = scrollY + it.BT - it.docTop, s1 = scrollY + it.BB - it.docTop;   // feed positions at the two joins
         for (const side of ['top', 'bot']) {
           for (const s of it[side].slices) {
-            const lo = (side === 'top' ? s0 - s.along - s.h : s1 + s.along) - M, hi = lo + s.h + 2 * M;
+            const base = (side === 'top' ? s0 - s.along - s.h : s1 + s.along) - M;
+            const lo = base - (lead < 0 ? -lead : 0), hi = base + s.h + 2 * M + (lead > 0 ? lead : 0);   // extra room the way the page is heading
             for (let i = 0; i < it.geo.length; i++) {
-              const g = it.geo[i], need = g.bottom > lo && g.top < hi, node = s.on.get(i);
-              if (need && !node) { const c = g.copy.cloneNode(true); s.inner.insertBefore(c, s.inner.lastChild); s.on.set(i, c); }
-              else if (!need && node) { node.remove(); s.on.delete(i); }
+              const g = it.geo[i], node = s.on.get(i);
+              if (!node) {
+                if (g.bottom > lo && g.top < hi) { const c = g.copy.cloneNode(true); s.inner.insertBefore(c, s.inner.lastChild); s.on.set(i, c); }
+              } else if (g.bottom < lo - H || g.top > hi + H) { node.remove(); s.on.delete(i); }
             }
           }
         }

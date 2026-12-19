@@ -56,7 +56,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="../reel.css?v=7">
 <style>
   /* Per-page overrides for subpages */
   .subhero {
@@ -111,6 +112,7 @@
         <option value="/">~/</option>
         <option value="/work/">~/work</option>
         <option value="/projects/">~/projects</option>
+        <option value="/featured/">~/featured</option>
         <option value="/speaking/" selected>~/speaking</option>
         <option value="/play/">~/play</option>
         <option value="/learn/">~/learn</option>
@@ -138,13 +140,13 @@
 
   <!-- SPEAKING -->
   <section id="featured-in" class="press-feed" aria-labelledby="featured-in-t">
-    <h2 class="sh" id="featured-in-t"><span>As Featured In</span><a class="more" href="../writing/#features">All features &amp; press →</a></h2>
+    <h2 class="sh" id="featured-in-t"><span>As Featured In</span><a class="more" href="../featured/">All features &amp; press →</a></h2>
     <div class="marquee-wrap"><div class="marquee" data-press-feed></div></div>
   </section>
 
   <section id="speaking" aria-labelledby="speaking-t">
     <h2 class="sh" id="speaking-t"><span>Speaking</span><a class="more" href="#">All talks →</a></h2>
-    <div class="list">
+    <div class="list" data-reel>
       <div class="row"><span class="row-year">2022</span><span class="row-title"><a href="https://elevate.ca/">Serious Play: Gaming the Way to Wellness</a><span class="row-sub">Elevate Festival · Toronto</span></span><span class="row-meta">Talk</span></div>
       <div class="row"><span class="row-year">2022</span><span class="row-title"><a href="https://events.coindesk.com/consensus2022/agenda/session/917971">Using DAOs to Develop Medicine</a><span class="row-sub">Consensus by CoinDesk · Austin · Chair</span></span><span class="row-meta">Chair</span></div>
       <div class="row"><span class="row-year">2022</span><span class="row-title"><a href="https://events.coindesk.com/consensus2022/agenda/session/919109">DAOs and the Creative Mindset</a><span class="row-sub">Consensus by CoinDesk · Austin</span></span><span class="row-meta">Panel</span></div>
@@ -221,6 +223,7 @@
   })();
 </script>
 <script src="../press.js" defer></script>
+<script src="../reel.js?v=7" defer></script>
 <script src="../shader-footer.js?v=4" defer></script>
 </body>
 </html>

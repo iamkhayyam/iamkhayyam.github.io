@@ -21,7 +21,7 @@
   animation:reel-feed linear both; animation-timeline:scroll(root block); }
 .reel-cap { position:fixed; z-index:15; pointer-events:none; perspective:950px; perspective-origin:50% 50%; }
 .reel-slice { position:absolute; left:0; top:0; width:100%; overflow:hidden; pointer-events:none; }
-.reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box; display:block; padding:0; border:0; background:none; min-height:0;
+.reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box; display:block; padding:0; border:0; background:none; min-height:0; overflow:visible; border-radius:0;
   animation:reel-slide linear both; animation-timeline:scroll(root block); }
 @keyframes reel-feed  { from { transform:translate3d(0, calc(var(--top) - var(--bt)), 0); }
                         to   { transform:translate3d(0, calc(var(--top) - var(--bt) - var(--reel-max)), 0); } }

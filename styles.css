@@ -40,7 +40,10 @@
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+  /* Anchor jumps clear the sticky header. Done on the targets, not on the page, because a page-wide
+     scroll-padding made the browser scroll whenever the header's own menu took focus. */
+  :target, section[id], [id].anchor { scroll-margin-top: calc(var(--header-h) + 12px); }
+  .nav [id] { scroll-margin-top: 0; }
   body {
     font-family: var(--font-sans);
     background: var(--background);

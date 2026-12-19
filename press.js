@@ -1,8 +1,8 @@
-// Press coverage, read from the lists on /writing, so there is one place to keep it.
+// Press coverage, read from the lists on /featured and /writing, so there is one place to keep it.
 //   [data-press-feed]          the scrolling "As Featured In" strip: one logo per outlet
 //   [data-coverage="key key"]  the stories tagged data-about="key" on /writing, as small linked logos
 (function () {
-  const writing = new URL('writing/', document.currentScript.src).href;
+  const pages = ['featured/', 'writing/'].map((p) => new URL(p, document.currentScript.src).href);
   const feeds = document.querySelectorAll('[data-press-feed]');
   const slots = document.querySelectorAll('[data-coverage]');
   if (!feeds.length && !slots.length) return;
@@ -23,11 +23,12 @@
     return a;
   };
 
-  fetch(writing).then((r) => (r.ok ? r.text() : Promise.reject())).then((html) => {
-    const page = new DOMParser().parseFromString(html, 'text/html');
+  Promise.all(pages.map((u) => fetch(u).then((r) => (r.ok ? r.text() : ''), () => ''))).then((htmls) => {
+    const docs = htmls.filter(Boolean).map((html) => new DOMParser().parseFromString(html, 'text/html'));
+    if (!docs.length) return Promise.reject();
     const stories = [];
     const logos = new Map();
-    page.querySelectorAll('#features .row, #press .row').forEach((row) => {
+    docs.flatMap((d) => [...d.querySelectorAll('#features .row, #press .row')]).forEach((row) => {
       const link = row.querySelector('.row-title a');
       if (!link) return;
       const mark = row.querySelector('.row-logo');

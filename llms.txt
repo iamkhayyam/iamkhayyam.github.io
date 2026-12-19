@@ -15,6 +15,7 @@ His research programme — Constitutional Forcing — formalizes the instinct: e
 - [Play](https://iamkhayyam.github.io/play/): Concepts, domains, sandboxes — and the DAOs he contributes to
 - [Learn](https://iamkhayyam.github.io/learn/): Near misses, ongoing research threads, and the education receipts
 - [Writing](https://iamkhayyam.github.io/writing/): 2 books, essays, press features in WSJ, Fortune, TechCrunch, NBC, Slate
+- [Featured](https://iamkhayyam.github.io/featured/): press coverage and features of the work
 
 ## Machine-Readable
 

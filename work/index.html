@@ -56,7 +56,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="../reel.css?v=7">
 <style>
   /* Per-page overrides for subpages */
   .subhero {
@@ -111,6 +112,7 @@
         <option value="/">~/</option>
         <option value="/work/" selected>~/work</option>
         <option value="/projects/">~/projects</option>
+        <option value="/featured/">~/featured</option>
         <option value="/speaking/">~/speaking</option>
         <option value="/play/">~/play</option>
         <option value="/learn/">~/learn</option>
@@ -139,6 +141,7 @@
   <!-- WORK · CAPABILITIES -->
   <section id="capabilities" aria-labelledby="capabilities-t">
     <h2 class="sh" id="capabilities-t"><span>Work · Capabilities</span></h2>
+    <div class="caps-roll" data-reel>
     <div class="caps">
       <div class="cap">
         <span class="cap-n">01</span>
@@ -180,6 +183,7 @@
         <span class="wf-glyph">⚑ 06.3</span>
         <span class="wf-name">Immersive media + Google Street View</span>
       </div>
+    </div>
     </div>
   </section>
 
@@ -525,7 +529,7 @@
   <!-- ADVISORY -->
   <section id="advisory" aria-labelledby="advisory-t">
     <h2 class="sh" id="advisory-t"><span>Advisory · Boards · Volunteering</span></h2>
-    <div class="list">
+    <div class="list" data-reel>
       <div class="row"><span class="row-year">2024 →</span><span class="row-title">Advisory Board<span class="row-sub">AI 2030 · Washington, DC</span></span><span class="row-meta">Active</span></div>
       <div class="row"><span class="row-year">2022 →</span><span class="row-title">Advisor · LBX<span class="row-sub">disguise · London</span></span><span class="row-meta">Active</span></div>
       <div class="row"><span class="row-year">2022 →</span><span class="row-title">Advisory Board<span class="row-sub">Forever Today · Move to Earn</span></span><span class="row-meta">Active</span></div>
@@ -689,6 +693,7 @@
   })();
 </script>
 <script src="../press.js" defer></script>
+<script src="../reel.js?v=7" defer></script>
 <script src="../shader-footer.js?v=4" defer></script>
 </body>
 </html>

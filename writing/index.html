@@ -56,7 +56,8 @@
 }
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=5">
+<link rel="stylesheet" href="../styles.css?v=6">
+<link rel="stylesheet" href="../reel.css?v=7">
 <style>
   /* Per-page overrides for subpages */
   .subhero {
@@ -111,6 +112,7 @@
         <option value="/">~/</option>
         <option value="/work/">~/work</option>
         <option value="/projects/">~/projects</option>
+        <option value="/featured/">~/featured</option>
         <option value="/speaking/">~/speaking</option>
         <option value="/play/">~/play</option>
         <option value="/learn/">~/learn</option>
@@ -167,7 +169,7 @@
   <!-- BOOKS + ARTICLES -->
   <section id="writing" aria-labelledby="writing-t">
     <h2 class="sh" id="writing-t"><span>Books &amp; Articles</span></h2>
-    <div class="list">
+    <div class="list" data-reel>
       <div class="row"><span class="row-year">2015</span><span class="row-title"><a href="https://wsp.wharton.upenn.edu/book/beyond-advertising/">Beyond Advertising — Creating Value Through All Customer Touchpoints</a><span class="row-sub">Wiley · Wharton</span></span><span class="row-meta">📘 Book</span></div>
       <div class="row"><span class="row-year">2013</span><span class="row-title"><a href="http://bit.ly/1fe3qZS">Innovation: How Innovators Think, Act and Change Our World</a><span class="row-sub">Kogan Page Publishers</span></span><span class="row-meta">📘 Book</span></div>
       <div class="row"><span class="row-year">2013</span><span class="row-title"><a href="https://iamkhayyam.medium.com/you-can-sell-your-time-but-you-can-never-buy-it-back-56fc50b2c7ca">You Can Sell Your Time, But You Can Never Buy It Back.</a></span><span class="row-meta">Medium</span></div>
@@ -181,7 +183,9 @@
 
 
   <!-- FEATURES (the home page logo feed is read from these two lists) -->
-  <section id="features" aria-labelledby="features-t">
+  <!-- Hidden mirror of the rows on /featured/. The /stage pages (preview and iamkhayyam.com) still read press from this page;
+       remove once they read /featured/ too. -->
+  <section id="features" hidden aria-hidden="true" aria-labelledby="features-t">
     <h2 class="sh" id="features-t"><span>Features</span></h2>
     <div class="list">
       <div class="row" data-about="blockchain"><span class="row-year">2018</span><span class="row-title"><a href="https://venturebeat.com/commerce/cnet-founder-halsey-minors-live-planet-makes-move-toward-decentralizing-pay-per-view/">CNET Founder's Live Planet Moves to Decentralize Pay-Per-View</a><span class="row-sub">VentureBeat · Live Planet / VideoCoin</span></span><span class="row-logo"><img src="https://iamkhayyam-assets.pages.dev/logos/press/venturebeat.png" alt="VentureBeat" width="112" height="14" loading="lazy"></span></div>
@@ -210,8 +214,8 @@
 
   <!-- PRESS -->
   <section id="press" aria-labelledby="press-t">
-    <h2 class="sh" id="press-t"><span>Press</span></h2>
-    <div class="list">
+    <h2 class="sh" id="press-t"><span>Press</span><a class="more" href="../featured/">Featured →</a></h2>
+    <div class="list" data-reel>
       <div class="row" data-about="mado" data-outlet="Hideo Kojima"><span class="row-year">2022</span><span class="row-title"><a href="https://twitter.com/HIDEO_KOJIMA_EN/status/1503887786268848129">Hideo Kojima using Sony's Telepresence System</a><span class="row-sub">MADO · Sony Research</span></span><span class="row-meta">Twitter</span></div>
       <div class="row" data-about="blockchain" data-outlet="GlobeNewswire"><span class="row-year">2019</span><span class="row-title"><a href="https://www.globenewswire.com/en/news-release/2019/08/27/1906968/0/en/VideoCoin-Network-Goes-Live-Taking-on-the-Tyranny-of-Centralization-by-Presenting-a-Major-Blockchain-Challenger-to-Amazon-Web-Services.html">VideoCoin Network Goes Live — a Blockchain Challenger to AWS</a><span class="row-sub">GlobeNewswire · Live Planet</span></span><span class="row-meta">Launch</span></div>
       <div class="row" data-about="blockchain" data-outlet="PR Newswire"><span class="row-year">2019</span><span class="row-title"><a href="https://www.prnewswire.com/news-releases/worlds-first-blockchain-vr-network-set-to-launch-featuring-top-content-creators-at-bad-crypto-podcast-crypto-trader-and-more-powered-by-videocoin-network-technology-300898619.html">World's First Blockchain VR Network Launches</a><span class="row-sub">PR Newswire · Live Planet / VideoCoin</span></span><span class="row-meta">World's First</span></div>
@@ -266,6 +270,7 @@
     });
   })();
 </script>
+<script src="../reel.js?v=7" defer></script>
 <script src="../shader-footer.js?v=4" defer></script>
 </body>
 </html>
