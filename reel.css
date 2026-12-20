@@ -1,5 +1,5 @@
 /* Feeds that roll over a drum at the top and bottom of the screen (reel.js builds the roll).
-   Without the script, on narrow screens and with reduced motion they are plain lists. */
+   Without the script, and with reduced motion, they are plain lists. */
 
 /* Featured Work (home): tall cards. */
 .reel-feed { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
@@ -13,16 +13,16 @@
 .reel-card .g-org { line-height:1.45; }
 @media (max-width:540px) { .reel-card { min-height:300px; } .reel-card .s-year { font-size:56px; } .reel-card .g-title { font-size:18px; } }
 
-/* The roll. Everything that moves is a transform tied to the page's scroll position; --reel-max is how
-   far the page can scroll, --top is where the feed starts in the page, --bt where the flat middle starts
+/* The roll. Everything that moves is a transform tied to the page's scroll position; --reel-max is the scroll
+   distance the animations are spread over (the page's full height, so it holds whatever the toolbars do), --top is where the feed starts in the page, --bt where the flat middle starts
    on screen, --c is each slice's own offset. All are set by reel.js. */
 .reel-band { position:fixed; z-index:16; overflow:hidden; pointer-events:none; }
 .reel-band > [data-reel] { position:absolute; left:0; top:0; width:100%; pointer-events:auto;
-  animation:reel-feed linear both; animation-timeline:scroll(root block); }
+  animation:reel-feed linear both; animation-timeline:scroll(root block); animation-range:0px var(--reel-max); }
 .reel-cap { position:fixed; z-index:15; pointer-events:none; perspective:950px; perspective-origin:50% 50%; }
 .reel-slice { position:absolute; left:0; top:0; width:100%; overflow:hidden; pointer-events:none; }
 .reel-slice > * { position:absolute; left:0; top:0; margin:0; box-sizing:border-box; display:block; padding:0; border:0; background:none; min-height:0; overflow:visible; border-radius:0;
-  animation:reel-slide linear both; animation-timeline:scroll(root block); }
+  animation:reel-slide linear both; animation-timeline:scroll(root block); animation-range:0px var(--reel-max); }
 @keyframes reel-feed  { from { transform:translate3d(0, calc(var(--top) - var(--bt)), 0); }
                         to   { transform:translate3d(0, calc(var(--top) - var(--bt) - var(--reel-max)), 0); } }
 @keyframes reel-slide { from { transform:translate3d(0, var(--c), 0); }

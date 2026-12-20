@@ -13,25 +13,40 @@
 //  - A slice only ever shows a few rows, so each copy holds only the rows near its window. A row is
 //    added a little before it is needed and dropped after it has gone, so the layers stay small. The
 //    only script that runs while scrolling is a handful of comparisons; the copies are built once.
-// Browsers without scroll-driven animation, narrow screens and reduced motion get the plain list.
+// Browsers without scroll-driven animation and people who ask for reduced motion get the plain list.
+// Phones and tablets get the roll too: the geometry is taken from the largest the screen gets, so a
+// toolbar sliding away doesn't move it, and the scroll animations are tied to pixels of scroll, not to
+// a fraction of a range that changes with the toolbar.
 (() => {
   const feeds = [...document.querySelectorAll('[data-reel]')];
   if (!feeds.length || !(window.CSS && CSS.supports('animation-timeline: scroll()'))) return;
-  const wide = matchMedia('(min-width:901px) and (prefers-reduced-motion: no-preference)');
+  const wide = matchMedia('(prefers-reduced-motion: no-preference)');
+  const coarse = matchMedia('(pointer: coarse)');
   const nav = document.querySelector('.nav');
   const root = document.documentElement;
-  const K = 22;                                        // slices in each curl (a half turn round the drum)
+  let K = 22;                                          // slices in each curl (a half turn round the drum); fewer on a phone
   const E = 2;                                         // the flat middle runs this far over the curls, on top of them, so an edge never shows a seam
-  const M = 320;                                       // rows are added this far before they reach a slice's window
-  const H = 320;                                       // ...and kept this much longer, so a row at the edge isn't added and dropped over and over
-  const LOOK = 260;                                    // ms of scrolling to be ready for: the page scrolls on its own thread, this script a frame or two behind
+  let M = 320;                                       // rows are added this far before they reach a slice's window
+  let H = 320;                                       // ...and kept this much longer, so a row at the edge isn't added and dropped over and over
+  let LOOK = 260;                                    // ms of scrolling to be ready for: the page scrolls on its own thread, this script a frame or two behind
   const clamp = (t, a, b) => Math.min(b, Math.max(a, t));
   let stop = null;
 
   const start = () => {
     let HT = 0, R = 0, vh = 0, timer = 0, raf = 0;
     const items = feeds.map(feed => ({ feed, host:feed.parentElement, hold:null, band:null, top:null, bot:null, geo:[], W:0, left:0, docTop:0, BT:0, BB:0 }));
-    const measure = () => { vh = innerHeight; HT = nav ? nav.offsetHeight : 0; R = Math.round(clamp(vh * .2, 110, 170)); };
+    // The largest height the screen gets (toolbars away), so the join doesn't wander as a phone's toolbar comes and goes.
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.append(probe);
+    let vw = 0;
+    const measure = () => {
+      vw = innerWidth; vh = probe.offsetHeight || innerHeight; HT = nav ? nav.offsetHeight : 0;
+      const small = vw < 700;
+      R = Math.round(clamp(vh * (small ? .14 : .2), small ? 84 : 110, 170));
+      K = small ? 16 : 22;
+      M = coarse.matches ? 420 : 320; H = M; LOOK = coarse.matches ? 360 : 260;
+    };
 
     const lift = it => {
       const r = it.feed.getBoundingClientRect();
@@ -151,7 +166,7 @@
     };
     const apply = () => {
       lastSH = root.scrollHeight;
-      root.style.setProperty('--reel-max', Math.max(1, lastSH - innerHeight) + 'px');
+      root.style.setProperty('--reel-max', Math.max(1, lastSH) + 'px');   // as far as the page could ever be scrolled; the animations map scroll pixels to this
       items.forEach(place);
     };
     let lastY = scrollY, lastT = performance.now(), vel = 0;
@@ -200,7 +215,7 @@
     // Rows added after load (press badges) mean the copies are stale; the page growing means the offsets are.
     const watch = new MutationObserver(() => refresh(true));
     const resizes = new ResizeObserver(() => refresh(false));
-    const onResize = () => refresh(true);
+    const onResize = () => { if (innerWidth !== vw || (probe.offsetHeight || innerHeight) !== vh) refresh(true); };   // a toolbar coming and going is not a resize
 
     measure();
     items.forEach(lift);
@@ -220,7 +235,7 @@
       watch.disconnect(); resizes.disconnect(); clearTimeout(timer); cancelAnimationFrame(raf);
       removeEventListener('scroll', soon); removeEventListener('resize', onResize);
       items.forEach(it => { it.feed.removeEventListener('focusin', show); drop(it); });
-      root.style.removeProperty('--reel-max');
+      root.style.removeProperty('--reel-max'); probe.remove();
     };
   };
 
