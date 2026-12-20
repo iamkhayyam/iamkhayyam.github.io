@@ -30,6 +30,8 @@
 
 .step .s-main, .steps .g-title { font:500 20px/1.2 var(--font-serif); letter-spacing:-.005em; color:var(--foreground); overflow-wrap:anywhere; }
 .steps--3 .g-title { font-size:18px; line-height:1.25; }
+.step .s-logo { display:flex; align-items:flex-end; min-height:54px; }
+.step .s-logo img { display:block; height:var(--h); width:auto; max-width:100%; }
 .step .s-sub { font:400 10.5px/1.5 var(--font-mono); letter-spacing:.04em; color:var(--muted-fg); overflow-wrap:anywhere; }
 
 /* Learn: a block for each list, with room between them. */
