@@ -9,6 +9,17 @@
   var totalEl = document.getElementById('ghTotal');
   if (!grid) return;
 
+  // Hold the pop-in until the card's top edge reaches the viewport; the CSS keeps the cells paused until .in is set.
+  var card = grid.closest('.gh-card') || grid.parentElement;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { card.classList.add('in'); io.disconnect(); }
+    }, { threshold: 0 });
+    io.observe(card);
+  } else {
+    card.classList.add('in');
+  }
+
   var attr = grid.getAttribute('data-usernames') || grid.getAttribute('data-username') || 'iamkhayyam';
   var usernames = attr.split(',').map(function (u) { return u.trim(); }).filter(Boolean);
   var API = 'https://github-contributions-api.jogruber.de/v4/';

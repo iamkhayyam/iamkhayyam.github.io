@@ -6,12 +6,44 @@
 #building :where(.bench-wrap, .bench-wrap *) { box-sizing:border-box; margin:0; padding:0; }
 #building :where(.bench-wrap a) { color:inherit; text-decoration:none; }
 #building .letter { position:relative; transform-origin:50% 0; font-family:var(--font-sans); font-size:13px; line-height:1.5; }
-#building .sheet { position:relative; padding:24px 24px 28px; color:#05021a; background-color:#fbfbf7;
+#building .sheet { position:relative; color:#05021a; background-color:#fbfbf7;
   background-image:
     linear-gradient(rgba(37,99,235,.17) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.17) 1px, transparent 1px),
     linear-gradient(rgba(37,99,235,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,.075) 1px, transparent 1px);
   background-size:100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position:-1px -1px;
   box-shadow:0 18px 48px rgba(0,0,0,.35), 0 2px 0 rgba(255,255,255,.4) inset; }
+/* Two pages. Flat (phones, reduced motion) they simply stack; with the folding note they share one spot and page 1 peels off page 2. */
+#building .pg { position:relative; padding:24px 24px 28px; background:inherit; background-size:100px 100px, 100px 100px, 20px 20px, 20px 20px; background-position:-1px -1px; }
+#building .pg + .pg { padding-top:0; }
+#building .pg + .pg .lh { display:none; }
+#building .folio { display:none; }
+.bench-tail.holds #building .sheet { display:grid; }
+.bench-tail.holds #building .pg { grid-area:1 / 1; }
+.bench-tail.holds #building .pg1 { z-index:2; }
+.bench-tail.holds #building .pg + .pg { padding-top:24px; z-index:0; }
+.bench-tail.holds #building .pg + .pg .lh { display:flex; }
+.bench-tail.holds #building .folio { display:block; position:absolute; left:24px; bottom:10px; font:500 10px/1 var(--font-mono); letter-spacing:.08em; color:rgba(5,2,26,.4); }
+#building .folds[data-pg="2"] .pg1 { visibility:hidden; }
+.bench-tail.holds #building .pg2 .folio { left:auto; right:24px; bottom:calc(10px + var(--read, 0px)); }
+
+#building .mp { margin-top:10px; text-align:left; font:500 10px/1.4 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+#building .more { color:#1f4fc4; text-decoration:none; }
+#building .more:hover { color:#5b3fd4; }
+#building .more:focus-visible { outline:2px solid #1f4fc4; outline-offset:3px; }
+
+/* Peeled corner, the turn, and the way back (built by bench-letter.js) */
+#building .pshade { position:absolute; inset:0; z-index:1; pointer-events:none; }
+#building .pcurl { position:absolute; inset:0; z-index:3; overflow:hidden; pointer-events:none; filter:drop-shadow(3px 4px 7px rgba(5,2,26,.3)); }
+#building .pback { position:absolute; inset:0; background:#f1f1ea; }
+#building .pnum { position:absolute; margin:-7px 0 0 -12px; font:500 10px/14px var(--font-mono); letter-spacing:.06em; color:rgba(5,2,26,.55); pointer-events:none; white-space:nowrap; }
+#building .pcorner { position:absolute; right:0; bottom:0; z-index:4; width:84px; height:84px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  clip-path:polygon(100% 0, 100% 100%, 0 100%); }
+#building .pcorner:focus-visible { outline:2px solid #1f4fc4; outline-offset:-4px; }
+#building .pprev { position:absolute; right:16px; bottom:calc(24px + var(--read, 0px)); z-index:4; padding:6px 8px; margin:0; border:0; background:none; cursor:pointer;
+  font:500 10px/1.4 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:#1f4fc4; opacity:0; pointer-events:none; }
+#building .pprev.on { opacity:1; pointer-events:auto; }
+#building .pprev:hover { color:#5b3fd4; }
+#building .pprev:focus-visible { outline:2px solid #1f4fc4; outline-offset:0; }
 
 #building .lh, #building .grp { display:flex; justify-content:space-between; gap:12px; font:500 10px/1.4 var(--font-mono);
   letter-spacing:.08em; text-transform:uppercase; color:rgba(5,2,26,.55); }

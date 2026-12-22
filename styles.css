@@ -1662,6 +1662,8 @@
       gh-pop 0.35s cubic-bezier(0.2, 0.7, 0.3, 1.2) var(--d, 0ms) forwards,
       gh-glint 0.8s ease-out var(--s, 1200ms) 1;
   }
+  /* The wave waits (paused, still invisible) until the card scrolls into view; github-graph.js adds .in. */
+  .gh-card:not(.in) .gh-grid .cell { animation-play-state: paused; }
   @keyframes gh-pop {
     from { opacity: 0; transform: scale(0.3); }
     to   { opacity: 1; transform: scale(1); }
