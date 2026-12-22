@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lowkey F’lex — Khayyam Wakil</title>
+<meta name="description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta name="theme-color" content="#ffffff">
+<meta name="author" content="Khayyam Wakil">
+<meta property="og:title" content="Lowkey F’lex — Khayyam Wakil">
+<meta property="og:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta property="og:url" content="https://iamkhayyam.xyz/play/lowkey-flex/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://iamkhayyam.xyz/og/lowkey-flex.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Lowkey F’lex writing room: a document called The Slow Draft on warm paper with the folder sidebar on the left.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@iamkhayyam">
+<meta name="twitter:title" content="Lowkey F’lex — Khayyam Wakil">
+<meta name="twitter:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta name="twitter:image" content="https://iamkhayyam.xyz/og/lowkey-flex.jpg">
+<link rel="canonical" href="https://iamkhayyam.xyz/play/lowkey-flex/">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://iamkhayyam.xyz/play/lowkey-flex/#page",
+ "url": "https://iamkhayyam.xyz/play/lowkey-flex/",
+ "name": "Lowkey F’lex — Khayyam Wakil",
+ "description": "My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.",
+ "isPartOf": { "@id": "https://iamkhayyam.xyz/#website" },
+ "about": { "@id": "https://iamkhayyam.xyz/#khayyam" },
+ "breadcrumb": {
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://iamkhayyam.xyz/" },
+   { "@type": "ListItem", "position": 2, "name": "Play", "item": "https://iamkhayyam.xyz/play/" },
+   { "@type": "ListItem", "position": 3, "name": "Lowkey F’lex", "item": "https://iamkhayyam.xyz/play/lowkey-flex/" }
+  ]
+ }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css?v=6">
+<style>
+  /* Per-page overrides for subpages */
+  .subhero {
+    padding: 40px 20px 28px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .subhero .fig {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--muted-fg);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .subhero h1 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 42px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+  .subhero .lede {
+    color: var(--muted-fg);
+    font-size: 15px;
+    margin: 0;
+    max-width: 55ch;
+  }
+  .breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-fg);
+    padding: 8px 20px 0;
+  }
+  .breadcrumb a { color: var(--muted-fg); }
+  .breadcrumb a:hover { color: var(--foreground); }
+  @media (max-width: 540px) {
+    .subhero h1 { font-size: 30px; }
+    .subhero { padding: 28px 20px 20px; }
+  }
+  /* Lowkey F'lex showcase */
+  .lf-mark { display: block; width: 28px; height: auto; margin: 0 0 14px; border-radius: 6px; }
+  .lf-shot { margin: 0; }
+  .lf-shot img { display: block; width: 100%; height: auto; border: 1px dashed var(--line); border-radius: 10px; background: var(--muted); }
+  .lf-shot figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted-fg); max-width: 60ch; text-wrap: pretty; }
+  .lf-shot figcaption .fig { display: block; margin-bottom: 4px; }
+  .lf-stack { display: grid; gap: 28px; }
+  .lf-themes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .lf-themes figcaption { margin-top: 6px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: var(--muted-fg); }
+  .lf-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  .lf-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; line-height: 1.5; }
+  .lf-list li:last-child { border-bottom: 0; }
+  .lf-list .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); padding-top: 2px; }
+  .lf-note { font-size: 14px; line-height: 1.55; color: var(--muted-fg); margin: 0; max-width: 62ch; text-wrap: pretty; }
+  @media (max-width: 540px) {
+    .lf-themes { grid-template-columns: 1fr; }
+    .lf-list li { grid-template-columns: 1fr; gap: 2px; }
+    .kv { grid-template-columns: 76px 1fr; }
+    .kv > div:nth-last-child(-n+4) { border-bottom: 1px dashed var(--line); }
+    .kv > div:last-child, .kv > div:nth-last-child(2) { border-bottom: 0; }
+  }
+
+</style>
+</head>
+<body>
+<div class="frame" id="top">
+  <nav class="nav" aria-label="Primary">
+    <a class="nav-brand" href="../../">
+      <span class="mark">K</span>
+      <span>iamkhayyam</span>
+    </a>
+    <span class="nav-goto">
+      <select aria-label="Go to page" onchange="if(this.value)location.href=this.value">
+        <option value="/">~/</option>
+        <option value="/work/">~/work</option>
+        <option value="/projects/">~/projects</option>
+        <option value="/featured/">~/featured</option>
+        <option value="/speaking/">~/speaking</option>
+        <option value="/play/" selected>~/play</option>
+        <option value="/learn/">~/learn</option>
+        <option value="/writing/">~/writing</option>
+      </select>
+    </span>
+    <div class="nav-right">
+      <a class="gh-stars" href="https://github.com/iamkhayyam" title="GitHub · @iamkhayyam">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.05c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.83 1.24 1.83 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.67.25 2.9.12 3.21.77.84 1.24 1.91 1.24 3.22 0 4.62-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        @iamkhayyam
+      </a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">← <a href="../../">home</a> · <a href="../">/play</a> · <span class="mono">/lowkey-flex</span></div>
+
+  <header class="subhero">
+    <img class="lf-mark" src="img/logo.svg" width="28" height="33" alt="">
+    <span class="fig">PLAY · PROJECTS · WRITING TOOLS</span>
+    <h1>Lowkey F’lex</h1>
+    <p class="lede">My favorite text editor, <a href="https://lex.page" rel="noopener">Lex</a>, is being sunset, so I rebuilt it. I use this personally. Warm paper, a serif that behaves, seven themes that recolor the whole app, and a source mode for when you’d rather see the Markdown.</p>
+  </header>
+
+  <section id="room" aria-labelledby="room-t">
+    <h2 class="sh" id="room-t"><span>The writing room</span><span class="n">FIG_001</span></h2>
+    <figure class="lf-shot">
+      <img src="img/editor-classic.webp" width="1600" height="1000" alt="Lowkey F’lex editor on cream paper: a folder sidebar on the left, a document titled The Slow Draft in a serif typeface, and a formatting toolbar above it." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_001 · LEX CLASSIC</span>A document called The Slow Draft, open. Folders and pinned pages on the left, a calm serif in the middle, and a toolbar that stays out of the way. Autosave says “saved” and means it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="sheet" aria-labelledby="sheet-t">
+    <h2 class="sh" id="sheet-t"><span>Spec sheet</span></h2>
+    <div class="kv">
+      <div class="k">Stack</div><div>Next.js 16 · Tailwind 4</div>
+      <div class="k">Editor</div><div>Tiptap 3</div>
+      <div class="k">Data</div><div>SQLite via Prisma</div>
+      <div class="k">Themes</div><div>7, whole-app</div>
+      <div class="k">Status</div><div>Local, not live</div>
+      <div class="k">Domain</div><div>lowkey-flex.tech</div>
+    </div>
+  </section>
+
+  <section id="tour" aria-labelledby="tour-t">
+    <h2 class="sh" id="tour-t"><span>Tour</span><span class="more">From a running build</span></h2>
+    <div class="lf-stack">
+    <figure class="lf-shot">
+      <img src="img/home-classic.webp" width="1400" height="875" alt="The Lowkey F’lex home screen: a greeting, three large buttons for new document, import and chat, and a field of blue pixel squares along the bottom." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_002 · HOME</span>Open the app and you get a greeting and three doors: a new document, an import, or a chat. The blue squares along the bottom are the same contribution-graph squares the logo is cut from.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/editor-night.webp" width="1400" height="875" alt="The same document in the Lowkey Night theme: charcoal background, light serif text, dark sidebar." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_003 · LOWKEY NIGHT</span>Pick a dark theme and the sidebar, toolbar, dialogs and the page itself all follow. Fonts stay put; only the colors change.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/source-night.webp" width="1400" height="875" alt="Source mode: the document shown as raw Markdown in a monospaced box, with a Back to rich text button below." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_004 · SOURCE MODE</span>Cmd-slash flips the page to its raw Markdown and back, for the days you’d rather see the hashes.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/settings-classic.webp" width="1400" height="875" alt="The Settings dialog showing seven theme cards: Lex Classic, Lowkey Night, Paper, Newsprint, Pixyll, Solar and Midnight, with body and heading font choices below." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_005 · SETTINGS</span>Seven themes, each with its own typography, measure and rules. Body and heading fonts can follow the theme or be set by hand.</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <section id="themes" aria-labelledby="themes-t">
+    <h2 class="sh" id="themes-t"><span>Four more themes</span><span class="n">FIG_006</span></h2>
+    <div class="lf-themes">
+      <figure class="lf-shot"><img src="img/editor-solar.webp" width="900" height="562" alt="The editor in the Solar theme: pale yellow paper with slate-blue text." loading="lazy" decoding="async"><figcaption>Solar</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-newsprint.webp" width="900" height="562" alt="The editor in the Newsprint theme: newsprint-toned page with small-caps headings." loading="lazy" decoding="async"><figcaption>Newsprint</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-midnight.webp" width="900" height="562" alt="The editor in the Midnight theme: deep blue background with a code-editor feel." loading="lazy" decoding="async"><figcaption>Midnight</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-paper.webp" width="900" height="562" alt="The editor in the Paper theme: white page with ruled headings and a sans-serif typeface." loading="lazy" decoding="async"><figcaption>Paper</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="honest" aria-labelledby="honest-t">
+    <h2 class="sh" id="honest-t"><span>What you’re looking at</span></h2>
+    <ul class="lf-list">
+      <li><span class="k">Real</span><span>Screenshots of a running build, taken on a demo workspace with sample writing. Nothing is mocked up.</span></li>
+      <li><span class="k">Not shown</span><span>The AI side (chat, suggested edits, ghost-text completion). It needs a model key, and this build has none attached, so these shots show the room, not the editor-in-chief.</span></li>
+      <li><span class="k">Not live</span><span>There’s no public demo yet. The planned home is lowkey-flex.tech.</span></li>
+      <li><span class="k">The mark</span><span>The F is cut from the GitHub contribution squares on the front page, with one red pixel where the apostrophe goes.</span></li>
+    </ul>
+  </section>
+
+  <footer class="contact-shader" aria-label="Site footer">
+    <canvas class="signature-shader" id="shaderCanvas" aria-hidden="true"></canvas>
+    <p class="contact-p" style="text-align: center;">Working on a <strong>World's First</strong>? — <a href="../../#contact">Book a call</a></p>
+    <div class="contact-meta">
+      © <span id="year">2026</span> · Made in CAN / USA / SUI / IND · <a href="https://www.shadertoy.com/view/lsX3WH" title="Shader by Reinder Nijhoff — CC BY-NC-SA 4.0">◈</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const stored = localStorage.getItem('theme');
+    // Dark by default; light only if the visitor picked it with the toggle
+    root.setAttribute('data-theme', stored === 'light' ? 'light' : 'dark');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  })();
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script src="../../shader-footer.js?v=4" defer></script>
+</body>
+</html>
