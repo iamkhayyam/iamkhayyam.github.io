@@ -348,9 +348,22 @@
     </a>
   </section>
 
-  <footer class="contact-shader" aria-label="Site footer">
+  <footer id="contact" class="contact-shader" aria-labelledby="contact-t">
     <canvas class="signature-shader" id="shaderCanvas" aria-hidden="true"></canvas>
-    <p class="contact-p" style="text-align: center;">Working on a <strong>World's First</strong>? — <a href="../#contact">Book a call</a></p>
+    <h2 class="sh" id="contact-t"><span>Get in Touch</span></h2>
+    <p class="contact-p">Each of these needs someone to take the reins. Spot one you&#x2019;d run? Let&#x2019;s talk.</p>
+    <div class="ctas">
+      <a class="cal-toggle" id="calFootToggle" href="https://cal.com/theusual/imakebelieve" aria-controls="calFootTray" aria-expanded="false">Schedule a call <span class="cal-chev" aria-hidden="true">▾</span></a>
+    </div>
+    <div class="cal-tray" id="calFootTray">
+      <div class="cal-tray-inner">
+        <div class="cal-box">
+          <p class="cal-loading" id="calFootLoading">Loading calendar…</p>
+          <div id="calFoot"></div>
+          <p class="cal-alt">45 min · <a href="https://cal.com/theusual/imakebelieve">Open in a new tab ↗</a></p>
+        </div>
+      </div>
+    </div>
     <div class="contact-meta">
       © <span id="year">2026</span> · Made in CAN / USA / SUI / IND · <a href="https://www.shadertoy.com/view/lsX3WH" title="Shader by Reinder Nijhoff — CC BY-NC-SA 4.0">◈</a>
     </div>
@@ -416,5 +429,6 @@
   })();
 </script>
 <script src="../shader-footer.js?v=4" defer></script>
+<script src="../contact.js?v=1" defer></script>
 </body>
 </html>

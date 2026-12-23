@@ -16,7 +16,7 @@
       "post": {
         "operationId": "send_message",
         "summary": "Send Khayyam a message",
-        "description": "Delivers a message to Khayyam Wakil by email. He typically responds within 24–48 hours. For immediate scheduling, use the cal.com link at https://ical.com/theusual.",
+        "description": "Delivers a message to Khayyam Wakil by email. He typically responds within 24–48 hours. For immediate scheduling, use the cal.com link at https://cal.com/theusual/imakebelieve.",
         "requestBody": {
           "required": true,
           "content": {

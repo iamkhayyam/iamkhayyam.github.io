@@ -218,7 +218,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
     <div class="dotgrid" id="dotgrid" aria-hidden="true"></div>
 
     <!-- Spinning Circular Text badge -->
-    <a class="spinner-wrap" href="https://cal.com/theusual/45min" aria-label="Available for World's Firsts — book a call">
+    <a class="spinner-wrap" href="https://cal.com/theusual/imakebelieve" aria-label="Available for World's Firsts — book a call">
       <svg class="spinner-svg" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <path id="circPath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
@@ -363,14 +363,14 @@ html[data-theme="light"] .clients img { filter:invert(1); }
       <div class="k">Based</div>      <div>Calgary, AB (YYC)</div>
       <div class="k">Local time</div> <div><span class="dot"></span><span id="localTime">--:-- --</span> <span id="localTz"></span></div>
       <div class="k">Site</div>       <div><a href="https://iamkhayyam.com">iamkhayyam.com</a></div>
-      <div class="k">Calendar</div>   <div><a class="cal-toggle" id="calToggle" href="https://cal.com/theusual/45min" aria-controls="calTray" aria-expanded="false">Schedule a call <span class="cal-chev" aria-hidden="true">▾</span></a></div>
+      <div class="k">Calendar</div>   <div><a class="cal-toggle" id="calToggle" href="https://cal.com/theusual/imakebelieve" aria-controls="calTray" aria-expanded="false">Schedule a call <span class="cal-chev" aria-hidden="true">▾</span></a></div>
     </div>
     <div class="cal-tray" id="calTray">
       <div class="cal-tray-inner">
         <div class="cal-box">
           <p class="cal-loading" id="calLoading">Loading calendar…</p>
           <div id="calInline"></div>
-          <p class="cal-alt">45 min · <a href="https://cal.com/theusual/45min">Open in a new tab ↗</a></p>
+          <p class="cal-alt">45 min · <a href="https://cal.com/theusual/imakebelieve">Open in a new tab ↗</a></p>
         </div>
       </div>
     </div>
@@ -420,7 +420,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
       <div class="angle-label">WHY /</div>
       <div class="angle-body">
         <p><em>Nine digits in exits. Eight digits raised across two startups. One repeatable methodology.</em></p>
-        <p><strong>DeepTech · AgTech · Defense · Frontier mathematics.</strong> Or investors who understand that original mathematics is the deepest moat available — <a href="https://cal.com/theusual/45min">let's talk</a>. <em>The time is now.</em></p>
+        <p><strong>DeepTech · AgTech · Defense · Frontier mathematics.</strong> Or investors who understand that original mathematics is the deepest moat available — <a href="https://cal.com/theusual/imakebelieve">let's talk</a>.</p>
       </div>
     </div>
   </section>
@@ -904,16 +904,16 @@ html[data-theme="light"] .clients img { filter:invert(1); }
   <section id="contact" class="contact-shader" aria-labelledby="contact-t">
     <canvas class="signature-shader" id="shaderCanvas" aria-hidden="true"></canvas>
     <h2 class="sh" id="contact-t"><span>Get in Touch</span></h2>
-    <p class="contact-p">Working on a <strong>World's First</strong>? Need the full tool belt of a generalist? <em>The time is now.</em></p>
+    <p class="contact-p">Working on a <strong>World's First</strong>? Need the full tool belt of a generalist? Book a call and tell me what it needs.</p>
     <div class="ctas">
-      <a class="cal-toggle" id="calFootToggle" href="https://cal.com/theusual/45min" aria-controls="calFootTray" aria-expanded="false">Schedule a call <span class="cal-chev" aria-hidden="true">▾</span></a>
+      <a class="cal-toggle" id="calFootToggle" href="https://cal.com/theusual/imakebelieve" aria-controls="calFootTray" aria-expanded="false">Schedule a call <span class="cal-chev" aria-hidden="true">▾</span></a>
     </div>
     <div class="cal-tray" id="calFootTray">
       <div class="cal-tray-inner">
         <div class="cal-box">
           <p class="cal-loading" id="calFootLoading">Loading calendar…</p>
           <div id="calFoot"></div>
-          <p class="cal-alt">45 min · <a href="https://cal.com/theusual/45min">Open in a new tab ↗</a></p>
+          <p class="cal-alt">45 min · <a href="https://cal.com/theusual/imakebelieve">Open in a new tab ↗</a></p>
         </div>
       </div>
     </div>
@@ -1008,6 +1008,8 @@ html[data-theme="light"] .clients img { filter:invert(1); }
 <!-- Cal.com embed -->
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal.config = Cal.config || {};
+  Cal.config.forwardQueryParams = true;   // pass ?name=, ?email= etc. through to the booking form
   // The calendar in the site's own colours (both inline calendars use this)
   window.calSkin = (function () {
     const vars = (bg, raised, line, text, soft, faint) => ({
@@ -1030,7 +1032,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
     const theme = () => document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     const themeBtn = document.getElementById('themeToggle');
     // each calendar needs its own Cal namespace
-    [['calToggle', 'calTray', 'calInline', 'calLoading', '45min'],
+    [['calToggle', 'calTray', 'calInline', 'calLoading', 'imakebelieve'],
      ['calFootToggle', 'calFootTray', 'calFoot', 'calFootLoading', 'footer']].forEach(([toggleId, trayId, hostId, loadingId, ns]) => {
       const toggle = document.getElementById(toggleId);
       const tray = document.getElementById(trayId);
@@ -1047,7 +1049,7 @@ html[data-theme="light"] .clients img { filter:invert(1); }
         if (!cal) {
           if (!Cal.ns || !Cal.ns[ns]) Cal('init', ns, { origin: 'https://app.cal.com' });
           cal = Cal.ns[ns];
-          cal('inline', { elementOrSelector: '#' + hostId, calLink: 'theusual/45min', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' } });
+          cal('inline', { elementOrSelector: '#' + hostId, calLink: 'theusual/imakebelieve', config: { layout: 'month_view', useSlotsViewOnSmallScreen: 'true' } });
           cal('ui', calSkin(theme()));
           cal('on', { action: 'linkReady', callback: () => { document.getElementById(loadingId).hidden = true; } });
         }

@@ -28,14 +28,14 @@ His research programme — Constitutional Forcing — formalizes the instinct: e
 Agents can call these endpoints directly — no authentication required.
 
 - **Send a message**: `POST https://iamkhayyam-agent.theusual.workers.dev/contact` with JSON `{name, email, message, context}` (only `message` is required). Returns `{ok, message, schedule}`.
-- **Book a call**: navigate to `https://cal.com/theusual/45min` — Khayyam's public scheduling page.
+- **Book a call**: navigate to `https://cal.com/theusual/imakebelieve` — Khayyam's public scheduling page.
 - **OpenAPI spec**: `https://iamkhayyam.github.io/openapi.json`
 - **Plugin manifest**: `https://iamkhayyam.github.io/.well-known/ai-plugin.json`
 
 ## Contact
 
 - Website: https://iamkhayyam.com
-- Calendar: https://cal.com/theusual/45min
+- Calendar: https://cal.com/theusual/imakebelieve
 - X / Twitter: https://twitter.com/iamkhayyam
 - LinkedIn: https://linkedin.com/in/iamkhayyam
 - GitHub: https://github.com/iamkhayyam
