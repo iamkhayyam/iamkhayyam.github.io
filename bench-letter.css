@@ -24,6 +24,9 @@
 .bench-tail.holds #building .pg + .pg .lh { display:flex; }
 .bench-tail.holds #building .folio { display:block; position:absolute; left:24px; bottom:10px; font:500 10px/1 var(--font-mono); letter-spacing:.08em; color:rgba(5,2,26,.4); }
 #building .folds[data-pg="2"] .pg1 { visibility:hidden; }
+/* The folding copies are flat pictures of the sheet: no stacking contexts inside them, so nothing can leak through a flap's hidden face */
+#building .folds .pg { position:static; z-index:auto; }
+#building .folds .folio { display:none; }
 .bench-tail.holds #building .pg2 .folio { left:auto; right:24px; bottom:calc(10px + var(--read, 0px)); }
 
 #building .mp { margin-top:10px; text-align:left; font:500 10px/1.4 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }

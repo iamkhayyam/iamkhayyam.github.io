@@ -142,6 +142,10 @@
         shade[1].style.opacity = shadow(a);
         shade[2].style.opacity = shadow(b);
         folds.style.perspectiveOrigin = `50% ${h}px`;
+        // Show each third's front or back by its own angle. Relying on backface-visibility alone let the
+        // mirrored front show through on some browsers, so the hidden face is switched off outright.
+        const face = (p, deg) => { const front = Math.cos(deg * Math.PI / 180) >= -1e-9; p.children[0].style.visibility = front ? '' : 'hidden'; p.children[1].style.visibility = front ? 'hidden' : ''; };
+        face(top, 0); face(mid, a); face(bot, a + b);
         letter.classList.toggle('folding', Math.abs(b) > 0.5);
         const second = Math.cos(a * Math.PI / 180), third = second + Math.cos((a + b) * Math.PI / 180);
         return h * (1 + Math.max(0, second, third));
@@ -166,13 +170,14 @@
             const base = T0 + hov * 22; t = base + (TEND() - base) * ease(u);
           } else t = TEND();                                    // page 2, at rest
         } else {
-          // Closing is the opening run backwards, showing page 2: the bottom third folds back up and tucks in,
-          // then the middle third folds over the top one, so its "A note from the bench" cover ends on the
-          // very top where the note began.
-          const u = (px - aClose) / close;
-          tilt = -2 * clamp((u - .8) / .2);
+          // Closing is the opening played backwards, fold for fold, showing page 2. Going down, the middle third
+          // swings out toward the reader and the bottom third swings out from behind it; coming back, the bottom
+          // third goes back behind the middle one and the middle third swings forward over the top one, so its
+          // "A note from the bench" cover ends on the very top where the note began.
+          const u = (px - aClose) / close, s = 1 - u;           // s: how far through the opening this moment would be
+          tilt = -2 * (1 - clamp(s / .2));
           back = clamp((u - .5) / .4);                          // its heading returns above it
-          reach = opening(180 * ease(clamp((u - .6) / .4)), 180 * ease(clamp(u / .35)));   // +: it swings up toward the reader, not back into the page
+          reach = opening(180 * (1 - ease(clamp(s / .65))), -180 * (1 - ease(clamp((s - .45) / .55))));
         }
         folds.dataset.pg = px >= aDwell ? '2' : '1';
         folds.style.visibility = px >= open && px < aClose ? 'hidden' : '';   // the real sheet takes over while it is flat
