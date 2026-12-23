@@ -129,8 +129,9 @@
       const shadow = angle => (1 - Math.cos(angle * Math.PI / 180)) * .14;
 
       // Opening. a: the middle third's angle at the top third's bottom edge (180 = folded over it).
-      // b: the bottom third's angle at the middle third's bottom edge (-180 or 180 = tucked inside; opening
-      // swings it out from behind the page, closing swings it up toward the reader).
+      // b: the bottom third's angle at the middle third's bottom edge (180 = folded up onto the middle third's
+      // face, which ends up tucked inside). Both folds go the same way, toward the reader and down onto the
+      // paper: a lifts off the page and comes down on the top third, b lifts off and comes down on the middle.
       // Returns how far down the paper now reaches.
       const opening = (a, b) => {
         flat();
@@ -159,7 +160,7 @@
         if (px < open) {
           const u = px / open;
           tilt = -2 * (1 - clamp(u / .2));
-          reach = opening(180 * (1 - ease(clamp(u / .65))), -180 * (1 - ease(clamp((u - .45) / .55))));
+          reach = opening(180 * (1 - ease(clamp(u / .5))), 180 * (1 - ease(clamp((u - .5) / .5))));   // the middle third unfolds, then the bottom one
         } else if (px < aClose) {
           opening(0, 0);
           if (px <= aPeek) y = open - px;                       // reading page 1
@@ -170,14 +171,13 @@
             const base = T0 + hov * 22; t = base + (TEND() - base) * ease(u);
           } else t = TEND();                                    // page 2, at rest
         } else {
-          // Closing is the opening played backwards, fold for fold, showing page 2. Going down, the middle third
-          // swings out toward the reader and the bottom third swings out from behind it; coming back, the bottom
-          // third goes back behind the middle one and the middle third swings forward over the top one, so its
-          // "A note from the bench" cover ends on the very top where the note began.
+          // Closing is the opening played backwards, fold for fold, showing page 2: the bottom third lifts off the
+          // page and folds down onto the middle one, then the middle third lifts off and folds down onto the top
+          // one, so its "A note from the bench" cover ends on the very top where the note began.
           const u = (px - aClose) / close, s = 1 - u;           // s: how far through the opening this moment would be
           tilt = -2 * (1 - clamp(s / .2));
           back = clamp((u - .5) / .4);                          // its heading returns above it
-          reach = opening(180 * (1 - ease(clamp(s / .65))), -180 * (1 - ease(clamp((s - .45) / .55))));
+          reach = opening(180 * (1 - ease(clamp(s / .5))), 180 * (1 - ease(clamp((s - .5) / .5))));
         }
         folds.dataset.pg = px >= aDwell ? '2' : '1';
         folds.style.visibility = px >= open && px < aClose ? 'hidden' : '';   // the real sheet takes over while it is flat
