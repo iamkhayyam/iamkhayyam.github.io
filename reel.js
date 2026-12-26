@@ -45,7 +45,8 @@
       const small = vw < 700;
       R = Math.round(clamp(vh * (small ? .14 : .2), small ? 84 : 110, 170));
       K = small ? 16 : 22;
-      M = coarse.matches ? 420 : 320; H = M; LOOK = coarse.matches ? 360 : 260;
+      // Spare rows cost graphics memory, which a phone has little of: fewer there, the look-ahead covers the way it is scrolling.
+      M = coarse.matches ? 200 : 320; H = M; LOOK = coarse.matches ? 360 : 260;
     };
 
     const lift = it => {
@@ -99,7 +100,8 @@
       Object.assign(it.band.style, { left:it.left + 'px', width:it.W + 'px', top:(BT - E) + 'px', height:(BB - BT + 2 * E) + 'px' });
       it.feed.style.setProperty('--top', it.docTop + 'px');
       it.feed.style.setProperty('--bt', (BT - E) + 'px');
-      it.hold.style.height = it.feed.offsetHeight + 'px';
+      it.tall = it.feed.offsetHeight;
+      it.hold.style.height = it.tall + 'px';
       for (const side of ['top', 'bot']) {
         const cap = it[side];
         if (!cap) continue;
@@ -140,7 +142,7 @@
         slices.push({ inner, along:j * da, h, on:new Map() });
       }
       it.host.append(box);
-      return { box, slices };
+      return { box, slices, span:Math.PI * R };         // span: how much of the feed one curl holds
     };
 
     const rebuild = () => {
@@ -180,7 +182,17 @@
         if (!it.top) continue;
         const s0 = scrollY + it.BT - it.docTop, s1 = scrollY + it.BB - it.docTop;   // feed positions at the two joins
         for (const side of ['top', 'bot']) {
-          for (const s of it[side].slices) {
+          // A curl with none of its feed over the drum is switched off. Every slice is a layer of its own, and with all the feeds'
+          // curls left on, a phone ran short of graphics memory and dropped pieces of the roll.
+          const cap = it[side], from = side === 'top' ? s0 - cap.span : s1, spare = M + Math.abs(lead);
+          const live = from + cap.span > -spare && from < it.tall + spare;
+          if (live !== cap.live) {
+            cap.live = live;
+            cap.box.style.display = live ? '' : 'none';
+            if (!live) for (const s of cap.slices) { s.on.forEach(node => node.remove()); s.on.clear(); }
+          }
+          if (!live) continue;
+          for (const s of cap.slices) {
             const base = (side === 'top' ? s0 - s.along - s.h : s1 + s.along) - M;
             const lo = base - (lead < 0 ? -lead : 0), hi = base + s.h + 2 * M + (lead > 0 ? lead : 0);   // extra room the way the page is heading
             for (let i = 0; i < it.geo.length; i++) {
