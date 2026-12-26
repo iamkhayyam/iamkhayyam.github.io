@@ -679,44 +679,61 @@
     .pub-card { padding: 18px 16px 14px; }
   }
 
-  /* ─── Knowware Press showcase card ─── */
-  .kw-showcase {
-    display: block;
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: border-color .2s ease;
-  }
-  .kw-showcase:hover { border-color: color-mix(in oklab, var(--foreground) 24%, var(--border)); text-decoration: none; }
-  .kw-showcase-img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-bottom: 1px dashed var(--line);
-  }
-  .kw-showcase-meta {
-    display: flex; flex-direction: column; gap: 4px;
-    padding: 14px 16px 12px;
-  }
-  .kw-showcase-name {
-    font-family: var(--font-serif); font-weight: 500;
-    font-size: 15px; color: var(--foreground);
-    letter-spacing: -0.01em;
-  }
-  .kw-showcase-tag {
-    font-family: var(--font-mono); font-size: 9px;
-    color: var(--muted-fg); letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .kw-showcase-desc {
-    font-size: 12px; line-height: 1.45;
-    color: var(--muted-fg); margin-top: 4px;
-    text-wrap: pretty;
-  }
-  .kw-showcase-domain {
-    font-family: var(--font-mono); font-size: 10px;
-    color: var(--muted-fg); letter-spacing: 0.04em;
-    margin-top: 6px;
+  /* ─── Knowware showcase (the book, as on the stage page) ─── */
+  .kwb { --paper:#edeee4; --kink:#191938; --kblue:#2f55e0; --ksub:#55554f; --kline:rgba(25,25,56,.16);
+    background:var(--paper); color:var(--kink); border-radius:10px; overflow:hidden;
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+  .kwb :where(ul, p, h3, figure) { margin:0; padding:0; }
+  .kwb a { text-decoration:none; color:inherit; }
+  .kwb-spec { display:grid; grid-template-columns:repeat(5,1fr); list-style:none; border-bottom:1px solid var(--kline); font-family:var(--font-mono); }
+  .kwb-spec li { padding:9px 12px; }
+  .kwb-spec li + li { border-left:1px solid var(--kline); }
+  .kwb-spec small { display:block; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--ksub); }
+  .kwb-spec b { display:block; margin-top:3px; font-size:12px; font-weight:600; }
+  .kwb-slats { height:72px; background:
+    linear-gradient(var(--kblue),var(--kblue)) left 44px / 92% 3px no-repeat,
+    linear-gradient(var(--kink),var(--kink)) left 24px / 100% 10px no-repeat,
+    linear-gradient(var(--kink),var(--kink)) left 58px / 100% 14px no-repeat,
+    repeating-linear-gradient(var(--kink) 0 2px, transparent 2px 8px); }
+  .kwb-main { display:grid; grid-template-columns:1.05fr 1fr; gap:20px; align-items:center; padding:24px 22px 14px; }
+  .kwb-title { font:800 clamp(38px,9vw,52px)/.92 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-.055em; }
+  .kwb-sub, .kwb-by, .kwb-domain { font-family:var(--font-mono); }
+  .kwb-sub { margin-top:14px; font-size:14px; }
+  .kwb-by { margin-top:6px; font-size:11px; color:var(--ksub); }
+  .kwb-blurb { margin-top:16px; font-size:14px; line-height:1.5; text-wrap:pretty; }
+  .kwb-cta { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; font:600 12px/1 var(--font-mono); }
+  .kwb-cta a { border:1px solid var(--kink); padding:12px 14px; }
+  .kwb-cta a.solid { background:var(--kblue); border-color:var(--kblue); color:#fff; }
+  .kwb-cta a:hover { background:var(--kink); border-color:var(--kink); color:var(--paper); }
+  .kwb-domain { margin-top:12px; font-size:11px; color:var(--ksub); }
+  .kwb-domain a { text-decoration:underline; text-decoration-color:var(--kline); text-underline-offset:3px; }
+  .kwb-domain a:hover { color:var(--kink); text-decoration-color:currentColor; }
+  .kwb-book { margin:0; min-width:0; }
+  .kwb-stage { aspect-ratio:4/5; cursor:grab; touch-action:pan-y; outline:none; display:grid; place-items:center; position:relative; overflow:hidden; }
+  .kwb-stage:active { cursor:grabbing; }
+  .kwb-stage:focus-visible { outline:2px solid var(--kblue); outline-offset:2px; }
+  .kwb-poster { object-fit:contain; width:auto; max-width:78%; height:90%; transition:opacity .5s; box-shadow:0 18px 30px -18px #00000073; }
+  .kwb-stage canvas { width:100%; height:100%; display:block; position:absolute; inset:0; }
+  .kwb-book[data-state=live] .kwb-poster { opacity:0; }
+  .kwb-ctrl { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-top:2px; }
+  .kwb-ctrl[hidden] { display:none; }
+  .kwb-set { display:flex; gap:2px; }
+  .kwb-set button { font:600 10px/1 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ksub); cursor:pointer; background:none; border:0; border-radius:0;
+    min-height:34px; padding:11px 7px; text-decoration:underline 2px transparent; text-underline-offset:5px; transition:color .2s, text-decoration-color .2s; }
+  .kwb-set:first-child button:first-child { padding-left:0; }
+  .kwb-set:last-child button:last-child { padding-right:0; }
+  .kwb-set button:hover { color:var(--kink); }
+  .kwb-set button[aria-pressed=true] { color:var(--kink); text-decoration-color:var(--kblue); }
+  .kwb-set button:focus-visible { outline:2px solid var(--kblue); }
+  .kwb-cap { display:flex; justify-content:space-between; gap:12px; margin-top:6px; padding-bottom:6px; font:400 10px/1.4 var(--font-mono); color:var(--ksub); }
+  .kwb .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width: 600px) {
+    .kwb-main { grid-template-columns:1fr; padding:20px 18px 10px; gap:14px; }
+    .kwb-title { font-size:clamp(40px,14vw,56px); }
+    .kwb-stage { aspect-ratio:1; }
+    .kwb-poster { height:92%; }
+    .kwb-cap { flex-direction:column; gap:2px; }
+    .kwb-spec li { padding:8px 8px; }
   }
 
   /* ─── Knowware Press book card ─── */
