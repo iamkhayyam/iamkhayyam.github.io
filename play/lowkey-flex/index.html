@@ -100,6 +100,7 @@
   .lf-list li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; line-height: 1.5; }
   .lf-list li:last-child { border-bottom: 0; }
   .lf-list .k { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-fg); padding-top: 2px; }
+  .lf-list a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .lf-note { font-size: 14px; line-height: 1.55; color: var(--muted-fg); margin: 0; max-width: 62ch; text-wrap: pretty; }
   @media (max-width: 540px) {
     .lf-themes { grid-template-columns: 1fr; }
@@ -166,7 +167,7 @@
       <div class="k">Data</div><div>SQLite via Prisma</div>
       <div class="k">Themes</div><div>7, whole-app</div>
       <div class="k">Status</div><div>Local, not live</div>
-      <div class="k">Domain</div><div>lowkeyflex.tech</div>
+      <div class="k">Domain</div><div><a href="https://lowkeyflex.tech/" rel="noopener">lowkeyflex.tech</a></div>
     </div>
   </section>
 
@@ -207,7 +208,7 @@
     <ul class="lf-list">
       <li><span class="k">Real</span><span>Screenshots of a running build, taken on a demo workspace with sample writing. Nothing is mocked up.</span></li>
       <li><span class="k">Not shown</span><span>The AI side (chat, suggested edits, ghost-text completion). It needs a model key, and this build has none attached, so these shots show the room, not the editor-in-chief.</span></li>
-      <li><span class="k">Not live</span><span>There’s no public demo yet. The planned home is lowkeyflex.tech.</span></li>
+      <li><span class="k">Not live</span><span>There’s no public demo yet. The waitlist is open at <a href="https://lowkeyflex.tech/" rel="noopener">lowkeyflex.tech</a>.</span></li>
       <li><span class="k">The mark</span><span>The F is cut from the GitHub contribution squares on the front page, with one red pixel where the apostrophe goes.</span></li>
     </ul>
   </section>
