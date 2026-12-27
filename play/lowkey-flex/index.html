@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lowkey F’lex — Khayyam Wakil</title>
-<meta name="description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta name="description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: a quiet writing app for Mac with comments in the margin, edits you accept or reject, and ten themes. I use it personally.">
 <meta name="theme-color" content="#ffffff">
 <meta name="author" content="Khayyam Wakil">
 <meta property="og:title" content="Lowkey F’lex — Khayyam Wakil">
-<meta property="og:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta property="og:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: a quiet writing app for Mac with comments in the margin, edits you accept or reject, and ten themes. I use it personally.">
 <meta property="og:url" content="https://iamkhayyam.xyz/play/lowkey-flex/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://iamkhayyam.xyz/og/lowkey-flex.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Lowkey F’lex writing room: a document called The Slow Draft on warm paper with the folder sidebar on the left.">
+<meta property="og:image:alt" content="Lowkey F’lex: an essay on warm paper, folders on the left and margin comments with a proposed edit on the right.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@iamkhayyam">
 <meta name="twitter:title" content="Lowkey F’lex — Khayyam Wakil">
-<meta name="twitter:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.">
+<meta name="twitter:description" content="My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: a quiet writing app for Mac with comments in the margin, edits you accept or reject, and ten themes. I use it personally.">
 <meta name="twitter:image" content="https://iamkhayyam.xyz/og/lowkey-flex.jpg">
 <link rel="canonical" href="https://iamkhayyam.xyz/play/lowkey-flex/">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
@@ -29,7 +29,7 @@
  "@id": "https://iamkhayyam.xyz/play/lowkey-flex/#page",
  "url": "https://iamkhayyam.xyz/play/lowkey-flex/",
  "name": "Lowkey F’lex — Khayyam Wakil",
- "description": "My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: warm paper, a calm serif, seven themes that recolor the whole app, and a source mode. I use it personally.",
+ "description": "My favorite text editor, Lex, is being sunset, so I rebuilt it. Lowkey F’lex: a quiet writing app for Mac with comments in the margin, edits you accept or reject, and ten themes. I use it personally.",
  "isPartOf": { "@id": "https://iamkhayyam.xyz/#website" },
  "about": { "@id": "https://iamkhayyam.xyz/#khayyam" },
  "breadcrumb": {
@@ -90,6 +90,7 @@
   /* Lowkey F'lex showcase */
   .lf-mark { display: block; width: 28px; height: auto; margin: 0 0 14px; border-radius: 6px; }
   .lf-shot { margin: 0; }
+  .lf-shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px dashed var(--line); border-radius: 10px; background: var(--muted); }
   .lf-shot img { display: block; width: 100%; height: auto; border: 1px dashed var(--line); border-radius: 10px; background: var(--muted); }
   .lf-shot figcaption { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted-fg); max-width: 60ch; text-wrap: pretty; }
   .lf-shot figcaption .fig { display: block; margin-bottom: 4px; }
@@ -148,67 +149,92 @@
     <img class="lf-mark" src="img/logo.svg" width="28" height="33" alt="">
     <span class="fig">PLAY · PROJECTS · WRITING TOOLS</span>
     <h1>Lowkey F’lex</h1>
-    <p class="lede">My favorite text editor, <a href="https://lex.page" rel="noopener">Lex</a>, is being sunset, so I rebuilt it. I use this personally. Warm paper, a serif that behaves, seven themes that recolor the whole app, and a source mode for when you’d rather see the Markdown.</p>
+    <p class="lede">My favorite text editor, <a href="https://lex.page" rel="noopener">Lex</a>, is being sunset, so I rebuilt it. I use this personally. It opens the Markdown files already in your folders, takes your notes in the margin, and asks before it changes a word.</p>
   </header>
 
   <section id="room" aria-labelledby="room-t">
     <h2 class="sh" id="room-t"><span>The writing room</span><span class="n">FIG_001</span></h2>
     <figure class="lf-shot">
-      <img src="img/editor-classic.webp" width="1600" height="1000" alt="Lowkey F’lex editor on cream paper: a folder sidebar on the left, a document titled The Slow Draft in a serif typeface, and a formatting toolbar above it." loading="lazy" decoding="async">
-      <figcaption><span class="fig">FIG_001 · LEX CLASSIC</span>A document called The Slow Draft, open. Folders and pinned pages on the left, a calm serif in the middle, and a toolbar that stays out of the way. Autosave says “saved” and means it.</figcaption>
+      <img src="img/editor-classic.webp" width="1600" height="1000" alt="Lowkey F’lex on cream paper: folders on the left, an essay titled How to Keep a Small Boat in the middle, and the Comments panel on the right with a proposed edit waiting for Accept or Reject." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_001 · COMMENTS</span>Folders on the left, the draft in the middle, the margin on the right. Leave a comment, get a reply or a proposed edit, and nothing changes until you accept it.</figcaption>
+    </figure>
+  </section>
+
+  <section id="film" aria-labelledby="film-t">
+    <h2 class="sh" id="film-t"><span>38 seconds</span><span class="n">FIG_002</span></h2>
+    <figure class="lf-shot">
+      <video controls preload="none" playsinline poster="img/trailer-poster.webp" width="1600" height="900" aria-label="Lowkey F’lex trailer">
+        <source src="https://lowkeyflex.tech/video/lowkey-flex-trailer-v3.mp4" type="video/mp4">
+        <a href="https://lowkeyflex.tech/#how">Watch the trailer on lowkeyflex.tech</a>
+      </video>
+      <figcaption><span class="fig">FIG_002 · TRAILER</span>Has sound. The film was made with Blood.</figcaption>
     </figure>
   </section>
 
   <section id="sheet" aria-labelledby="sheet-t">
     <h2 class="sh" id="sheet-t"><span>Spec sheet</span></h2>
     <div class="kv">
-      <div class="k">Stack</div><div>Next.js 16 · Tailwind 4</div>
+      <div class="k">Stack</div><div>Next.js 16 · Electron</div>
       <div class="k">Editor</div><div>Tiptap 3</div>
       <div class="k">Data</div><div>SQLite via Prisma</div>
-      <div class="k">Themes</div><div>7, whole-app</div>
-      <div class="k">Status</div><div>Local, not live</div>
+      <div class="k">Themes</div><div>10, whole-app</div>
+      <div class="k">Status</div><div>Waitlist open</div>
       <div class="k">Domain</div><div><a href="https://lowkeyflex.tech/" rel="noopener">lowkeyflex.tech</a></div>
     </div>
   </section>
 
   <section id="tour" aria-labelledby="tour-t">
-    <h2 class="sh" id="tour-t"><span>Tour</span><span class="more">From a running build</span></h2>
+    <h2 class="sh" id="tour-t"><span>The right-hand side</span><span class="more">From a running build</span></h2>
     <div class="lf-stack">
     <figure class="lf-shot">
-      <img src="img/home-classic.webp" width="1400" height="875" alt="The Lowkey F’lex home screen: a greeting, three large buttons for new document, import and chat, and a field of blue pixel squares along the bottom." loading="lazy" decoding="async">
-      <figcaption><span class="fig">FIG_002 · HOME</span>Open the app and you get a greeting and three doors: a new document, an import, or a chat. The blue squares along the bottom are the same contribution-graph squares the logo is cut from.</figcaption>
+      <img src="img/panel-chat.webp" width="1400" height="875" alt="The Chat panel beside the essay, with a list of ready-made prompts such as Find the confusing part and Challenge my argument, and a message box." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_003 · CHAT</span>Talk the piece over with the draft in view, or start from a prompt: find the confusing part, challenge the argument, get unstuck.</figcaption>
     </figure>
     <figure class="lf-shot">
-      <img src="img/editor-night.webp" width="1400" height="875" alt="The same document in the Lowkey Night theme: charcoal background, light serif text, dark sidebar." loading="lazy" decoding="async">
-      <figcaption><span class="fig">FIG_003 · LOWKEY NIGHT</span>Pick a dark theme and the sidebar, toolbar, dialogs and the page itself all follow. Fonts stay put; only the colors change.</figcaption>
+      <img src="img/panel-ai.webp" width="1400" height="875" alt="The AI panel beside the essay, with a ghost text switch, rewrite choices and a proofread button." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_004 · REWRITE AND CHECKS</span>Rewrite a selection or proofread the file. Ghost text is there too, off until you switch it on.</figcaption>
     </figure>
     <figure class="lf-shot">
-      <img src="img/source-night.webp" width="1400" height="875" alt="Source mode: the document shown as raw Markdown in a monospaced box, with a Back to rich text button below." loading="lazy" decoding="async">
-      <figcaption><span class="fig">FIG_004 · SOURCE MODE</span>Cmd-slash flips the page to its raw Markdown and back, for the days you’d rather see the hashes.</figcaption>
+      <img src="img/panel-history.webp" width="1400" height="875" alt="The Version history panel beside the essay, listing an earlier copy of the file with its time." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_005 · VERSION HISTORY</span>Before your first change to a file, F’lex keeps a copy of the earlier text. This panel can put it back.</figcaption>
     </figure>
     <figure class="lf-shot">
-      <img src="img/settings-classic.webp" width="1400" height="875" alt="The Settings dialog showing seven theme cards: Lex Classic, Lowkey Night, Paper, Newsprint, Pixyll, Solar and Midnight, with body and heading font choices below." loading="lazy" decoding="async">
-      <figcaption><span class="fig">FIG_005 · SETTINGS</span>Seven themes, each with its own typography, measure and rules. Body and heading fonts can follow the theme or be set by hand.</figcaption>
+      <img src="img/panel-counter.webp" width="1400" height="875" alt="The Counter panel beside the essay: character and word counts, reading time, an outline of headings and a list of links." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_006 · COUNTER</span>Words, reading time, a word goal, and the outline of the piece.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/markup.webp" width="1400" height="875" alt="The same essay with the review marks shown as written: comments and the proposed edit are plain text inside the Markdown." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_007 · IN THE FILE</span>Comments and proposed edits are written into the Markdown itself, so they travel with the draft.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/editor-night.webp" width="1400" height="875" alt="The essay and its Comments panel in the dark Lowkey Night theme." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_008 · LOWKEY NIGHT</span>Pick a dark theme and the folders, toolbar, margin and page all follow.</figcaption>
+    </figure>
+    <figure class="lf-shot">
+      <img src="img/settings-classic.webp" width="1400" height="875" alt="The Settings dialog showing ten theme cards, from Lex Classic to Omm Dusk." loading="lazy" decoding="async">
+      <figcaption><span class="fig">FIG_009 · SETTINGS</span>Ten themes, each with its own colors and type. The page recolors as you pick.</figcaption>
     </figure>
     </div>
   </section>
 
   <section id="themes" aria-labelledby="themes-t">
-    <h2 class="sh" id="themes-t"><span>Four more themes</span><span class="n">FIG_006</span></h2>
+    <h2 class="sh" id="themes-t"><span>Four more themes</span><span class="n">FIG_010</span></h2>
     <div class="lf-themes">
-      <figure class="lf-shot"><img src="img/editor-solar.webp" width="900" height="562" alt="The editor in the Solar theme: pale yellow paper with slate-blue text." loading="lazy" decoding="async"><figcaption>Solar</figcaption></figure>
-      <figure class="lf-shot"><img src="img/editor-newsprint.webp" width="900" height="562" alt="The editor in the Newsprint theme: newsprint-toned page with small-caps headings." loading="lazy" decoding="async"><figcaption>Newsprint</figcaption></figure>
-      <figure class="lf-shot"><img src="img/editor-midnight.webp" width="900" height="562" alt="The editor in the Midnight theme: deep blue background with a code-editor feel." loading="lazy" decoding="async"><figcaption>Midnight</figcaption></figure>
-      <figure class="lf-shot"><img src="img/editor-paper.webp" width="900" height="562" alt="The editor in the Paper theme: white page with ruled headings and a sans-serif typeface." loading="lazy" decoding="async"><figcaption>Paper</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-solar.webp" width="900" height="562" alt="The writing room in the Solar theme: pale yellow paper with slate-blue text." loading="lazy" decoding="async"><figcaption>Solar</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-newsprint.webp" width="900" height="562" alt="The writing room in the Newsprint theme: newsprint-toned paper and a book serif." loading="lazy" decoding="async"><figcaption>Newsprint</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-midnight.webp" width="900" height="562" alt="The writing room in the Midnight theme: deep blue background with a sans-serif typeface." loading="lazy" decoding="async"><figcaption>Midnight</figcaption></figure>
+      <figure class="lf-shot"><img src="img/editor-forest.webp" width="900" height="562" alt="The writing room in the Omm Forest theme: dark green with pale text." loading="lazy" decoding="async"><figcaption>Omm Forest</figcaption></figure>
     </div>
   </section>
 
   <section id="honest" aria-labelledby="honest-t">
     <h2 class="sh" id="honest-t"><span>What you’re looking at</span></h2>
     <ul class="lf-list">
-      <li><span class="k">Real</span><span>Screenshots of a running build, taken on a demo workspace with sample writing. Nothing is mocked up.</span></li>
-      <li><span class="k">Not shown</span><span>The AI side (chat, suggested edits, ghost-text completion). It needs a model key, and this build has none attached, so these shots show the room, not the editor-in-chief.</span></li>
-      <li><span class="k">Not live</span><span>There’s no public demo yet. The waitlist is open at <a href="https://lowkeyflex.tech/" rel="noopener">lowkeyflex.tech</a>.</span></li>
+      <li><span class="k">Real</span><span>Screenshots of the current app, taken on made-up documents. The comments in them were written for the demo. Nothing is mocked up.</span></li>
+      <li><span class="k">AI</span><span>Optional, and you bring your own API key. Without one, the rest of the app still works.</span></li>
+      <li><span class="k">Not yet</span><span>There’s no download yet. The waitlist is open at <a href="https://lowkeyflex.tech/" rel="noopener">lowkeyflex.tech</a>.</span></li>
+      <li><span class="k">Blood</span><span>We’re rebuilding it in <a href="https://blood-lang.org/" rel="noopener">Blood</a>, one piece at a time. The folder list came first.</span></li>
+      <li><span class="k">Credit</span><span>Independent project, not affiliated with Lex or Roughdraft. Its comments and suggestions were inspired by <a href="https://www.roughdraft.md/" rel="noopener">Roughdraft</a>.</span></li>
       <li><span class="k">The mark</span><span>The F is cut from the GitHub contribution squares on the front page, with one red pixel where the apostrophe goes.</span></li>
     </ul>
   </section>
