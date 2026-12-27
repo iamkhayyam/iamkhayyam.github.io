@@ -1,0 +1,55 @@
+/* Share control for blog posts. One file, used as is on iamkhayyam.github.io and iamkhayyam.com.
+   Colours, lines and type come from whichever site it sits in; the fallbacks cover the other one.
+   The copy and phone-share buttons stay hidden until share.js adds the classes below to <html>,
+   so with JavaScript off only the plain links show, and they work. */
+.share {
+  --s-fg: var(--foreground, #fff);
+  --s-muted: var(--muted-fg, rgba(255,255,255,.68));
+  --s-line: var(--share-line, var(--line, rgba(255,255,255,.34)));
+  font-family: var(--font-mono, var(--display, ui-monospace, "SF Mono", Menlo, monospace));
+  font-size: var(--share-size, 11px); line-height: 1.6; color: var(--s-muted);
+}
+.share ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; list-style: none; margin: 0; padding: 0; }
+/* Plain text, no boxes: muted words with the site's usual faint underline, a dot between them. */
+.share ul li:not(:last-child)::after { content: "·" / ""; margin-left: 2px; color: var(--s-line); }
+.share ul a, .share button, .share summary {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 5px;
+  border: 0; border-radius: 3px; background: none; color: var(--s-muted); font: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--s-line); text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+.share ul a:hover, .share button:hover, .share summary:hover { color: var(--s-fg); text-decoration-color: currentColor; }
+.share ul a:focus-visible, .share button:focus-visible, .share summary:focus-visible {
+  outline: 2px solid var(--share-ring, var(--s-fg)); outline-offset: 1px; color: var(--s-fg);
+}
+.share-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.share-label { font-size: .9em; letter-spacing: .08em; text-transform: uppercase; }
+.share-status { color: var(--s-fg); }
+.share-status:empty { display: none; }
+
+/* the first word lines up with the label or the title above it */
+.share ul li:first-child > *, .share ul li.share-copy > * { padding-left: 0; }
+.share-js .share ul li.share-copy > * { padding-left: 0; }
+
+/* JavaScript-only buttons */
+.share li.share-copy, .share li.share-native { display: none; }
+.share-js .share li.share-copy { display: list-item; }
+.share-js.share-can .share li.share-native { display: list-item; }
+
+/* Under a post */
+.share-post { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 28px; }
+
+/* In a list: a quiet "Share +" that opens the same links underneath. Works without JavaScript. */
+.share-pop { margin-top: 2px; }
+.share-pop summary { list-style: none; padding-left: 0; text-decoration-color: transparent; }
+.share-pop summary:hover { text-decoration-color: currentColor; }
+.share-pop summary::-webkit-details-marker { display: none; }
+.share-pop summary::after { content: "+" / ""; margin-left: 6px; }
+.share-pop[open] summary::after { content: "−" / ""; }
+.share-pop ul { margin-top: 2px; }
+.share-pop .share-status { display: block; margin-top: 2px; }
+
+@media (max-width: 760px) {
+  /* the words stay small, the tap target does not */
+  .share ul a, .share button, .share summary { min-height: 40px; padding: 0 8px; }
+  .share-pop summary { padding-left: 0; }
+}
